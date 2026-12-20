@@ -14,8 +14,7 @@
 ## PV
 
 <p align="center">
-  <img src="Media/pv_thumbnail.jpg" alt="PV のサムネイル" width="720"><br>
-  <sub>再生ボタンでPVを見れます。</sub>
+  <sub>再生ボタンで PV（2分49秒）を見られます。</sub>
 </p>
 
 
