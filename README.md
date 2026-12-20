@@ -15,10 +15,14 @@
 
 <p align="center">
   <img src="Media/pv_thumbnail.jpg" alt="PV のサムネイル" width="720"><br>
-  <sub>PV は準備中</sub>
+  <sub>再生ボタンでPVを見れます。</sub>
 </p>
 
-<!-- ここに動画を埋め込む -->
+
+
+https://github.com/user-attachments/assets/0e46d444-2e24-413b-ae3e-2fe1ecdf3497
+
+
 
 ## どんなゲーム？
 
