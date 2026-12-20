@@ -2,9 +2,11 @@
   <img src="Media/design/logo.png" alt="土木すごろく ～みんなでつくろう！安全なまち～" width="640">
 </p>
 
+<h3 align="center">🏆 R08 ソフトウェア作品コンテスト ゲーム部門 優秀賞 受賞</h3>
+
 <p align="center">
   小学生でも遊べる、4人対戦の3Dすごろくゲーム（Unreal Engine 5.8）<br>
-  R08 ソフトウェア作品コンテスト ゲーム部門（テーマ「土木」）応募作品 ／ チーム CULVERT
+  テーマ「土木」 ／ チーム CULVERT（2名）
 </p>
 
 ---
@@ -12,8 +14,8 @@
 ## PV
 
 <p align="center">
-  <a href="Media/PV.mp4"><img src="Media/pv_thumbnail.jpg" alt="PV を再生" width="720"></a><br>
-  <sub>画像をクリックすると PV（2分49秒）を開けます</sub>
+  <a href="ここに動画URL"><img src="Media/pv_thumbnail.jpg" alt="PV を再生" width="720"></a><br>
+  <sub>画像をクリックすると PV（2分49秒）を再生できます</sub>
 </p>
 
 ## どんなゲーム？
@@ -45,18 +47,31 @@
 | **ミニゲーム：下水道管そうじ** | **ミニゲーム：橋の点検** |
 | ![下水道管そうじ](Media/screenshots/pipe.jpg) | ![橋の点検](Media/screenshots/bridge_insp.jpg) |
 
+## 開発体制
+
+チーム **CULVERT**（2名）
+
+| メンバー | 担当 |
+|---|---|
+| 木下（私） | ミニゲーム以外の設計、AI への指示・確認・修正・調整、素材集め（主な実装は Claude Code） |
+| 渡部 | ミニゲーム3種（重機レース・下水道管そうじ・橋の点検） |
+
 ## 技術的なポイント
 
-| 項目 | 内容 |
-|---|---|
-| エンジン | Unreal Engine 5.8（Water、Learning Agents、Modeling Tools など） |
-| 言語 | C++（`Source/`、約2万行）、Blueprint、Python（エディタ用の制作ツール・模倣学習） |
-| CPU の AI | Learning Agents で、人間の建設・防災の選択を記録して模倣学習したモデルを CPU に使用 |
-| 演出 | 豪雨・地震・土砂崩れ・施設の建設演出を C++ で実装（`DoborokuRainDisaster`、`DoborokuQuakeBuildings`、`DoborokuBuiltSwitch` など） |
-| UI | UMG ＋ C++。小学生向けに RichTextBlock のデコレーターでふりがな（ルビ）を表示（`DoborokuRubyTextDecorator`） |
-| 入力 | Switch Pro コントローラーを HID で直接読み取り、4人分を座席に割り当て（`DoborokuHidGamepad`） |
-| 街の制作 | 地形・道路・舗装タイルを Python スクリプトで生成・配置（`Tools/TerrainGen`） |
-| 開発支援 | Claude Code と VibeUE（Unreal Engine 用 MCP サーバー）を使った AI 駆動開発 |
+| 項目 | 内容 | 担当 |
+|---|---|---|
+| エンジン | Unreal Engine 5.8（Water、Learning Agents、Modeling Tools など） | 要確認 |
+| 言語 | C++（`Source/`、約2万行）、Blueprint、Python（エディタ用の制作ツール・模倣学習） | 要確認 |
+| CPU の AI | Learning Agents で、人間の建設・防災の選択を記録して模倣学習したモデルを CPU に使用 | 木下 |
+| 演出 | 豪雨・地震・土砂崩れ・施設の建設演出を C++ で実装（`DoborokuRainDisaster`、`DoborokuQuakeBuildings`、`DoborokuBuiltSwitch` など） | 木下 |
+| UI | UMG ＋ C++。小学生向けに RichTextBlock のデコレーターでふりがな（ルビ）を表示（`DoborokuRubyTextDecorator`） | 木下 |
+| 入力 | Switch Pro コントローラーを HID で直接読み取り、4人分を座席に割り当て（`DoborokuHidGamepad`） | 木下 |
+| 街の制作 | 地形・道路・舗装タイルを Python スクリプトで生成・配置（`Tools/TerrainGen`） | 木下 |
+| ミニゲーム | 重機レース・下水道管そうじ・橋の点検の3種類（`Content/MiniGames/`） | 渡部 |
+| ミニゲームとの連携 | ミニゲームへの移動と、戻ったときの盤面・コインの状態の保存と復元 | 木下 |
+| 開発支援 | Claude Code と VibeUE（Unreal Engine 用 MCP サーバー）を使った AI 駆動開発 | 木下 |
+
+「要確認」は、2人の担当が混ざっていて、どちらかに決められなかった項目です。
 
 ### フォルダ構成
 
@@ -66,12 +81,39 @@ Content/               Blueprint・UI・マップ・音声などのアセット
 Config/                プロジェクト設定
 Tools/                 制作に使った Python などのスクリプト（地形・道路の生成、テストなど）
 SourceArt/             アセットの元データ
-Media/                 README 用の画像・PV・ポスター
+Media/                 README 用の画像・ポスター
 ```
 
 > **注意：このリポジトリだけではプロジェクトを開けません。**
 > ライセンスの都合で、Fab／マーケットプレイスのアセット、Tripo で生成した 3D モデル、
 > 一部の外部素材は含めていません。コードと自作アセットの閲覧用です。
+
+## 🤖 AI駆動開発について
+
+主な実装は Claude Code で行い、木下は設計・指示・確認・修正・調整を担当しました（開発期間：実働約1か月）。
+
+### なぜ MCP で Unreal Engine につないだか
+
+チャット型の AI は C++ は書けても、Blueprint は直接作れません。
+VibeUE（UE 用 MCP サーバー）でエンジンにつなぐことで、AI が Blueprint も作成でき、
+ゲームを動かして結果まで確かめられるようにしました。
+
+### 工夫したこと
+
+- **数値と図で伝える**：「マップの上側に」のような言葉の指示では、画面と UE の座標で上下左右がずれて、建物が反対側に置かれました。
+  基準を書いたマップ完成図・配置図・座標を渡すことで、大きな配置ミスがなくなりました。
+- **知識を分けて渡す**：失敗と対処の記録が 1.9MB まで増え、AI がそれを読み込むだけで作業が進まなくなりました。
+  「毎回読む基本ルール」「キーワードで必要な所だけ読む失敗の記録」「作業の引き継ぎ」の3つに分けて解決しました。
+- **AI の「完成しました」を信じず確かめる**：クイズの CPU の正答率が、強さを変えても約25%のままだった不具合を実測で見つけました。
+  修正後は 29%／60%／90% になることを確認しました。
+- **夜間の自動テスト**：完成度が8割を超えてからは、夜間に AI にゲームを通しでプレイさせて不具合を記録させました。
+  人の判断が必要なものは記録だけにして、翌日に自分で判断しました。
+
+### うまくいかなかったこと
+
+機能ごとに別々の AI に作らせた結果、ミニゲームを統合したときに盤面やコインの情報が消える問題が起きました。
+受け渡す情報を資料にまとめて解決し、タイトルから盤面に戻るまでを通しで確認しました。
+次は、機能を分ける前に、機能どうしでやり取りする情報を先に決めたいと考えています。
 
 ## デザイン資料
 
@@ -87,11 +129,13 @@ Media/                 README 用の画像・PV・ポスター
 
 PDF 版：[Media/poster/poster.pdf](Media/poster/poster.pdf)
 
-## 動作環境（実行ファイル版）
+## 動作環境
 
-- Windows 11（64bit）、DirectX 12 対応の GPU
-- 動作確認：Intel Core Ultra 7 265K ／ メモリ 80GB ／ NVIDIA GeForce RTX 4060 Ti
-- 操作：コントローラー最大4台（キーボード・マウスでも 1P として遊べます）
+実行ファイル版は準備中です。
+
+## 今後の展望
+
+オンラインに対応して、離れた場所にいる人どうしでも一緒に遊べるようにしたいと考えています。
 
 ## 使用した素材・ツール
 
