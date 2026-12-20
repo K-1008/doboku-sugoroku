@@ -14,9 +14,11 @@
 ## PV
 
 <p align="center">
-  <a href="ここに動画URL"><img src="Media/pv_thumbnail.jpg" alt="PV を再生" width="720"></a><br>
-  <sub>画像をクリックすると PV（2分49秒）を再生できます</sub>
+  <img src="Media/pv_thumbnail.jpg" alt="PV のサムネイル" width="720"><br>
+  <sub>PV は準備中</sub>
 </p>
+
+<!-- ここに動画を埋め込む -->
 
 ## どんなゲーム？
 
@@ -60,8 +62,8 @@
 
 | 項目 | 内容 | 担当 |
 |---|---|---|
-| エンジン | Unreal Engine 5.8（Water、Learning Agents、Modeling Tools など） | 要確認 |
-| 言語 | C++（`Source/`、約2万行）、Blueprint、Python（エディタ用の制作ツール・模倣学習） | 要確認 |
+| エンジン | Unreal Engine 5.8（Water、Learning Agents、Modeling Tools など） | 共通 |
+| 言語 | C++（`Source/`、約2万行）、Blueprint、Python（エディタ用の制作ツール・模倣学習） | 共通 |
 | CPU の AI | Learning Agents で、人間の建設・防災の選択を記録して模倣学習したモデルを CPU に使用 | 木下 |
 | 演出 | 豪雨・地震・土砂崩れ・施設の建設演出を C++ で実装（`DoborokuRainDisaster`、`DoborokuQuakeBuildings`、`DoborokuBuiltSwitch` など） | 木下 |
 | UI | UMG ＋ C++。小学生向けに RichTextBlock のデコレーターでふりがな（ルビ）を表示（`DoborokuRubyTextDecorator`） | 木下 |
@@ -70,8 +72,6 @@
 | ミニゲーム | 重機レース・下水道管そうじ・橋の点検の3種類（`Content/MiniGames/`） | 渡部 |
 | ミニゲームとの連携 | ミニゲームへの移動と、戻ったときの盤面・コインの状態の保存と復元 | 木下 |
 | 開発支援 | Claude Code と VibeUE（Unreal Engine 用 MCP サーバー）を使った AI 駆動開発 | 木下 |
-
-「要確認」は、2人の担当が混ざっていて、どちらかに決められなかった項目です。
 
 ### フォルダ構成
 
