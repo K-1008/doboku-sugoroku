@@ -1,0 +1,1057 @@
+{
+ "items": [
+  {
+   "type": "Root",
+   "sec": 0,
+   "cell": 0,
+   "x": 2416,
+   "y": -86,
+   "yaw": 26,
+   "robot_dist": 1320
+  },
+  {
+   "type": "Grease",
+   "sec": 0,
+   "cell": 1,
+   "x": 877,
+   "y": 86,
+   "yaw": 126,
+   "robot_dist": 607
+  },
+  {
+   "type": "Sediment",
+   "sec": 0,
+   "cell": 2,
+   "x": 1575,
+   "y": 98,
+   "yaw": 276,
+   "robot_dist": 626
+  },
+  {
+   "type": "Grease",
+   "sec": 0,
+   "cell": 3,
+   "x": 2085,
+   "y": 460,
+   "yaw": 173,
+   "robot_dist": 896
+  },
+  {
+   "type": "Sediment",
+   "sec": 0,
+   "cell": 4,
+   "x": 2345,
+   "y": 637,
+   "yaw": 257,
+   "robot_dist": 1146
+  },
+  {
+   "type": "Debris",
+   "sec": 0,
+   "cell": 5,
+   "x": 780,
+   "y": -80,
+   "yaw": 254,
+   "robot_dist": 668
+  },
+  {
+   "type": "Grease",
+   "sec": 0,
+   "cell": 6,
+   "x": 1603,
+   "y": -80,
+   "yaw": 87,
+   "robot_dist": 658
+  },
+  {
+   "type": "Sediment",
+   "sec": 0,
+   "cell": 7,
+   "x": 1964,
+   "y": -240,
+   "yaw": 152,
+   "robot_dist": 845
+  },
+  {
+   "type": "Root",
+   "sec": 1,
+   "cell": 0,
+   "x": 2780,
+   "y": -504,
+   "yaw": 332,
+   "robot_dist": 1583
+  },
+  {
+   "type": "Grease",
+   "sec": 1,
+   "cell": 1,
+   "x": 3453,
+   "y": -535,
+   "yaw": 86,
+   "robot_dist": 2254
+  },
+  {
+   "type": "Sediment",
+   "sec": 1,
+   "cell": 2,
+   "x": 3796,
+   "y": -782,
+   "yaw": 154,
+   "robot_dist": 2603
+  },
+  {
+   "type": "Grease",
+   "sec": 1,
+   "cell": 3,
+   "x": 4315,
+   "y": -459,
+   "yaw": 43,
+   "robot_dist": 3119
+  },
+  {
+   "type": "Sediment",
+   "sec": 1,
+   "cell": 4,
+   "x": 2939,
+   "y": 104,
+   "yaw": 28,
+   "robot_dist": 1808
+  },
+  {
+   "type": "Debris",
+   "sec": 1,
+   "cell": 5,
+   "x": 3475,
+   "y": 85,
+   "yaw": 324,
+   "robot_dist": 2333
+  },
+  {
+   "type": "Grease",
+   "sec": 1,
+   "cell": 6,
+   "x": 3780,
+   "y": 282,
+   "yaw": 99,
+   "robot_dist": 2600
+  },
+  {
+   "type": "Sediment",
+   "sec": 1,
+   "cell": 7,
+   "x": 4523,
+   "y": 642,
+   "yaw": 349,
+   "robot_dist": 3323
+  },
+  {
+   "type": "Root",
+   "sec": 2,
+   "cell": 0,
+   "x": 6367,
+   "y": 792,
+   "yaw": 212,
+   "robot_dist": 5037
+  },
+  {
+   "type": "Grease",
+   "sec": 2,
+   "cell": 1,
+   "x": 4767,
+   "y": -460,
+   "yaw": 317,
+   "robot_dist": 3569
+  },
+  {
+   "type": "Sediment",
+   "sec": 2,
+   "cell": 2,
+   "x": 5403,
+   "y": -87,
+   "yaw": 216,
+   "robot_dist": 4234
+  },
+  {
+   "type": "Grease",
+   "sec": 2,
+   "cell": 3,
+   "x": 5799,
+   "y": -528,
+   "yaw": 161,
+   "robot_dist": 4599
+  },
+  {
+   "type": "Sediment",
+   "sec": 2,
+   "cell": 4,
+   "x": 6457,
+   "y": -294,
+   "yaw": 352,
+   "robot_dist": 4952
+  },
+  {
+   "type": "Debris",
+   "sec": 2,
+   "cell": 5,
+   "x": 4714,
+   "y": 776,
+   "yaw": 162,
+   "robot_dist": 3518
+  },
+  {
+   "type": "Grease",
+   "sec": 2,
+   "cell": 6,
+   "x": 5434,
+   "y": 738,
+   "yaw": 29,
+   "robot_dist": 4236
+  },
+  {
+   "type": "Sediment",
+   "sec": 2,
+   "cell": 7,
+   "x": 5949,
+   "y": 316,
+   "yaw": 184,
+   "robot_dist": 4757
+  },
+  {
+   "type": "Root",
+   "sec": 3,
+   "cell": 0,
+   "x": 7236,
+   "y": -480,
+   "yaw": 61,
+   "robot_dist": 4166
+  },
+  {
+   "type": "Grease",
+   "sec": 3,
+   "cell": 1,
+   "x": 7849,
+   "y": -552,
+   "yaw": 41,
+   "robot_dist": 3551
+  },
+  {
+   "type": "Sediment",
+   "sec": 3,
+   "cell": 2,
+   "x": 8255,
+   "y": -603,
+   "yaw": 6,
+   "robot_dist": 3145
+  },
+  {
+   "type": "Grease",
+   "sec": 3,
+   "cell": 3,
+   "x": 6864,
+   "y": 306,
+   "yaw": 20,
+   "robot_dist": 4545
+  },
+  {
+   "type": "Sediment",
+   "sec": 3,
+   "cell": 4,
+   "x": 7178,
+   "y": 388,
+   "yaw": 317,
+   "robot_dist": 4228
+  },
+  {
+   "type": "Debris",
+   "sec": 3,
+   "cell": 5,
+   "x": 7846,
+   "y": 203,
+   "yaw": 148,
+   "robot_dist": 3577
+  },
+  {
+   "type": "Grease",
+   "sec": 3,
+   "cell": 6,
+   "x": 8371,
+   "y": 268,
+   "yaw": 54,
+   "robot_dist": 3047
+  },
+  {
+   "type": "Sediment",
+   "sec": 3,
+   "cell": 7,
+   "x": 6950,
+   "y": -749,
+   "yaw": 259,
+   "robot_dist": 4452
+  },
+  {
+   "type": "Root",
+   "sec": 4,
+   "cell": 0,
+   "x": 9935,
+   "y": 800,
+   "yaw": 299,
+   "robot_dist": 1479
+  },
+  {
+   "type": "Grease",
+   "sec": 4,
+   "cell": 1,
+   "x": 10294,
+   "y": 799,
+   "yaw": 343,
+   "robot_dist": 1124
+  },
+  {
+   "type": "Sediment",
+   "sec": 4,
+   "cell": 2,
+   "x": 8667,
+   "y": -675,
+   "yaw": 63,
+   "robot_dist": 2734
+  },
+  {
+   "type": "Grease",
+   "sec": 4,
+   "cell": 3,
+   "x": 9446,
+   "y": -726,
+   "yaw": 296,
+   "robot_dist": 1958
+  },
+  {
+   "type": "Sediment",
+   "sec": 4,
+   "cell": 4,
+   "x": 9716,
+   "y": -218,
+   "yaw": 119,
+   "robot_dist": 1727
+  },
+  {
+   "type": "Debris",
+   "sec": 4,
+   "cell": 5,
+   "x": 10238,
+   "y": -215,
+   "yaw": 218,
+   "robot_dist": 1224
+  },
+  {
+   "type": "Grease",
+   "sec": 4,
+   "cell": 6,
+   "x": 8736,
+   "y": 218,
+   "yaw": 130,
+   "robot_dist": 2691
+  },
+  {
+   "type": "Sediment",
+   "sec": 4,
+   "cell": 7,
+   "x": 9234,
+   "y": 233,
+   "yaw": 120,
+   "robot_dist": 2197
+  },
+  {
+   "type": "Root",
+   "sec": 5,
+   "cell": 0,
+   "x": 11868,
+   "y": 196,
+   "yaw": 230,
+   "robot_dist": 618
+  },
+  {
+   "type": "Grease",
+   "sec": 5,
+   "cell": 1,
+   "x": 12290,
+   "y": 82,
+   "yaw": 290,
+   "robot_dist": 1029
+  },
+  {
+   "type": "Sediment",
+   "sec": 5,
+   "cell": 2,
+   "x": 10791,
+   "y": -265,
+   "yaw": 99,
+   "robot_dist": 695
+  },
+  {
+   "type": "Grease",
+   "sec": 5,
+   "cell": 3,
+   "x": 11105,
+   "y": -80,
+   "yaw": 295,
+   "robot_dist": 598
+  },
+  {
+   "type": "Sediment",
+   "sec": 5,
+   "cell": 4,
+   "x": 11839,
+   "y": -176,
+   "yaw": 15,
+   "robot_dist": 610
+  },
+  {
+   "type": "Debris",
+   "sec": 5,
+   "cell": 5,
+   "x": 12320,
+   "y": -663,
+   "yaw": 161,
+   "robot_dist": 922
+  },
+  {
+   "type": "Grease",
+   "sec": 5,
+   "cell": 6,
+   "x": 10621,
+   "y": 361,
+   "yaw": 179,
+   "robot_dist": 815
+  },
+  {
+   "type": "Sediment",
+   "sec": 5,
+   "cell": 7,
+   "x": 11105,
+   "y": 80,
+   "yaw": 149,
+   "robot_dist": 598
+  },
+  {
+   "type": "Grease",
+   "sec": 6,
+   "cell": 0,
+   "x": 3578,
+   "y": 2057,
+   "yaw": 325,
+   "robot_dist": 2789
+  },
+  {
+   "type": "Sediment",
+   "sec": 6,
+   "cell": 1,
+   "x": 2644,
+   "y": 2285,
+   "yaw": 92,
+   "robot_dist": 2219
+  },
+  {
+   "type": "Root",
+   "sec": 6,
+   "cell": 2,
+   "x": 3549,
+   "y": 2312,
+   "yaw": 158,
+   "robot_dist": 2907
+  },
+  {
+   "type": "Grease",
+   "sec": 6,
+   "cell": 3,
+   "x": 3065,
+   "y": 2533,
+   "yaw": 320,
+   "robot_dist": 2686
+  },
+  {
+   "type": "Sediment",
+   "sec": 6,
+   "cell": 4,
+   "x": 3270,
+   "y": 2543,
+   "yaw": 130,
+   "robot_dist": 2839
+  },
+  {
+   "type": "Debris",
+   "sec": 6,
+   "cell": 5,
+   "x": 2792,
+   "y": 2760,
+   "yaw": 273,
+   "robot_dist": 2683
+  },
+  {
+   "type": "Grease",
+   "sec": 6,
+   "cell": 6,
+   "x": 3384,
+   "y": 2749,
+   "yaw": 269,
+   "robot_dist": 3065
+  },
+  {
+   "type": "Sediment",
+   "sec": 6,
+   "cell": 7,
+   "x": 2636,
+   "y": 2998,
+   "yaw": 151,
+   "robot_dist": 2795
+  },
+  {
+   "type": "Grease",
+   "sec": 6,
+   "cell": 8,
+   "x": 3357,
+   "y": 2982,
+   "yaw": 357,
+   "robot_dist": 3214
+  },
+  {
+   "type": "Root",
+   "sec": 6,
+   "cell": 9,
+   "x": 2892,
+   "y": 3226,
+   "yaw": 111,
+   "robot_dist": 3124
+  },
+  {
+   "type": "Sediment",
+   "sec": 6,
+   "cell": 10,
+   "x": 3662,
+   "y": 3223,
+   "yaw": 353,
+   "robot_dist": 3597
+  },
+  {
+   "type": "Grease",
+   "sec": 6,
+   "cell": 11,
+   "x": 2834,
+   "y": 3431,
+   "yaw": 154,
+   "robot_dist": 3269
+  },
+  {
+   "type": "Debris",
+   "sec": 6,
+   "cell": 12,
+   "x": 3489,
+   "y": 3446,
+   "yaw": 150,
+   "robot_dist": 3652
+  },
+  {
+   "type": "Sediment",
+   "sec": 6,
+   "cell": 13,
+   "x": 2830,
+   "y": 3662,
+   "yaw": 34,
+   "robot_dist": 3469
+  },
+  {
+   "type": "Grease",
+   "sec": 6,
+   "cell": 14,
+   "x": 3455,
+   "y": 3651,
+   "yaw": 191,
+   "robot_dist": 3794
+  },
+  {
+   "type": "Sediment",
+   "sec": 6,
+   "cell": 15,
+   "x": 2920,
+   "y": 3891,
+   "yaw": 242,
+   "robot_dist": 3714
+  },
+  {
+   "type": "Root",
+   "sec": 6,
+   "cell": 16,
+   "x": 3570,
+   "y": 3912,
+   "yaw": 165,
+   "robot_dist": 4072
+  },
+  {
+   "type": "Grease",
+   "sec": 6,
+   "cell": 17,
+   "x": 2779,
+   "y": 4117,
+   "yaw": 355,
+   "robot_dist": 3855
+  },
+  {
+   "type": "Debris",
+   "sec": 6,
+   "cell": 18,
+   "x": 3363,
+   "y": 4092,
+   "yaw": 258,
+   "robot_dist": 4108
+  },
+  {
+   "type": "Sediment",
+   "sec": 6,
+   "cell": 19,
+   "x": 3010,
+   "y": 4340,
+   "yaw": 190,
+   "robot_dist": 4155
+  },
+  {
+   "type": "Grease",
+   "sec": 6,
+   "cell": 20,
+   "x": 3631,
+   "y": 4335,
+   "yaw": 242,
+   "robot_dist": 4456
+  },
+  {
+   "type": "Grease",
+   "sec": 6,
+   "cell": 21,
+   "x": 2797,
+   "y": 1839,
+   "yaw": 286,
+   "robot_dist": 2021
+  },
+  {
+   "type": "Sediment",
+   "sec": 6,
+   "cell": 22,
+   "x": 3304,
+   "y": 1876,
+   "yaw": 54,
+   "robot_dist": 2461
+  },
+  {
+   "type": "Grease",
+   "sec": 7,
+   "cell": 0,
+   "x": 6383,
+   "y": -2770,
+   "yaw": 287,
+   "robot_dist": 5466
+  },
+  {
+   "type": "Sediment",
+   "sec": 7,
+   "cell": 1,
+   "x": 6129,
+   "y": -2521,
+   "yaw": 101,
+   "robot_dist": 5290
+  },
+  {
+   "type": "Root",
+   "sec": 7,
+   "cell": 2,
+   "x": 6500,
+   "y": -2562,
+   "yaw": 352,
+   "robot_dist": 5278
+  },
+  {
+   "type": "Grease",
+   "sec": 7,
+   "cell": 3,
+   "x": 6067,
+   "y": -2329,
+   "yaw": 102,
+   "robot_dist": 5165
+  },
+  {
+   "type": "Sediment",
+   "sec": 7,
+   "cell": 4,
+   "x": 6781,
+   "y": -2327,
+   "yaw": 354,
+   "robot_dist": 4931
+  },
+  {
+   "type": "Debris",
+   "sec": 7,
+   "cell": 5,
+   "x": 6195,
+   "y": -2082,
+   "yaw": 98,
+   "robot_dist": 5210
+  },
+  {
+   "type": "Grease",
+   "sec": 7,
+   "cell": 6,
+   "x": 6507,
+   "y": -2112,
+   "yaw": 59,
+   "robot_dist": 5121
+  },
+  {
+   "type": "Sediment",
+   "sec": 7,
+   "cell": 7,
+   "x": 5941,
+   "y": -1854,
+   "yaw": 156,
+   "robot_dist": 4904
+  },
+  {
+   "type": "Grease",
+   "sec": 7,
+   "cell": 8,
+   "x": 6475,
+   "y": -1891,
+   "yaw": 284,
+   "robot_dist": 5091
+  },
+  {
+   "type": "Root",
+   "sec": 7,
+   "cell": 9,
+   "x": 5860,
+   "y": -4363,
+   "yaw": 99,
+   "robot_dist": 5990
+  },
+  {
+   "type": "Sediment",
+   "sec": 7,
+   "cell": 10,
+   "x": 6501,
+   "y": -4327,
+   "yaw": 321,
+   "robot_dist": 6155
+  },
+  {
+   "type": "Grease",
+   "sec": 7,
+   "cell": 11,
+   "x": 6078,
+   "y": -4109,
+   "yaw": 251,
+   "robot_dist": 6009
+  },
+  {
+   "type": "Debris",
+   "sec": 7,
+   "cell": 12,
+   "x": 6674,
+   "y": -4142,
+   "yaw": 259,
+   "robot_dist": 5906
+  },
+  {
+   "type": "Sediment",
+   "sec": 7,
+   "cell": 13,
+   "x": 5804,
+   "y": -3884,
+   "yaw": 204,
+   "robot_dist": 5655
+  },
+  {
+   "type": "Grease",
+   "sec": 7,
+   "cell": 14,
+   "x": 6622,
+   "y": -3856,
+   "yaw": 350,
+   "robot_dist": 5782
+  },
+  {
+   "type": "Sediment",
+   "sec": 7,
+   "cell": 15,
+   "x": 5908,
+   "y": -3632,
+   "yaw": 298,
+   "robot_dist": 5600
+  },
+  {
+   "type": "Root",
+   "sec": 7,
+   "cell": 16,
+   "x": 6408,
+   "y": -3662,
+   "yaw": 342,
+   "robot_dist": 5856
+  },
+  {
+   "type": "Grease",
+   "sec": 7,
+   "cell": 17,
+   "x": 6008,
+   "y": -3428,
+   "yaw": 93,
+   "robot_dist": 5578
+  },
+  {
+   "type": "Debris",
+   "sec": 7,
+   "cell": 18,
+   "x": 6524,
+   "y": -3449,
+   "yaw": 162,
+   "robot_dist": 5647
+  },
+  {
+   "type": "Sediment",
+   "sec": 7,
+   "cell": 19,
+   "x": 6116,
+   "y": -3209,
+   "yaw": 248,
+   "robot_dist": 5565
+  },
+  {
+   "type": "Grease",
+   "sec": 7,
+   "cell": 20,
+   "x": 6802,
+   "y": -3216,
+   "yaw": 10,
+   "robot_dist": 5290
+  },
+  {
+   "type": "Grease",
+   "sec": 7,
+   "cell": 21,
+   "x": 5986,
+   "y": -2960,
+   "yaw": 210,
+   "robot_dist": 5336
+  },
+  {
+   "type": "Sediment",
+   "sec": 7,
+   "cell": 22,
+   "x": 6520,
+   "y": -2966,
+   "yaw": 135,
+   "robot_dist": 5423
+  },
+  {
+   "type": "Grease",
+   "sec": 8,
+   "cell": 0,
+   "x": 9191,
+   "y": 4131,
+   "yaw": 122,
+   "robot_dist": 4165
+  },
+  {
+   "type": "Sediment",
+   "sec": 8,
+   "cell": 1,
+   "x": 9692,
+   "y": 4129,
+   "yaw": 184,
+   "robot_dist": 3920
+  },
+  {
+   "type": "Root",
+   "sec": 8,
+   "cell": 2,
+   "x": 9113,
+   "y": 4365,
+   "yaw": 153,
+   "robot_dist": 4405
+  },
+  {
+   "type": "Grease",
+   "sec": 8,
+   "cell": 3,
+   "x": 9964,
+   "y": 4331,
+   "yaw": 50,
+   "robot_dist": 3997
+  },
+  {
+   "type": "Sediment",
+   "sec": 8,
+   "cell": 4,
+   "x": 9171,
+   "y": 1848,
+   "yaw": 31,
+   "robot_dist": 2554
+  },
+  {
+   "type": "Debris",
+   "sec": 8,
+   "cell": 5,
+   "x": 9612,
+   "y": 1872,
+   "yaw": 216,
+   "robot_dist": 2194
+  },
+  {
+   "type": "Grease",
+   "sec": 8,
+   "cell": 6,
+   "x": 9357,
+   "y": 2060,
+   "yaw": 86,
+   "robot_dist": 2511
+  },
+  {
+   "type": "Sediment",
+   "sec": 8,
+   "cell": 7,
+   "x": 9842,
+   "y": 2094,
+   "yaw": 0,
+   "robot_dist": 2158
+  },
+  {
+   "type": "Grease",
+   "sec": 8,
+   "cell": 8,
+   "x": 8974,
+   "y": 2287,
+   "yaw": 120,
+   "robot_dist": 2955
+  },
+  {
+   "type": "Root",
+   "sec": 8,
+   "cell": 9,
+   "x": 9673,
+   "y": 2317,
+   "yaw": 336,
+   "robot_dist": 2436
+  },
+  {
+   "type": "Sediment",
+   "sec": 8,
+   "cell": 10,
+   "x": 9251,
+   "y": 2542,
+   "yaw": 258,
+   "robot_dist": 2896
+  },
+  {
+   "type": "Grease",
+   "sec": 8,
+   "cell": 11,
+   "x": 9741,
+   "y": 2517,
+   "yaw": 326,
+   "robot_dist": 2535
+  },
+  {
+   "type": "Debris",
+   "sec": 8,
+   "cell": 12,
+   "x": 9252,
+   "y": 2771,
+   "yaw": 321,
+   "robot_dist": 3054
+  },
+  {
+   "type": "Sediment",
+   "sec": 8,
+   "cell": 13,
+   "x": 9730,
+   "y": 2752,
+   "yaw": 224,
+   "robot_dist": 2724
+  },
+  {
+   "type": "Grease",
+   "sec": 8,
+   "cell": 14,
+   "x": 9350,
+   "y": 3009,
+   "yaw": 88,
+   "robot_dist": 3163
+  },
+  {
+   "type": "Sediment",
+   "sec": 8,
+   "cell": 15,
+   "x": 9832,
+   "y": 2986,
+   "yaw": 25,
+   "robot_dist": 2855
+  },
+  {
+   "type": "Root",
+   "sec": 8,
+   "cell": 16,
+   "x": 9032,
+   "y": 3232,
+   "yaw": 214,
+   "robot_dist": 3540
+  },
+  {
+   "type": "Grease",
+   "sec": 8,
+   "cell": 17,
+   "x": 9669,
+   "y": 3204,
+   "yaw": 312,
+   "robot_dist": 3127
+  },
+  {
+   "type": "Debris",
+   "sec": 8,
+   "cell": 18,
+   "x": 9008,
+   "y": 3406,
+   "yaw": 72,
+   "robot_dist": 3688
+  },
+  {
+   "type": "Sediment",
+   "sec": 8,
+   "cell": 19,
+   "x": 9887,
+   "y": 3466,
+   "yaw": 31,
+   "robot_dist": 3241
+  },
+  {
+   "type": "Grease",
+   "sec": 8,
+   "cell": 20,
+   "x": 9148,
+   "y": 3643,
+   "yaw": 345,
+   "robot_dist": 3786
+  },
+  {
+   "type": "Grease",
+   "sec": 8,
+   "cell": 21,
+   "x": 9705,
+   "y": 3687,
+   "yaw": 23,
+   "robot_dist": 3522
+  },
+  {
+   "type": "Sediment",
+   "sec": 8,
+   "cell": 22,
+   "x": 9061,
+   "y": 3904,
+   "yaw": 161,
+   "robot_dist": 4048
+  }
+ ]
+}

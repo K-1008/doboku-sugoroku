@@ -1,0 +1,6 @@
+Gravel shift -150.0 {'Obstacle_Gravel_00': (-150, -62), 'Obstacle_Gravel_01': (-150, -85), 'Obstacle_Gravel_02': (-150, -105)}
+  Gravel lane  -900 : 14640
+  Gravel lane  -300 : 14520
+  Gravel lane  +300 : 14640
+  Gravel lane  +900 : 14760
+  spread 1.65% (max/min - 1)

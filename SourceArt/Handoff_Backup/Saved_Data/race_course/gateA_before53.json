@@ -1,0 +1,42 @@
+{
+ "Obstacle_Mud_00": [
+  3336.0,
+  16319.6
+ ],
+ "Obstacle_Mud_01": [
+  3864.0,
+  15517.0
+ ],
+ "Obstacle_Mud_02": [
+  4392.0,
+  14708.2
+ ],
+ "AvoidHint_Mud_2": [
+  6500.0,
+  16704.5
+ ],
+ "AvoidHint_Mud_5": [
+  6550.0,
+  16752.8
+ ],
+ "Obstacle_Gravel_00": [
+  3336.0,
+  28319.6
+ ],
+ "Obstacle_Gravel_01": [
+  3864.0,
+  27517.0
+ ],
+ "Obstacle_Gravel_02": [
+  4392.0,
+  26708.2
+ ],
+ "AvoidHint_Gravel_2": [
+  6500.0,
+  28704.5
+ ],
+ "AvoidHint_Gravel_5": [
+  6550.0,
+  28752.8
+ ]
+}

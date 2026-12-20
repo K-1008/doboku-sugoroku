@@ -1,0 +1,166 @@
+[
+ {
+  "surf": "Asphalt",
+  "round": 0,
+  "limit": 35.0,
+  "t0": 11.691518317908049,
+  "go": 0.19,
+  "v": {
+   "0": {
+    "machine": "Bulldozer",
+    "cpu": true,
+    "finish": 8.3,
+    "stops": [],
+    "hits": [],
+    "maxx": 11810
+   },
+   "1": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 6.48,
+    "stops": [],
+    "hits": [],
+    "maxx": 12530
+   },
+   "2": {
+    "machine": "RoadRoller",
+    "cpu": true,
+    "finish": 8.55,
+    "stops": [],
+    "hits": [],
+    "maxx": 11459
+   },
+   "3": {
+    "machine": "DumpTruck",
+    "cpu": true,
+    "finish": 5.9,
+    "stops": [],
+    "hits": [],
+    "maxx": 12929
+   }
+  }
+ },
+ {
+  "surf": "Mud",
+  "round": 1,
+  "limit": 35.0,
+  "t0": 23.2496360167861,
+  "go": 0.2,
+  "v": {
+   "0": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 9.8,
+    "stops": [],
+    "hits": [],
+    "maxx": 12275
+   },
+   "1": {
+    "machine": "DumpTruck",
+    "cpu": true,
+    "finish": 13.11,
+    "stops": [],
+    "hits": [],
+    "maxx": 12036
+   },
+   "2": {
+    "machine": "Bulldozer",
+    "cpu": true,
+    "finish": 14.79,
+    "stops": [],
+    "hits": [],
+    "maxx": 11444
+   },
+   "3": {
+    "machine": "RoadRoller",
+    "cpu": true,
+    "finish": 10.83,
+    "stops": [],
+    "hits": [],
+    "maxx": 12233
+   }
+  }
+ },
+ {
+  "surf": "Mud",
+  "round": 2,
+  "limit": 35.0,
+  "t0": 41.0570375174284,
+  "go": 0.2,
+  "v": {
+   "0": {
+    "machine": "RoadRoller",
+    "cpu": true,
+    "finish": 9.76,
+    "stops": [],
+    "hits": [],
+    "maxx": 12290
+   },
+   "1": {
+    "machine": "Bulldozer",
+    "cpu": true,
+    "finish": 10.49,
+    "stops": [],
+    "hits": [],
+    "maxx": 12349
+   },
+   "2": {
+    "machine": "DumpTruck",
+    "cpu": true,
+    "finish": 15.88,
+    "stops": [],
+    "hits": [],
+    "maxx": 10977
+   },
+   "3": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 10.88,
+    "stops": [],
+    "hits": [],
+    "maxx": 12279
+   }
+  }
+ },
+ {
+  "surf": "None",
+  "round": 3,
+  "limit": 35.0,
+  "t0": 59.952776215970516,
+  "go": 0.2,
+  "v": {
+   "0": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 35.0,
+    "stops": [],
+    "hits": [],
+    "maxx": 572
+   },
+   "1": {
+    "machine": "Bulldozer",
+    "cpu": true,
+    "finish": 35.0,
+    "stops": [],
+    "hits": [],
+    "maxx": 1200
+   },
+   "2": {
+    "machine": "DumpTruck",
+    "cpu": true,
+    "finish": 35.0,
+    "stops": [],
+    "hits": [],
+    "maxx": 2704
+   },
+   "3": {
+    "machine": "RoadRoller",
+    "cpu": true,
+    "finish": 35.0,
+    "stops": [],
+    "hits": [],
+    "maxx": 1983
+   }
+  }
+ }
+]

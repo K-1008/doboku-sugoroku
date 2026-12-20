@@ -1,0 +1,1434 @@
+[
+ {
+  "cls": "BP_MovingObstacle_Snowman_C",
+  "label": "BP_MovingObstacle_Snowman_C_2",
+  "loc": [
+   8600,
+   8022,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     101.0,
+     61.0,
+     109.0
+    ]
+   ]
+  ],
+  "bounds": [
+   101,
+   61,
+   109
+  ],
+  "extra": {
+   "OscillationRange": 1200.0,
+   "MoveSpeed": 200.0
+  }
+ },
+ {
+  "cls": "BP_MovingObstacle_Snowman_C",
+  "label": "BP_MovingObstacle_Snowman_C_0",
+  "loc": [
+   4300,
+   5978,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     101.0,
+     61.0,
+     109.0
+    ]
+   ]
+  ],
+  "bounds": [
+   101,
+   61,
+   109
+  ],
+  "extra": {
+   "OscillationRange": 1200.0,
+   "MoveSpeed": 200.0
+  }
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_8",
+  "loc": [
+   4159,
+   26398,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_9",
+  "loc": [
+   3947,
+   26737,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_0",
+  "loc": [
+   4159,
+   14398,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_1",
+  "loc": [
+   3947,
+   14737,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_10",
+  "loc": [
+   3736,
+   27077,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_11",
+  "loc": [
+   3524,
+   27417,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_12",
+  "loc": [
+   3313,
+   27756,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_13",
+  "loc": [
+   3102,
+   28096,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_14",
+  "loc": [
+   2890,
+   28435,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_15",
+  "loc": [
+   9636,
+   28522,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_2",
+  "loc": [
+   3736,
+   15077,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_3",
+  "loc": [
+   3524,
+   15417,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_4",
+  "loc": [
+   3313,
+   15756,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_5",
+  "loc": [
+   3102,
+   16096,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_6",
+  "loc": [
+   2890,
+   16435,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_7",
+  "loc": [
+   9636,
+   16522,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Snow_C",
+  "label": "BP_RaceObstacle_Snow_C_6",
+  "loc": [
+   9600,
+   6400,
+   0
+  ],
+  "yaw": 67.7,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     152.0,
+     137.0,
+     59.0
+    ]
+   ]
+  ],
+  "bounds": [
+   184,
+   193,
+   59
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Snow_C",
+  "label": "BP_RaceObstacle_Snow_C_7",
+  "loc": [
+   9600,
+   7600,
+   0
+  ],
+  "yaw": -92.6,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     152.0,
+     137.0,
+     59.0
+    ]
+   ]
+  ],
+  "bounds": [
+   144,
+   158,
+   59
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Snow_C",
+  "label": "BP_RaceObstacle_Snow_C_0",
+  "loc": [
+   3000,
+   6400,
+   0
+  ],
+  "yaw": -179.1,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     152.0,
+     137.0,
+     59.0
+    ]
+   ]
+  ],
+  "bounds": [
+   154,
+   139,
+   59
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Snow_C",
+  "label": "BP_RaceObstacle_Snow_C_1",
+  "loc": [
+   3000,
+   7600,
+   0
+  ],
+  "yaw": 152.8,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     152.0,
+     137.0,
+     59.0
+    ]
+   ]
+  ],
+  "bounds": [
+   198,
+   191,
+   59
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Snow_C",
+  "label": "BP_RaceObstacle_Snow_C_2",
+  "loc": [
+   5200,
+   6400,
+   0
+  ],
+  "yaw": -10.5,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     152.0,
+     137.0,
+     59.0
+    ]
+   ]
+  ],
+  "bounds": [
+   174,
+   162,
+   59
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Snow_C",
+  "label": "BP_RaceObstacle_Snow_C_3",
+  "loc": [
+   5800,
+   8800,
+   0
+  ],
+  "yaw": -151.9,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     152.0,
+     137.0,
+     59.0
+    ]
+   ]
+  ],
+  "bounds": [
+   199,
+   192,
+   59
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Snow_C",
+  "label": "BP_RaceObstacle_Snow_C_4",
+  "loc": [
+   7400,
+   7600,
+   0
+  ],
+  "yaw": 45.2,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     152.0,
+     137.0,
+     59.0
+    ]
+   ]
+  ],
+  "bounds": [
+   204,
+   204,
+   59
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Snow_C",
+  "label": "BP_RaceObstacle_Snow_C_5",
+  "loc": [
+   7800,
+   5200,
+   0
+  ],
+  "yaw": -145.9,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     152.0,
+     137.0,
+     59.0
+    ]
+   ]
+  ],
+  "bounds": [
+   203,
+   199,
+   59
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Crack_C",
+  "label": "BP_RaceObstacle_Crack_C_6",
+  "loc": [
+   9600,
+   -600,
+   0
+  ],
+  "yaw": 180.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     113.1,
+     85.6,
+     20.9
+    ]
+   ]
+  ],
+  "bounds": [
+   115,
+   86,
+   39
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Crack_C",
+  "label": "BP_RaceObstacle_Crack_C_7",
+  "loc": [
+   9600,
+   600,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     113.1,
+     85.6,
+     20.9
+    ]
+   ]
+  ],
+  "bounds": [
+   83,
+   86,
+   104
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Crack_C",
+  "label": "BP_RaceObstacle_Crack_C_0",
+  "loc": [
+   3000,
+   -600,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     113.1,
+     85.6,
+     20.9
+    ]
+   ]
+  ],
+  "bounds": [
+   89,
+   86,
+   100
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Crack_C",
+  "label": "BP_RaceObstacle_Crack_C_1",
+  "loc": [
+   3000,
+   600,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     113.1,
+     85.6,
+     20.9
+    ]
+   ]
+  ],
+  "bounds": [
+   38,
+   86,
+   115
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Crack_C",
+  "label": "BP_RaceObstacle_Crack_C_2",
+  "loc": [
+   5200,
+   -600,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     113.1,
+     85.6,
+     20.9
+    ]
+   ]
+  ],
+  "bounds": [
+   30,
+   86,
+   114
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Crack_C",
+  "label": "BP_RaceObstacle_Crack_C_3",
+  "loc": [
+   5800,
+   1800,
+   0
+  ],
+  "yaw": 180.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     113.1,
+     85.6,
+     20.9
+    ]
+   ]
+  ],
+  "bounds": [
+   101,
+   86,
+   87
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Crack_C",
+  "label": "BP_RaceObstacle_Crack_C_4",
+  "loc": [
+   7400,
+   600,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     113.1,
+     85.6,
+     20.9
+    ]
+   ]
+  ],
+  "bounds": [
+   110,
+   86,
+   72
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Crack_C",
+  "label": "BP_RaceObstacle_Crack_C_5",
+  "loc": [
+   7800,
+   -1800,
+   0
+  ],
+  "yaw": 180.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     113.1,
+     85.6,
+     20.9
+    ]
+   ]
+  ],
+  "bounds": [
+   43,
+   86,
+   115
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_16",
+  "loc": [
+   9425,
+   16862,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_17",
+  "loc": [
+   9213,
+   17201,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_18",
+  "loc": [
+   9002,
+   17541,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_19",
+  "loc": [
+   8791,
+   17881,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_20",
+  "loc": [
+   8579,
+   18220,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_21",
+  "loc": [
+   8368,
+   18560,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_22",
+  "loc": [
+   9425,
+   28862,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_23",
+  "loc": [
+   9213,
+   29201,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_24",
+  "loc": [
+   9002,
+   29541,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_25",
+  "loc": [
+   8791,
+   29881,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_26",
+  "loc": [
+   8579,
+   30220,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ },
+ {
+  "cls": "BP_RaceObstacle_Rock_C",
+  "label": "BP_RaceObstacle_Rock_C_27",
+  "loc": [
+   8368,
+   30560,
+   0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "boxes": [
+   [
+    "CollisionBox",
+    [
+     86.0,
+     101.0,
+     62.0
+    ]
+   ]
+  ],
+  "bounds": [
+   86,
+   101,
+   62
+  ],
+  "extra": {}
+ }
+]

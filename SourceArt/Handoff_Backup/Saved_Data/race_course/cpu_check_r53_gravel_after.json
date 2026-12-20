@@ -1,0 +1,172 @@
+[
+ {
+  "surf": "Gravel",
+  "round": 0,
+  "limit": 24.4,
+  "t0": 11.519083712249994,
+  "go": 0.19,
+  "v": {
+   "0": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 9.17,
+    "stops": [],
+    "hits": [],
+    "maxx": 12388
+   },
+   "1": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 21.06,
+    "stops": [],
+    "hits": [],
+    "maxx": 11433
+   },
+   "2": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 10.06,
+    "stops": [],
+    "hits": [],
+    "maxx": 12300
+   },
+   "3": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 17.39,
+    "stops": [],
+    "hits": [],
+    "maxx": 12453
+   }
+  }
+ },
+ {
+  "surf": "Gravel",
+  "round": 1,
+  "limit": 24.4,
+  "t0": 35.5954132117331,
+  "go": 0.19,
+  "v": {
+   "0": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 13.46,
+    "stops": [],
+    "hits": [],
+    "maxx": 12401
+   },
+   "1": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 17.13,
+    "stops": [],
+    "hits": [],
+    "maxx": 11423
+   },
+   "2": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 8.94,
+    "stops": [],
+    "hits": [],
+    "maxx": 12376
+   },
+   "3": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 9.87,
+    "stops": [],
+    "hits": [],
+    "maxx": 12302
+   }
+  }
+ },
+ {
+  "surf": "Gravel",
+  "round": 2,
+  "limit": 24.4,
+  "t0": 55.74617301300168,
+  "go": 0.18,
+  "v": {
+   "0": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 13.87,
+    "stops": [],
+    "hits": [],
+    "maxx": 12096
+   },
+   "1": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 12.99,
+    "stops": [],
+    "hits": [],
+    "maxx": 12259
+   },
+   "2": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 18.87,
+    "stops": [],
+    "hits": [],
+    "maxx": 9682
+   },
+   "3": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 9.43,
+    "stops": [],
+    "hits": [],
+    "maxx": 12404
+   }
+  }
+ },
+ {
+  "surf": "None",
+  "round": 3,
+  "limit": 35.0,
+  "t0": 77.63445781171322,
+  "go": 0.2,
+  "v": {
+   "0": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 35.01,
+    "stops": [],
+    "hits": [],
+    "maxx": 543
+   },
+   "1": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 35.01,
+    "stops": [],
+    "hits": [],
+    "maxx": 1296
+   },
+   "2": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 35.01,
+    "stops": [],
+    "hits": [],
+    "maxx": 1006
+   },
+   "3": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 35.01,
+    "stops": [],
+    "hits": [
+     [
+      "Obstacle_Gravel_06",
+      1407,
+      27581
+     ]
+    ],
+    "maxx": 1668
+   }
+  }
+ }
+]

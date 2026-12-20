@@ -1,0 +1,38 @@
+{
+ "Town_Bld_07": {
+  "mesh": "/Game/Cartoon_City_Free/Meshes/Buildings/SM_Regular_Building_TwistedTower_Large.SM_Regular_Building_TwistedTower_Large",
+  "yaw": -144.0,
+  "s": 1.3,
+  "mats": [
+   "/Game/Doboroku/Map/Materials/CC/M_Color_Dark.M_Color_Dark",
+   "/Game/Doboroku/Map/Materials/CC/M_Glass_Dark.M_Glass_Dark"
+  ]
+ },
+ "Town_Bld_05": {
+  "mesh": "/Game/Cartoon_City_Free/Meshes/Buildings/SM_Regular_Building_TwistedTower_Large.SM_Regular_Building_TwistedTower_Large",
+  "yaw": 36.147800445556655,
+  "s": 1.3,
+  "mats": [
+   "/Game/Doboroku/Map/Materials/CC/M_Color_Dark.M_Color_Dark",
+   "/Game/Doboroku/Map/Materials/CC/M_Glass_Dark.M_Glass_Dark"
+  ]
+ },
+ "Town_Bld_09": {
+  "mesh": "/Game/Cartoon_City_Free/Meshes/Buildings/SM_Regular_Building_TwistedTower_Large.SM_Regular_Building_TwistedTower_Large",
+  "yaw": -146.82720947265625,
+  "s": 1.3,
+  "mats": [
+   "/Game/Doboroku/Map/Materials/CC/M_Color_Dark.M_Color_Dark",
+   "/Game/Doboroku/Map/Materials/CC/M_Glass_Dark.M_Glass_Dark"
+  ]
+ },
+ "Town_Bld_11": {
+  "mesh": "/Game/Cartoon_City_Free/Meshes/Buildings/SM_Regular_Building_TwistedTower_Large.SM_Regular_Building_TwistedTower_Large",
+  "yaw": 26.16354179382324,
+  "s": 1.3,
+  "mats": [
+   "/Game/Doboroku/Map/Materials/CC/M_Color_Dark.M_Color_Dark",
+   "/Game/Doboroku/Map/Materials/CC/M_Glass_Dark.M_Glass_Dark"
+  ]
+ }
+}

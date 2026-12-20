@@ -1,0 +1,5 @@
+  Gravel lane  -900 : 14640
+  Gravel lane  -300 : 14520
+  Gravel lane  +300 : 14640
+  Gravel lane  +900 : 14760
+  spread 1.65% (max/min - 1)

@@ -1,0 +1,242 @@
+"""Pave the whole town of the LEFT map (east of the main river), leaving grass only where it is meant to be
+(2026-09-24). Runs on the HOST python. Built in the editor by town_fill_build.py.
+
+Inputs  seam_dump.json (seam_dump.py), ground_left.json (ground_dump.py)
+Output  town_fill_plan.json, town_fill_preview.png
+
+  town   = closing of every paving piece / lot / building east of X_MIN with radius TOWN_R
+           (the town silhouette with its bays filled in)
+  grass  = pocket parks (their props' box + PARK_PAD), water, low ground, steep bank slopes
+  fill   = town - grass, kept only where it is not deep under existing paving (GROW cells under the edges)
+The fill is one draped grid mesh per CHUNK x CHUNK cells: every vertex follows the ground (+LIFT) but stays
+CAP_GAP below any paving that covers it, so all existing pieces stay on top. The outline is smoothed so it
+does not show the 100 UU grid steps against the grass.
+
+    python town_fill.py
+"""
+import json
+import math
+import os
+
+import pave_seams as P
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+X_MIN = 3500.0
+RES = 100.0
+TOWN_R = 3500.0
+PARK_PAD = 450.0
+PARK_LINK = 2600.0
+LOW_Z = -40.0
+MAX_SLOPE = 0.30
+GROW = 3
+CHUNK = 60
+SMOOTH_ITERS = 4
+NOT_COVER = ("Upstream_Gorge", "Site_Dam")        # far-off planes that are not part of the town
+
+
+def ground_sampler(g):
+    x0, y0, st, w, h, zs = g["x0"], g["y0"], g["step"], g["w"], g["h"], g["z"]
+
+    def at(x, y):
+        fi, fj = (x - x0) / st, (y - y0) / st
+        i, j = int(math.floor(fi)), int(math.floor(fj))
+        if i < 0 or j < 0 or i >= w - 1 or j >= h - 1:
+            return None
+        a, b = zs[j * w + i], zs[j * w + i + 1]
+        c, d = zs[(j + 1) * w + i], zs[(j + 1) * w + i + 1]
+        if None in (a, b, c, d):
+            return None
+        u, v = fi - i, fj - j
+        return (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v
+    return at
+
+
+def park_boxes(parks):
+    """cluster the park props; each cluster's box + pad is kept as grass"""
+    pts = [tuple(p) for p in parks if p[0] > X_MIN]
+    groups = []
+    for p in pts:
+        hit = [g for g in groups if any(math.hypot(p[0] - q[0], p[1] - q[1]) < PARK_LINK for q in g)]
+        merged = [p]
+        for g in hit:
+            merged += g
+            groups.remove(g)
+        groups.append(merged)
+    out = []
+    for g in groups:
+        xs = [q[0] for q in g]
+        ys = [q[1] for q in g]
+        out.append((min(xs) - PARK_PAD, min(ys) - PARK_PAD, max(xs) + PARK_PAD, max(ys) + PARK_PAD))
+    return out
+
+
+def plan():
+    d = P.load()
+    g = json.load(open(os.path.join(HERE, "ground_left.json")))
+    gz = ground_sampler(g)
+    cover = [c for c in d["cover"] if c[2] > X_MIN and not c[0].startswith(NOT_COVER)]
+    block = [b for b in d["block"] if b[1] > X_MIN and not b[0].startswith(("Town_Tree", "Town_Bush", "Park_"))]
+    xs = [c[2] for c in cover]
+    ys = [c[3] for c in cover]
+    x0, y0 = max(min(xs) - 3000, g["x0"]), max(min(ys) - 3000, g["y0"])
+    x1 = min(max(xs) + 3000, g["x0"] + (g["w"] - 1) * g["step"])
+    y1 = min(max(ys) + 3000, g["y0"] + (g["h"] - 1) * g["step"])
+    P.RES = RES
+    R = P.Raster(x0, y0, x1, y1)
+    W, H, n = R.w, R.h, R.w * R.h
+    print("grid", W, H)
+
+    top = [None] * n                      # highest paving top over each cell
+    for c in cover:
+        for k in R.cells(*c[2:7]):
+            if top[k] is None or c[7] > top[k]:
+                top[k] = c[7]
+    blocked = bytearray(n)
+    for b in block:
+        for k in R.cells(*b[1:6]):
+            blocked[k] = 1
+    solid = [top[k] is not None or blocked[k] for k in range(n)]
+
+    rr = TOWN_R / RES * 3.0
+    d1 = P.chamfer(solid, W, H)
+    d2 = P.chamfer([v > rr for v in d1], W, H)
+    town = [d2[k] > rr for k in range(n)]
+
+    grass = bytearray(n)
+    for (ax, ay, bx, by) in park_boxes(d["parks"]):
+        for j in range(max(0, int((ay - y0) / RES)), min(H, int((by - y0) / RES) + 1)):
+            for i in range(max(0, int((ax - x0) / RES)), min(W, int((bx - x0) / RES) + 1)):
+                grass[j * W + i] = 1
+    for k in range(n):
+        if grass[k] or not town[k]:
+            continue
+        i, j = k % W, k // W
+        x, y = x0 + (i + 0.5) * RES, y0 + (j + 0.5) * RES
+        z = gz(x, y)
+        if z is None or z < LOW_Z:
+            grass[k] = 1
+            continue
+        zx, zy = gz(x + RES, y), gz(x, y + RES)
+        if zx is None or zy is None or max(abs(zx - z), abs(zy - z)) / RES > MAX_SLOPE:
+            grass[k] = 1
+    # cells where the fill is wanted, and the ones we actually mesh (not deep under paving)
+    want = [town[k] and not grass[k] and not blocked[k] for k in range(n)]
+    open_ = [want[k] and top[k] is None for k in range(n)]
+    dd = P.chamfer(open_, W, H)
+    fill = [want[k] and dd[k] <= GROW * 3 for k in range(n)]
+    # drop specks
+    fill = drop_small(fill, W, H, 12)
+    print("fill cells", sum(fill), "open", sum(open_))
+
+    # ---- mesh: vertices at cell corners -----------------------------------------------------------------------
+    VW = W + 1
+    used = {}
+    for k in range(n):
+        if fill[k]:
+            i, j = k % W, k // W
+            for v in (j * VW + i, j * VW + i + 1, (j + 1) * VW + i, (j + 1) * VW + i + 1):
+                used[v] = used.get(v, 0) + 1
+    pos = {v: [x0 + (v % VW) * RES, y0 + (v // VW) * RES] for v in used}
+    # boundary vertices: fewer than 4 filled cells around; smooth them along the outline
+    nb = {}
+    for k in range(n):
+        if not fill[k]:
+            continue
+        i, j = k % W, k // W
+        c = [j * VW + i, j * VW + i + 1, (j + 1) * VW + i + 1, (j + 1) * VW + i]
+        sides = [(0, 1, (j - 1, i)), (1, 2, (j, i + 1)), (2, 3, (j + 1, i)), (3, 0, (j, i - 1))]
+        for a, b, (jj, ii) in sides:
+            if not (0 <= jj < H and 0 <= ii < W and fill[jj * W + ii]):
+                nb.setdefault(c[a], set()).add(c[b])
+                nb.setdefault(c[b], set()).add(c[a])
+    for _ in range(SMOOTH_ITERS):
+        new = {}
+        for v, ns in nb.items():
+            if len(ns) != 2:
+                continue
+            (a, b) = tuple(ns)
+            new[v] = [0.5 * pos[v][0] + 0.25 * (pos[a][0] + pos[b][0]), 0.5 * pos[v][1] + 0.25 * (pos[a][1] + pos[b][1])]
+        pos.update(new)
+    # cap: highest paving over the vertex's 4 cells (the fill must stay under it)
+    cap = {}
+    for v in used:
+        i, j = v % VW, v // VW
+        best = None
+        for (ii, jj) in ((i - 1, j - 1), (i, j - 1), (i - 1, j), (i, j)):
+            if 0 <= ii < W and 0 <= jj < H:
+                t = top[jj * W + ii]
+                if t is not None and (best is None or t < best):
+                    best = t
+        cap[v] = best
+
+    chunks = {}
+    for k in range(n):
+        if not fill[k]:
+            continue
+        i, j = k % W, k // W
+        chunks.setdefault((i // CHUNK, j // CHUNK), []).append(k)
+    out = []
+    for key in sorted(chunks):
+        ks = chunks[key]
+        vid, verts, tris = {}, [], []
+        for k in ks:
+            i, j = k % W, k // W
+            q = [j * VW + i, j * VW + i + 1, (j + 1) * VW + i + 1, (j + 1) * VW + i]
+            ids = []
+            for v in q:
+                if v not in vid:
+                    vid[v] = len(verts)
+                    verts.append([round(pos[v][0], 1), round(pos[v][1], 1), cap[v]])
+                ids.append(vid[v])
+            tris.append([ids[0], ids[1], ids[2]])
+            tris.append([ids[0], ids[2], ids[3]])
+        out.append({"name": "%02d_%02d" % key, "verts": verts, "tris": tris})
+    json.dump({"chunks": out, "yaw": dominant_yaw(cover)}, open(os.path.join(HERE, "town_fill_plan.json"), "w"))
+    print("chunks", len(out), "verts", sum(len(c["verts"]) for c in out))
+
+    rgb = bytearray(n * 3)
+    for k in range(n):
+        col = (40, 90, 40)
+        if town[k]: col = (70, 120, 60)
+        if grass[k] and town[k]: col = (20, 150, 20)
+        if blocked[k]: col = (150, 110, 70)
+        if top[k] is not None: col = (170, 170, 170)
+        if fill[k] and top[k] is None: col = (230, 60, 60)
+        rgb[k * 3:k * 3 + 3] = bytes(col)
+    P.png(os.path.join(HERE, "town_fill_preview.png"), W, H, rgb)
+
+
+def drop_small(mask, W, H, min_cells):
+    seen = bytearray(W * H)
+    out = list(mask)
+    for k0 in range(W * H):
+        if not mask[k0] or seen[k0]:
+            continue
+        comp, st = [], [k0]
+        seen[k0] = 1
+        while st:
+            k = st.pop()
+            comp.append(k)
+            i, j = k % W, k // W
+            for kk in ((k - 1) if i > 0 else -1, (k + 1) if i < W - 1 else -1, (k - W) if j > 0 else -1,
+                       (k + W) if j < H - 1 else -1):
+                if kk >= 0 and mask[kk] and not seen[kk]:
+                    seen[kk] = 1
+                    st.append(kk)
+        if len(comp) < min_cells:
+            for k in comp:
+                out[k] = False
+    return out
+
+
+def dominant_yaw(cover):
+    hist = {}
+    for c in cover:
+        if c[0].startswith("Band_"):
+            a = round(c[4] % 90.0)
+            hist[a] = hist.get(a, 0) + c[5] * c[6]
+    return float(max(hist, key=hist.get)) if hist else 0.0
+
+
+if __name__ == "__main__":
+    plan()

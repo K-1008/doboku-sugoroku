@@ -1,0 +1,142 @@
+{
+ "Park_18_Picnic": {
+  "mesh": "/Game/Modular_Rural_Cabin/Meshes/Props/Picnic_Table.Picnic_Table",
+  "loc": [
+   37237.04339226467,
+   -5067.488462074618,
+   10.74981689453125
+  ],
+  "yaw": 157.5,
+  "scale": [
+   5.0,
+   5.0,
+   5.0
+  ]
+ },
+ "Park_18_Bush2": {
+  "mesh": "/Game/Cartoon_City_Free/Meshes/Vegetation/SM_Bush_07.SM_Bush_07",
+  "loc": [
+   36330.0,
+   -4930.0,
+   -23.7337646484375
+  ],
+  "yaw": 114.00000000000001,
+  "scale": [
+   2.6,
+   2.6,
+   2.6
+  ]
+ },
+ "Park_18_Bush1": {
+  "mesh": "/Game/BluBlu/FreeLowpolyPack/Models/SM_Bush_01.SM_Bush_01",
+  "loc": [
+   35550.0,
+   -4100.0,
+   -17.328125
+  ],
+  "yaw": 57.00000000000001,
+  "scale": [
+   7.0,
+   7.0,
+   7.0
+  ]
+ },
+ "Park_18_Bush0": {
+  "mesh": "/Game/Cartoon_City_Free/Meshes/Vegetation/SM_Bush_07.SM_Bush_07",
+  "loc": [
+   36430.0,
+   -4120.0,
+   -18.420654296875
+  ],
+  "yaw": 0.0,
+  "scale": [
+   2.6,
+   2.6,
+   2.6
+  ]
+ },
+ "Park_18_Tree0": {
+  "mesh": "/Game/BluBlu/FreeLowpolyPack/Models/SM_Tree_01.SM_Tree_01",
+  "loc": [
+   35830.0,
+   -4640.0,
+   -25.50030517578125
+  ],
+  "yaw": 25.000000000000014,
+  "scale": [
+   3.0,
+   3.0,
+   3.0
+  ]
+ },
+ "Park_18_Bench": {
+  "mesh": "/Game/Meshes/SM_StreetBank.SM_StreetBank",
+  "loc": [
+   36040.0,
+   -5060.0,
+   -19.81201171875
+  ],
+  "yaw": 0.0,
+  "scale": [
+   3.8,
+   3.8,
+   3.8
+  ]
+ },
+ "Town_Sidewalk_148": {
+  "mesh": "/Game/Cartoon_City_Free/Meshes/Sidewalks/SM_Set_B_Tiles_09.SM_Set_B_Tiles_09",
+  "loc": [
+   38284.65547973759,
+   -2815.285060692186,
+   51.0
+  ],
+  "yaw": 105.90000152587895,
+  "scale": [
+   0.2,
+   1.0,
+   1.0
+  ]
+ },
+ "Town_Bush_05": {
+  "mesh": "/Game/Cartoon_City_Free/Meshes/Vegetation/SM_Bush_06.SM_Bush_06",
+  "loc": [
+   38276.0,
+   -2786.0,
+   49.0
+  ],
+  "yaw": 121.99999999999997,
+  "scale": [
+   2.2,
+   2.2,
+   2.2
+  ]
+ },
+ "Prop_Work_01L": {
+  "mesh": "/Game/IndustrialPropsPack/Mesh/SM_LowPoly/SM_GH_ENV_TrafficCone_A_Low.SM_GH_ENV_TrafficCone_A_Low",
+  "loc": [
+   36475.74868000492,
+   -1676.0363811017896,
+   -11.46875
+  ],
+  "yaw": -146.82720947265625,
+  "scale": [
+   6.0,
+   6.0,
+   6.0
+  ]
+ },
+ "Gravel_01_00": {
+  "mesh": "/Game/StyleHex_Studio/Free_Packs/FREE_Stylized_Rocks_and_Stones/Meshes/SM_Stone_Pebble_1.SM_Stone_Pebble_1",
+  "loc": [
+   37159.505144106806,
+   -177.71881446495263,
+   10.0
+  ],
+  "yaw": 59.89186096191406,
+  "scale": [
+   1.4221375332345954,
+   1.4221375332345954,
+   0.8296064034442505
+  ]
+ }
+}

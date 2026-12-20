@@ -1,0 +1,302 @@
+[
+ {
+  "label": "Resident_Levee",
+  "char": "Man",
+  "mode": "Stand",
+  "loc": [
+   -6715.4,
+   -1295.4,
+   0.0
+  ],
+  "yaw": -112.5,
+  "cell": 7,
+  "role": "LeveeSpeaker"
+ },
+ {
+  "label": "Resident_WaterGate",
+  "char": "Woman",
+  "mode": "Stand",
+  "loc": [
+   -11713.9,
+   7372.0,
+   0.0
+  ],
+  "yaw": -120.0,
+  "cell": 9,
+  "role": "WaterGateSpeaker"
+ },
+ {
+  "label": "Resident_C1_ChatA",
+  "char": "Boy",
+  "mode": "Chat",
+  "loc": [
+   44687.8,
+   2982.2,
+   3.5
+  ],
+  "yaw": 60.0,
+  "face": "Resident_C1_ChatB",
+  "cell": 1
+ },
+ {
+  "label": "Resident_C1_ChatB",
+  "char": "Girl",
+  "mode": "Chat",
+  "loc": [
+   45062.8,
+   3631.8,
+   3.5
+  ],
+  "yaw": -120.0,
+  "face": "Resident_C1_ChatA",
+  "cell": 1
+ },
+ {
+  "label": "Resident_C3_OldMan",
+  "char": "OldMan",
+  "mode": "Stand",
+  "loc": [
+   32655.6,
+   116.0,
+   0.0
+  ],
+  "yaw": -82.5,
+  "cell": 3
+ },
+ {
+  "label": "Resident_C6_Walk",
+  "char": "Man2",
+  "mode": "Walk",
+  "loc": [
+   17222.0,
+   -5898.7,
+   0.0
+  ],
+  "yaw": 157.5,
+  "waypoints": [
+   [
+    17222.0,
+    -5898.744111674235,
+    0.0
+   ],
+   [
+    16691.401899225544,
+    -5678.96318216405,
+    0.0
+   ],
+   [
+    16122.0,
+    -5604.0,
+    0.0
+   ],
+   [
+    15552.598100774454,
+    -5678.96318216405,
+    0.0
+   ]
+  ],
+  "cell": 6
+ },
+ {
+  "label": "Resident_C3_ChatA",
+  "char": "Woman",
+  "mode": "Chat",
+  "loc": [
+   31507.2,
+   -584.2,
+   0.0
+  ],
+  "yaw": -120.0,
+  "face": "Resident_C3_ChatB",
+  "cell": 3
+ },
+ {
+  "label": "Resident_C3_ChatB",
+  "char": "OldWoman2",
+  "mode": "Chat",
+  "loc": [
+   31132.2,
+   -1233.8,
+   0.0
+  ],
+  "yaw": 60.0,
+  "face": "Resident_C3_ChatA",
+  "cell": 3
+ },
+ {
+  "label": "Resident_C8_Gran",
+  "char": "OldWoman",
+  "mode": "Stand",
+  "loc": [
+   -10384.7,
+   2362.0,
+   6.8
+  ],
+  "yaw": -120.0,
+  "cell": 8
+ },
+ {
+  "label": "Resident_C11_ChatA",
+  "char": "Boy",
+  "mode": "Chat",
+  "loc": [
+   -8766.2,
+   17466.8,
+   -0.8
+  ],
+  "yaw": -150.0,
+  "face": "Resident_C11_ChatB",
+  "cell": 11
+ },
+ {
+  "label": "Resident_C11_ChatB",
+  "char": "OldWoman2",
+  "mode": "Chat",
+  "loc": [
+   -9415.8,
+   17091.8,
+   -0.8
+  ],
+  "yaw": 30.0,
+  "face": "Resident_C11_ChatA",
+  "cell": 11
+ },
+ {
+  "label": "Resident_C14_Man",
+  "char": "Man2",
+  "mode": "Stand",
+  "loc": [
+   -15094.0,
+   25799.0,
+   -0.8
+  ],
+  "yaw": -90.0,
+  "cell": 14
+ },
+ {
+  "label": "Resident_C18_Walk",
+  "char": "Woman",
+  "mode": "Walk",
+  "loc": [
+   -35646.6,
+   14976.0,
+   0.0
+  ],
+  "yaw": 172.5,
+  "waypoints": [
+   [
+    -35646.598100774456,
+    14976.03681783595,
+    0.0
+   ],
+   [
+    -36216.0,
+    15051.0,
+    0.0
+   ],
+   [
+    -36785.401899225544,
+    14976.03681783595,
+    0.0
+   ],
+   [
+    -37316.0,
+    14756.255888325766,
+    0.0
+   ]
+  ],
+  "cell": 18
+ },
+ {
+  "label": "Resident_C20_Walk",
+  "char": "Girl",
+  "mode": "Walk",
+  "loc": [
+   -43794.4,
+   8620.0,
+   0.0
+  ],
+  "yaw": -157.5,
+  "waypoints": [
+   [
+    -43794.401899225544,
+    8620.03681783595,
+    0.0
+   ],
+   [
+    -44325.0,
+    8400.255888325766,
+    0.0
+   ],
+   [
+    -44780.634918610405,
+    8050.634918610404,
+    -0.78125
+   ],
+   [
+    -45130.255888325766,
+    7595.0,
+    -1.01776123046875
+   ]
+  ],
+  "cell": 20
+ },
+ {
+  "label": "Resident_C22_Man",
+  "char": "Man",
+  "mode": "Stand",
+  "loc": [
+   -46252.3,
+   -1003.0,
+   -0.8
+  ],
+  "yaw": -60.0,
+  "cell": 22
+ },
+ {
+  "label": "Resident_C24_Walk",
+  "char": "Boy",
+  "mode": "Walk",
+  "loc": [
+   -44082.1,
+   -9264.0,
+   -1.6
+  ],
+  "yaw": -112.5,
+  "waypoints": [
+   [
+    -44082.0635094611,
+    -9264.0,
+    -1.5625
+   ],
+   [
+    -44331.81456572267,
+    -9866.952387243697,
+    -0.25787353515625
+   ],
+   [
+    -44417.0,
+    -10514.0,
+    -0.018310546875
+   ],
+   [
+    -44331.81456572267,
+    -11161.047612756302,
+    -1.5625
+   ]
+  ],
+  "cell": 24
+ },
+ {
+  "label": "Resident_C26_OldMan",
+  "char": "OldMan",
+  "mode": "Stand",
+  "loc": [
+   -36300.6,
+   -16240.0,
+   -3.3
+  ],
+  "yaw": -97.5,
+  "cell": 26
+ }
+]

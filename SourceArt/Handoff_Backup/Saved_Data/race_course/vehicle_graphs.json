@@ -1,0 +1,2103 @@
+{
+"BP_VehicleBase:EventGraph": {
+"nodes": [
+[
+"ReceiveBeginPlay",
+"event",
+{
+"event": "ReceiveBeginPlay"
+}
+],
+[
+"ReceiveTick",
+"event",
+{
+"event": "ReceiveTick"
+}
+],
+[
+"Get_SteerInput_0",
+"variable_get",
+{
+"variable": "SteerInput"
+}
+],
+[
+"Get_TurnRateDegPerSec_1",
+"variable_get",
+{
+"variable": "TurnRateDegPerSec"
+}
+],
+[
+"Multiply_DoubleDouble_2",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "Multiply_DoubleDouble"
+}
+],
+[
+"Multiply_DoubleDouble_3",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "Multiply_DoubleDouble"
+}
+],
+[
+"MakeRotator_4",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "MakeRotator"
+}
+],
+[
+"K2_AddActorLocalRotation_5",
+"function_call",
+{
+"class": "Actor",
+"function": "K2_AddActorLocalRotation"
+}
+],
+[
+"GetActorForwardVector_6",
+"function_call",
+{
+"class": "Actor",
+"function": "GetActorForwardVector"
+}
+],
+[
+"Get_ThrottleInput_7",
+"variable_get",
+{
+"variable": "ThrottleInput"
+}
+],
+[
+"AddMovementInput_8",
+"function_call",
+{
+"class": "Pawn",
+"function": "AddMovementInput"
+}
+],
+[
+"Get_Movement_9",
+"variable_get",
+{
+"variable": "Movement"
+}
+],
+[
+"Get_MaxSpeed_10",
+"variable_get",
+{
+"variable": "MaxSpeed"
+}
+],
+[
+"Set_MaxSpeed_11",
+"member_set",
+{
+"member": "MaxSpeed",
+"class": "FloatingPawnMovement"
+}
+],
+[
+"Get_Acceleration_12",
+"variable_get",
+{
+"variable": "Acceleration"
+}
+],
+[
+"Set_Acceleration_13",
+"member_set",
+{
+"member": "Acceleration",
+"class": "FloatingPawnMovement"
+}
+],
+[
+"Get_Deceleration_14",
+"variable_get",
+{
+"variable": "Deceleration"
+}
+],
+[
+"Set_Deceleration_15",
+"member_set",
+{
+"member": "Deceleration",
+"class": "FloatingPawnMovement"
+}
+],
+[
+"Get_TurningBoost_16",
+"variable_get",
+{
+"variable": "TurningBoost"
+}
+],
+[
+"Set_TurningBoost_17",
+"member_set",
+{
+"member": "TurningBoost",
+"class": "FloatingPawnMovement"
+}
+],
+[
+"ReceivePossessed",
+"event",
+{
+"event": "ReceivePossessed"
+}
+],
+[
+"Cast_18",
+"cast",
+{
+"target_class": "PlayerController"
+}
+],
+[
+"Node_19",
+"spawner_key",
+{
+"key": "NODE K2Node_GetSubsystemFromPC"
+}
+],
+[
+"AddMappingContext_20",
+"function_call",
+{
+"class": "EnhancedInputSubsystemInterface",
+"function": "AddMappingContext"
+}
+],
+[
+"Input_21",
+"input_action",
+{
+"action": "/Game/Input/IA_Throttle.IA_Throttle"
+}
+],
+[
+"Input_22",
+"input_action",
+{
+"action": "/Game/Input/IA_Steer.IA_Steer"
+}
+],
+[
+"Set_ThrottleInput_23",
+"variable_set",
+{
+"variable": "ThrottleInput"
+}
+],
+[
+"Set_ThrottleInput_24",
+"variable_set",
+{
+"variable": "ThrottleInput"
+}
+],
+[
+"SelectFloat_25",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "SelectFloat"
+}
+],
+[
+"Get_bInputEnabled_26",
+"variable_get",
+{
+"variable": "bInputEnabled"
+}
+],
+[
+"Set_SteerInput_27",
+"variable_set",
+{
+"variable": "SteerInput"
+}
+],
+[
+"Set_SteerInput_28",
+"variable_set",
+{
+"variable": "SteerInput"
+}
+],
+[
+"SelectFloat_29",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "SelectFloat"
+}
+],
+[
+"Get_bInputEnabled_30",
+"variable_get",
+{
+"variable": "bInputEnabled"
+}
+],
+[
+"ApplySurface_31",
+"function_call",
+{
+"class": "SKEL_BP_VehicleBase_C",
+"function": "ApplySurface"
+}
+],
+[
+"Get_CurrentSurface_32",
+"variable_get",
+{
+"variable": "CurrentSurface"
+}
+],
+[
+"Branch_33",
+"branch",
+{}
+],
+[
+"CpuThrottle_34",
+"function_call",
+{
+"class": "SKEL_BP_VehicleBase_C",
+"function": "CpuThrottle"
+}
+],
+[
+"Get_bIsCPU_35",
+"variable_get",
+{
+"variable": "bIsCPU"
+}
+],
+[
+"Set_ThrottleInput_36",
+"variable_set",
+{
+"variable": "ThrottleInput"
+}
+],
+[
+"K2_GetActorLocation_37",
+"function_call",
+{
+"class": "Actor",
+"function": "K2_GetActorLocation"
+}
+],
+[
+"BreakVector_38",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "BreakVector"
+}
+],
+[
+"Get_TargetY_39",
+"variable_get",
+{
+"variable": "TargetY"
+}
+],
+[
+"Subtract_DoubleDouble_40",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "Subtract_DoubleDouble"
+}
+],
+[
+"Get_SteerGain_41",
+"variable_get",
+{
+"variable": "SteerGain"
+}
+],
+[
+"Multiply_DoubleDouble_42",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "Multiply_DoubleDouble"
+}
+],
+[
+"FClamp_43",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "FClamp"
+}
+],
+[
+"Set_SteerInput_44",
+"variable_set",
+{
+"variable": "SteerInput"
+}
+],
+[
+"K2_GetActorRotation_45",
+"function_call",
+{
+"class": "Actor",
+"function": "K2_GetActorRotation"
+}
+],
+[
+"BreakRotator_46",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "BreakRotator"
+}
+],
+[
+"Get_YawDamp_47",
+"variable_get",
+{
+"variable": "YawDamp"
+}
+],
+[
+"Multiply_DoubleDouble_48",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "Multiply_DoubleDouble"
+}
+],
+[
+"Subtract_DoubleDouble_49",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "Subtract_DoubleDouble"
+}
+],
+[
+"ClearAllMappings_50",
+"function_call",
+{
+"class": "EnhancedInputSubsystemInterface",
+"function": "ClearAllMappings"
+}
+],
+[
+"K2_GetActorLocation_51",
+"function_call",
+{
+"class": "Actor",
+"function": "K2_GetActorLocation"
+}
+],
+[
+"BreakVector_52",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "BreakVector"
+}
+],
+[
+"Set_GroundZ_53",
+"variable_set",
+{
+"variable": "GroundZ"
+}
+],
+[
+"K2_GetActorLocation_54",
+"function_call",
+{
+"class": "Actor",
+"function": "K2_GetActorLocation"
+}
+],
+[
+"BreakVector_55",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "BreakVector"
+}
+],
+[
+"Get_GroundZ_56",
+"variable_get",
+{
+"variable": "GroundZ"
+}
+],
+[
+"MakeVector_57",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "MakeVector"
+}
+],
+[
+"K2_SetActorLocation_58",
+"function_call",
+{
+"class": "Actor",
+"function": "K2_SetActorLocation"
+}
+],
+[
+"PrintString_59",
+"function_call",
+{
+"class": "KismetSystemLibrary",
+"function": "PrintString"
+}
+],
+[
+"Get_Course_60",
+"variable_get",
+{
+"variable": "Course"
+}
+],
+[
+"IsValid_61",
+"function_call",
+{
+"class": "KismetSystemLibrary",
+"function": "IsValid"
+}
+],
+[
+"Branch_62",
+"branch",
+{}
+],
+[
+"GetCenterAtX_63",
+"function_call",
+{
+"class": "SKEL_BP_RaceCourse_C",
+"function": "GetCenterAtX"
+}
+],
+[
+"Set_CourseCenterY_64",
+"variable_set",
+{
+"variable": "CourseCenterY"
+}
+],
+[
+"Set_CourseRoadYaw_65",
+"variable_set",
+{
+"variable": "CourseRoadYaw"
+}
+],
+[
+"Set_CourseCenterY_66",
+"variable_set",
+{
+"variable": "CourseCenterY"
+}
+],
+[
+"Set_CourseRoadYaw_67",
+"variable_set",
+{
+"variable": "CourseRoadYaw"
+}
+],
+[
+"Get_CourseCenterY_68",
+"variable_get",
+{
+"variable": "CourseCenterY"
+}
+],
+[
+"Get_TargetOffset_69",
+"variable_get",
+{
+"variable": "TargetOffset"
+}
+],
+[
+"Add_DoubleDouble_70",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "Add_DoubleDouble"
+}
+],
+[
+"Get_CourseRoadYaw_71",
+"variable_get",
+{
+"variable": "CourseRoadYaw"
+}
+],
+[
+"Subtract_DoubleDouble_72",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "Subtract_DoubleDouble"
+}
+],
+[
+"NormalizeAxis_73",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "NormalizeAxis"
+}
+]
+],
+"conns": [
+[
+"ReceiveBeginPlay.then",
+"Set_MaxSpeed_11.execute"
+],
+[
+"ReceiveTick.then",
+"Branch_33.execute"
+],
+[
+"ReceiveTick.DeltaSeconds",
+"Multiply_DoubleDouble_3.B"
+],
+[
+"Get_SteerInput_0.SteerInput",
+"Multiply_DoubleDouble_2.A"
+],
+[
+"Get_TurnRateDegPerSec_1.TurnRateDegPerSec",
+"Multiply_DoubleDouble_2.B"
+],
+[
+"Multiply_DoubleDouble_2.ReturnValue",
+"Multiply_DoubleDouble_3.A"
+],
+[
+"Multiply_DoubleDouble_3.ReturnValue",
+"MakeRotator_4.Yaw"
+],
+[
+"MakeRotator_4.ReturnValue",
+"K2_AddActorLocalRotation_5.DeltaRotation"
+],
+[
+"K2_AddActorLocalRotation_5.then",
+"AddMovementInput_8.execute"
+],
+[
+"GetActorForwardVector_6.ReturnValue",
+"AddMovementInput_8.WorldDirection"
+],
+[
+"Get_ThrottleInput_7.ThrottleInput",
+"AddMovementInput_8.ScaleValue"
+],
+[
+"AddMovementInput_8.then",
+"K2_SetActorLocation_58.execute"
+],
+[
+"Get_Movement_9.Movement",
+"Set_MaxSpeed_11.self"
+],
+[
+"Get_Movement_9.Movement",
+"Set_Acceleration_13.self"
+],
+[
+"Get_Movement_9.Movement",
+"Set_Deceleration_15.self"
+],
+[
+"Get_Movement_9.Movement",
+"Set_TurningBoost_17.self"
+],
+[
+"Get_MaxSpeed_10.MaxSpeed",
+"Set_MaxSpeed_11.MaxSpeed"
+],
+[
+"Set_MaxSpeed_11.then",
+"Set_Acceleration_13.execute"
+],
+[
+"Get_Acceleration_12.Acceleration",
+"Set_Acceleration_13.Acceleration"
+],
+[
+"Set_Acceleration_13.then",
+"Set_Deceleration_15.execute"
+],
+[
+"Get_Deceleration_14.Deceleration",
+"Set_Deceleration_15.Deceleration"
+],
+[
+"Set_Deceleration_15.then",
+"Set_TurningBoost_17.execute"
+],
+[
+"Get_TurningBoost_16.TurningBoost",
+"Set_TurningBoost_17.TurningBoost"
+],
+[
+"Set_TurningBoost_17.then",
+"ApplySurface_31.execute"
+],
+[
+"ReceivePossessed.then",
+"Cast_18.execute"
+],
+[
+"ReceivePossessed.NewController",
+"Cast_18.Object"
+],
+[
+"Cast_18.then",
+"ClearAllMappings_50.execute"
+],
+[
+"Cast_18.CastFailed",
+"PrintString_59.execute"
+],
+[
+"Cast_18.Asプレイヤーコントローラー",
+"Node_19.PlayerController"
+],
+[
+"Node_19.ReturnValue",
+"AddMappingContext_20.self"
+],
+[
+"Node_19.ReturnValue",
+"ClearAllMappings_50.self"
+],
+[
+"Input_21.Triggered",
+"Set_ThrottleInput_23.execute"
+],
+[
+"Input_21.Completed",
+"Set_ThrottleInput_24.execute"
+],
+[
+"Input_21.ActionValue",
+"SelectFloat_25.A"
+],
+[
+"Input_22.Triggered",
+"Set_SteerInput_27.execute"
+],
+[
+"Input_22.Completed",
+"Set_SteerInput_28.execute"
+],
+[
+"Input_22.ActionValue",
+"SelectFloat_29.A"
+],
+[
+"SelectFloat_25.ReturnValue",
+"Set_ThrottleInput_23.ThrottleInput"
+],
+[
+"Get_bInputEnabled_26.bInputEnabled",
+"SelectFloat_25.bPickA"
+],
+[
+"SelectFloat_29.ReturnValue",
+"Set_SteerInput_27.SteerInput"
+],
+[
+"Get_bInputEnabled_30.bInputEnabled",
+"SelectFloat_29.bPickA"
+],
+[
+"ApplySurface_31.then",
+"Set_GroundZ_53.execute"
+],
+[
+"Get_CurrentSurface_32.CurrentSurface",
+"ApplySurface_31.Surface"
+],
+[
+"Branch_33.then",
+"CpuThrottle_34.execute"
+],
+[
+"Branch_33.else",
+"K2_AddActorLocalRotation_5.execute"
+],
+[
+"CpuThrottle_34.then",
+"Set_ThrottleInput_36.execute"
+],
+[
+"CpuThrottle_34.Throttle",
+"Set_ThrottleInput_36.ThrottleInput"
+],
+[
+"Get_bIsCPU_35.bIsCPU",
+"Branch_33.Condition"
+],
+[
+"Set_ThrottleInput_36.then",
+"Branch_62.execute"
+],
+[
+"K2_GetActorLocation_37.ReturnValue",
+"BreakVector_38.InVec"
+],
+[
+"BreakVector_38.X",
+"GetCenterAtX_63.X"
+],
+[
+"BreakVector_38.Y",
+"Subtract_DoubleDouble_40.B"
+],
+[
+"Subtract_DoubleDouble_40.ReturnValue",
+"Multiply_DoubleDouble_42.A"
+],
+[
+"Get_SteerGain_41.SteerGain",
+"Multiply_DoubleDouble_42.B"
+],
+[
+"Multiply_DoubleDouble_42.ReturnValue",
+"Subtract_DoubleDouble_49.A"
+],
+[
+"FClamp_43.ReturnValue",
+"Set_SteerInput_44.SteerInput"
+],
+[
+"Set_SteerInput_44.then",
+"K2_AddActorLocalRotation_5.execute"
+],
+[
+"K2_GetActorRotation_45.ReturnValue",
+"BreakRotator_46.InRot"
+],
+[
+"BreakRotator_46.Yaw",
+"Subtract_DoubleDouble_72.A"
+],
+[
+"Get_YawDamp_47.YawDamp",
+"Multiply_DoubleDouble_48.B"
+],
+[
+"Multiply_DoubleDouble_48.ReturnValue",
+"Subtract_DoubleDouble_49.B"
+],
+[
+"Subtract_DoubleDouble_49.ReturnValue",
+"FClamp_43.Value"
+],
+[
+"ClearAllMappings_50.then",
+"AddMappingContext_20.execute"
+],
+[
+"K2_GetActorLocation_51.ReturnValue",
+"BreakVector_52.InVec"
+],
+[
+"BreakVector_52.Z",
+"Set_GroundZ_53.GroundZ"
+],
+[
+"K2_GetActorLocation_54.ReturnValue",
+"BreakVector_55.InVec"
+],
+[
+"BreakVector_55.X",
+"MakeVector_57.X"
+],
+[
+"BreakVector_55.Y",
+"MakeVector_57.Y"
+],
+[
+"Get_GroundZ_56.GroundZ",
+"MakeVector_57.Z"
+],
+[
+"MakeVector_57.ReturnValue",
+"K2_SetActorLocation_58.NewLocation"
+],
+[
+"Get_Course_60.Course",
+"IsValid_61.Object"
+],
+[
+"Get_Course_60.Course",
+"GetCenterAtX_63.self"
+],
+[
+"IsValid_61.ReturnValue",
+"Branch_62.Condition"
+],
+[
+"Branch_62.then",
+"GetCenterAtX_63.execute"
+],
+[
+"Branch_62.else",
+"Set_CourseCenterY_66.execute"
+],
+[
+"GetCenterAtX_63.then",
+"Set_CourseCenterY_64.execute"
+],
+[
+"GetCenterAtX_63.CenterY",
+"Set_CourseCenterY_64.CourseCenterY"
+],
+[
+"GetCenterAtX_63.RoadYaw",
+"Set_CourseRoadYaw_65.CourseRoadYaw"
+],
+[
+"Set_CourseCenterY_64.then",
+"Set_CourseRoadYaw_65.execute"
+],
+[
+"Set_CourseRoadYaw_65.then",
+"Set_SteerInput_44.execute"
+],
+[
+"Set_CourseCenterY_66.then",
+"Set_CourseRoadYaw_67.execute"
+],
+[
+"Set_CourseRoadYaw_67.then",
+"Set_SteerInput_44.execute"
+],
+[
+"Get_CourseCenterY_68.CourseCenterY",
+"Add_DoubleDouble_70.A"
+],
+[
+"Get_TargetOffset_69.TargetOffset",
+"Add_DoubleDouble_70.B"
+],
+[
+"Add_DoubleDouble_70.ReturnValue",
+"Subtract_DoubleDouble_40.A"
+],
+[
+"Get_CourseRoadYaw_71.CourseRoadYaw",
+"Subtract_DoubleDouble_72.B"
+],
+[
+"Subtract_DoubleDouble_72.ReturnValue",
+"NormalizeAxis_73.Angle"
+],
+[
+"NormalizeAxis_73.ReturnValue",
+"Multiply_DoubleDouble_48.A"
+]
+],
+"pins": [
+[
+"MakeRotator_4",
+"Roll",
+"0.0"
+],
+[
+"MakeRotator_4",
+"Pitch",
+"0.0"
+],
+[
+"K2_AddActorLocalRotation_5",
+"bSweep",
+"false"
+],
+[
+"K2_AddActorLocalRotation_5",
+"bTeleport",
+"false"
+],
+[
+"AddMovementInput_8",
+"bForce",
+"false"
+],
+[
+"AddMappingContext_20",
+"Priority",
+"0"
+],
+[
+"AddMappingContext_20",
+"Options",
+"(bIgnoreAllPressedKeysUntilRelease=True,bForceImmediately=False,bNotifyUserSettings=False)"
+],
+[
+"Set_ThrottleInput_24",
+"ThrottleInput",
+"0.0"
+],
+[
+"SelectFloat_25",
+"B",
+"0.0"
+],
+[
+"Set_SteerInput_28",
+"SteerInput",
+"0.0"
+],
+[
+"SelectFloat_29",
+"B",
+"0.0"
+],
+[
+"FClamp_43",
+"Min",
+"-1.0"
+],
+[
+"FClamp_43",
+"Max",
+"1.0"
+],
+[
+"K2_SetActorLocation_58",
+"bSweep",
+"false"
+],
+[
+"K2_SetActorLocation_58",
+"bTeleport",
+"true"
+],
+[
+"PrintString_59",
+"InString",
+"[CastFailed] BP_VehicleBase / EventGraph : Cast To PlayerController"
+],
+[
+"PrintString_59",
+"bPrintToScreen",
+"true"
+],
+[
+"PrintString_59",
+"bPrintToLog",
+"true"
+],
+[
+"PrintString_59",
+"TextColor",
+"(R=1.000000,G=0.000000,B=0.000000,A=1.000000)"
+],
+[
+"PrintString_59",
+"Duration",
+"10.0"
+],
+[
+"PrintString_59",
+"Key",
+"None"
+],
+[
+"Set_CourseCenterY_66",
+"CourseCenterY",
+"0.0"
+],
+[
+"Set_CourseRoadYaw_67",
+"CourseRoadYaw",
+"0.0"
+]
+]
+},
+"BP_VehicleBase:CpuThrottle": {
+"nodes": [
+[
+"Set_MinX_0",
+"variable_set",
+{
+"variable": "MinX"
+}
+],
+[
+"GetAllActorsOfClass_1",
+"function_call",
+{
+"class": "GameplayStatics",
+"function": "GetAllActorsOfClass"
+}
+],
+[
+"Node_2",
+"spawner_key",
+{
+"key": "NODE K2Node_MacroInstance"
+}
+],
+[
+"K2_GetActorLocation_3",
+"function_call",
+{
+"class": "Actor",
+"function": "K2_GetActorLocation"
+}
+],
+[
+"FMin_4",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "FMin"
+}
+],
+[
+"Set_MinX_5",
+"variable_set",
+{
+"variable": "MinX"
+}
+],
+[
+"BreakVector_6",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "BreakVector"
+}
+],
+[
+"Get_MinX_7",
+"variable_get",
+{
+"variable": "MinX"
+}
+],
+[
+"K2_GetActorLocation_8",
+"function_call",
+{
+"class": "Actor",
+"function": "K2_GetActorLocation"
+}
+],
+[
+"BreakVector_9",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "BreakVector"
+}
+],
+[
+"Subtract_DoubleDouble_10",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "Subtract_DoubleDouble"
+}
+],
+[
+"Get_CatchupDistance_11",
+"variable_get",
+{
+"variable": "CatchupDistance"
+}
+],
+[
+"Get_CatchupSlowFactor_12",
+"variable_get",
+{
+"variable": "CatchupSlowFactor"
+}
+],
+[
+"Multiply_DoubleDouble_13",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "Multiply_DoubleDouble"
+}
+],
+[
+"Get_CpuSpeedFactor_14",
+"variable_get",
+{
+"variable": "CpuSpeedFactor"
+}
+],
+[
+"SelectFloat_15",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "SelectFloat"
+}
+],
+[
+"Get_bInputEnabled_16",
+"variable_get",
+{
+"variable": "bInputEnabled"
+}
+],
+[
+"Get_CatchupRange_17",
+"variable_get",
+{
+"variable": "CatchupRange"
+}
+],
+[
+"MapRangeClamped_18",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "MapRangeClamped"
+}
+]
+],
+"conns": [
+[
+"Set_MinX_0.then",
+"GetAllActorsOfClass_1.execute"
+],
+[
+"GetAllActorsOfClass_1.then",
+"Node_2.Exec"
+],
+[
+"GetAllActorsOfClass_1.OutActors",
+"Node_2.Array"
+],
+[
+"Node_2.LoopBody",
+"Set_MinX_5.execute"
+],
+[
+"Node_2.Array Element",
+"K2_GetActorLocation_3.self"
+],
+[
+"K2_GetActorLocation_3.ReturnValue",
+"BreakVector_6.InVec"
+],
+[
+"FMin_4.ReturnValue",
+"Set_MinX_5.MinX"
+],
+[
+"BreakVector_6.X",
+"FMin_4.A"
+],
+[
+"Get_MinX_7.MinX",
+"FMin_4.B"
+],
+[
+"Get_MinX_7.MinX",
+"Subtract_DoubleDouble_10.B"
+],
+[
+"K2_GetActorLocation_8.ReturnValue",
+"BreakVector_9.InVec"
+],
+[
+"BreakVector_9.X",
+"Subtract_DoubleDouble_10.A"
+],
+[
+"Subtract_DoubleDouble_10.ReturnValue",
+"MapRangeClamped_18.Value"
+],
+[
+"Get_CatchupDistance_11.CatchupDistance",
+"MapRangeClamped_18.InRangeA"
+],
+[
+"Get_CatchupSlowFactor_12.CatchupSlowFactor",
+"MapRangeClamped_18.OutRangeB"
+],
+[
+"Multiply_DoubleDouble_13.ReturnValue",
+"SelectFloat_15.A"
+],
+[
+"Get_CpuSpeedFactor_14.CpuSpeedFactor",
+"Multiply_DoubleDouble_13.A"
+],
+[
+"Get_bInputEnabled_16.bInputEnabled",
+"SelectFloat_15.bPickA"
+],
+[
+"Get_CatchupRange_17.CatchupRange",
+"MapRangeClamped_18.InRangeB"
+],
+[
+"MapRangeClamped_18.ReturnValue",
+"Multiply_DoubleDouble_13.B"
+]
+],
+"pins": [
+[
+"Set_MinX_0",
+"MinX",
+"99999999.0"
+],
+[
+"SelectFloat_15",
+"B",
+"0.0"
+],
+[
+"MapRangeClamped_18",
+"OutRangeA",
+"1.0"
+]
+]
+},
+"BP_VehicleBase:SetTargetY": {
+"nodes": [
+[
+"Set_TargetY_0",
+"variable_set",
+{
+"variable": "TargetY"
+}
+]
+],
+"conns": [],
+"pins": []
+},
+"BP_VehicleBase:SetTargetOffset": {
+"nodes": [
+[
+"Set_TargetOffset_0",
+"variable_set",
+{
+"variable": "TargetOffset"
+}
+]
+],
+"conns": [],
+"pins": []
+},
+"BP_VehicleBase:SetCPU": {
+"nodes": [
+[
+"Set_bIsCPU_0",
+"variable_set",
+{
+"variable": "bIsCPU"
+}
+],
+[
+"Set_CpuSpeedFactor_1",
+"variable_set",
+{
+"variable": "CpuSpeedFactor"
+}
+],
+[
+"K2_GetActorLocation_2",
+"function_call",
+{
+"class": "Actor",
+"function": "K2_GetActorLocation"
+}
+],
+[
+"BreakVector_3",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "BreakVector"
+}
+],
+[
+"Set_TargetY_4",
+"variable_set",
+{
+"variable": "TargetY"
+}
+],
+[
+"Get_Course_5",
+"variable_get",
+{
+"variable": "Course"
+}
+],
+[
+"IsValid_6",
+"function_call",
+{
+"class": "KismetSystemLibrary",
+"function": "IsValid"
+}
+],
+[
+"Branch_7",
+"branch",
+{}
+],
+[
+"GetCenterAtX_8",
+"function_call",
+{
+"class": "SKEL_BP_RaceCourse_C",
+"function": "GetCenterAtX"
+}
+],
+[
+"Subtract_DoubleDouble_9",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "Subtract_DoubleDouble"
+}
+],
+[
+"Set_TargetOffset_10",
+"variable_set",
+{
+"variable": "TargetOffset"
+}
+],
+[
+"Set_TargetOffset_11",
+"variable_set",
+{
+"variable": "TargetOffset"
+}
+]
+],
+"conns": [
+[
+"Set_bIsCPU_0.then",
+"Set_CpuSpeedFactor_1.execute"
+],
+[
+"Set_CpuSpeedFactor_1.then",
+"Set_TargetY_4.execute"
+],
+[
+"K2_GetActorLocation_2.ReturnValue",
+"BreakVector_3.InVec"
+],
+[
+"BreakVector_3.X",
+"GetCenterAtX_8.X"
+],
+[
+"BreakVector_3.Y",
+"Set_TargetY_4.TargetY"
+],
+[
+"BreakVector_3.Y",
+"Subtract_DoubleDouble_9.A"
+],
+[
+"BreakVector_3.Y",
+"Set_TargetOffset_11.TargetOffset"
+],
+[
+"Set_TargetY_4.then",
+"Branch_7.execute"
+],
+[
+"Get_Course_5.Course",
+"IsValid_6.Object"
+],
+[
+"Get_Course_5.Course",
+"GetCenterAtX_8.self"
+],
+[
+"IsValid_6.ReturnValue",
+"Branch_7.Condition"
+],
+[
+"Branch_7.then",
+"GetCenterAtX_8.execute"
+],
+[
+"Branch_7.else",
+"Set_TargetOffset_11.execute"
+],
+[
+"GetCenterAtX_8.then",
+"Set_TargetOffset_10.execute"
+],
+[
+"GetCenterAtX_8.CenterY",
+"Subtract_DoubleDouble_9.B"
+],
+[
+"Subtract_DoubleDouble_9.ReturnValue",
+"Set_TargetOffset_10.TargetOffset"
+]
+],
+"pins": []
+},
+"BP_VehicleBase:ApplySurface": {
+"nodes": [
+[
+"Set_CurrentSurface_0",
+"variable_set",
+{
+"variable": "CurrentSurface"
+}
+],
+[
+"Set_CurrentSpeedMul_1",
+"variable_set",
+{
+"variable": "CurrentSpeedMul"
+}
+],
+[
+"Set_MaxSpeed_2",
+"member_set",
+{
+"member": "MaxSpeed",
+"class": "FloatingPawnMovement"
+}
+],
+[
+"EqualEqual_NameName_3",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "EqualEqual_NameName"
+}
+],
+[
+"EqualEqual_NameName_4",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "EqualEqual_NameName"
+}
+],
+[
+"EqualEqual_NameName_5",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "EqualEqual_NameName"
+}
+],
+[
+"SelectFloat_6",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "SelectFloat"
+}
+],
+[
+"SelectFloat_7",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "SelectFloat"
+}
+],
+[
+"SelectFloat_8",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "SelectFloat"
+}
+],
+[
+"Get_SpeedMul_Gravel_9",
+"variable_get",
+{
+"variable": "SpeedMul_Gravel"
+}
+],
+[
+"Get_SpeedMul_Asphalt_10",
+"variable_get",
+{
+"variable": "SpeedMul_Asphalt"
+}
+],
+[
+"Get_SpeedMul_Snow_11",
+"variable_get",
+{
+"variable": "SpeedMul_Snow"
+}
+],
+[
+"Get_SpeedMul_Mud_12",
+"variable_get",
+{
+"variable": "SpeedMul_Mud"
+}
+],
+[
+"Get_MaxSpeed_13",
+"variable_get",
+{
+"variable": "MaxSpeed"
+}
+],
+[
+"Get_CurrentSpeedMul_14",
+"variable_get",
+{
+"variable": "CurrentSpeedMul"
+}
+],
+[
+"Multiply_DoubleDouble_15",
+"function_call",
+{
+"class": "KismetMathLibrary",
+"function": "Multiply_DoubleDouble"
+}
+],
+[
+"Get_Movement_16",
+"variable_get",
+{
+"variable": "Movement"
+}
+]
+],
+"conns": [
+[
+"Set_CurrentSurface_0.then",
+"Set_CurrentSpeedMul_1.execute"
+],
+[
+"Set_CurrentSpeedMul_1.then",
+"Set_MaxSpeed_2.execute"
+],
+[
+"EqualEqual_NameName_3.ReturnValue",
+"SelectFloat_8.bPickA"
+],
+[
+"EqualEqual_NameName_4.ReturnValue",
+"SelectFloat_7.bPickA"
+],
+[
+"EqualEqual_NameName_5.ReturnValue",
+"SelectFloat_6.bPickA"
+],
+[
+"SelectFloat_6.ReturnValue",
+"SelectFloat_7.B"
+],
+[
+"SelectFloat_7.ReturnValue",
+"SelectFloat_8.B"
+],
+[
+"SelectFloat_8.ReturnValue",
+"Set_CurrentSpeedMul_1.CurrentSpeedMul"
+],
+[
+"Get_SpeedMul_Gravel_9.SpeedMul_Gravel",
+"SelectFloat_6.A"
+],
+[
+"Get_SpeedMul_Asphalt_10.SpeedMul_Asphalt",
+"SelectFloat_6.B"
+],
+[
+"Get_SpeedMul_Snow_11.SpeedMul_Snow",
+"SelectFloat_7.A"
+],
+[
+"Get_SpeedMul_Mud_12.SpeedMul_Mud",
+"SelectFloat_8.A"
+],
+[
+"Get_MaxSpeed_13.MaxSpeed",
+"Multiply_DoubleDouble_15.A"
+],
+[
+"Get_CurrentSpeedMul_14.CurrentSpeedMul",
+"Multiply_DoubleDouble_15.B"
+],
+[
+"Multiply_DoubleDouble_15.ReturnValue",
+"Set_MaxSpeed_2.MaxSpeed"
+],
+[
+"Get_Movement_16.Movement",
+"Set_MaxSpeed_2.self"
+]
+],
+"pins": [
+[
+"EqualEqual_NameName_3",
+"B",
+"Mud"
+],
+[
+"EqualEqual_NameName_4",
+"B",
+"Snow"
+],
+[
+"EqualEqual_NameName_5",
+"B",
+"Gravel"
+]
+]
+},
+"BP_AvoidHint:EventGraph": {
+"nodes": [
+[
+"ReceiveActorBeginOverlap",
+"event",
+{
+"event": "ReceiveActorBeginOverlap"
+}
+],
+[
+"ReceiveTick",
+"event",
+{
+"event": "ReceiveTick"
+}
+],
+[
+"ComponentBeginOverlapSignature__DelegateSignature",
+"event",
+{
+"event": "ComponentBeginOverlapSignature__DelegateSignature"
+}
+],
+[
+"Cast_0",
+"cast",
+{
+"target_class": "BP_VehicleBase_C"
+}
+],
+[
+"Get_SafeY_1",
+"variable_get",
+{
+"variable": "SafeY"
+}
+],
+[
+"Get_SafeOffset_2",
+"variable_get",
+{
+"variable": "SafeOffset"
+}
+],
+[
+"SetTargetOffset_3",
+"function_call",
+{
+"class": "SKEL_BP_VehicleBase_C",
+"function": "SetTargetOffset"
+}
+]
+],
+"conns": [
+[
+"ComponentBeginOverlapSignature__DelegateSignature.then",
+"Cast_0.execute"
+],
+[
+"ComponentBeginOverlapSignature__DelegateSignature.OtherActor",
+"Cast_0.Object"
+],
+[
+"Cast_0.then",
+"SetTargetOffset_3.execute"
+],
+[
+"Cast_0.AsBP Vehicle Base",
+"SetTargetOffset_3.self"
+],
+[
+"Get_SafeOffset_2.SafeOffset",
+"SetTargetOffset_3.NewOffset"
+]
+],
+"pins": []
+},
+"BP_Obstacle:EventGraph": {
+"nodes": [
+[
+"ReceiveActorBeginOverlap",
+"event",
+{
+"event": "ReceiveActorBeginOverlap"
+}
+],
+[
+"ReceiveTick",
+"event",
+{
+"event": "ReceiveTick"
+}
+],
+[
+"ComponentBeginOverlapSignature__DelegateSignature",
+"event",
+{
+"event": "ComponentBeginOverlapSignature__DelegateSignature"
+}
+],
+[
+"Cast_0",
+"cast",
+{
+"target_class": "BP_VehicleBase_C"
+}
+],
+[
+"ApplySurface_1",
+"function_call",
+{
+"class": "SKEL_BP_VehicleBase_C",
+"function": "ApplySurface"
+}
+],
+[
+"Get_SurfaceType_2",
+"variable_get",
+{
+"variable": "SurfaceType"
+}
+],
+[
+"ReceiveBeginPlay",
+"event",
+{
+"event": "ReceiveBeginPlay"
+}
+],
+[
+"Node_3",
+"spawner_key",
+{
+"key": "NODE K2Node_MacroInstance"
+}
+],
+[
+"Cast_4",
+"cast",
+{
+"target_class": "BP_VehicleBase_C"
+}
+],
+[
+"ApplySurface_5",
+"function_call",
+{
+"class": "SKEL_BP_VehicleBase_C",
+"function": "ApplySurface"
+}
+],
+[
+"Get_SurfaceType_6",
+"variable_get",
+{
+"variable": "SurfaceType"
+}
+],
+[
+"GetOverlappingActors_7",
+"function_call",
+{
+"class": "Actor",
+"function": "GetOverlappingActors"
+}
+],
+[
+"ComponentEndOverlapSignature__DelegateSignature",
+"event",
+{
+"event": "ComponentEndOverlapSignature__DelegateSignature"
+}
+],
+[
+"Cast_8",
+"cast",
+{
+"target_class": "BP_VehicleBase_C"
+}
+],
+[
+"ApplySurface_9",
+"function_call",
+{
+"class": "SKEL_BP_VehicleBase_C",
+"function": "ApplySurface"
+}
+],
+[
+"Get_RestoreSurface_10",
+"variable_get",
+{
+"variable": "RestoreSurface"
+}
+]
+],
+"conns": [
+[
+"ComponentBeginOverlapSignature__DelegateSignature.then",
+"Cast_0.execute"
+],
+[
+"ComponentBeginOverlapSignature__DelegateSignature.OtherActor",
+"Cast_0.Object"
+],
+[
+"Cast_0.then",
+"ApplySurface_1.execute"
+],
+[
+"Cast_0.AsBP Vehicle Base",
+"ApplySurface_1.self"
+],
+[
+"Get_SurfaceType_2.SurfaceType",
+"ApplySurface_1.Surface"
+],
+[
+"ReceiveBeginPlay.then",
+"Node_3.Exec"
+],
+[
+"Node_3.LoopBody",
+"Cast_4.execute"
+],
+[
+"Node_3.Array Element",
+"Cast_4.Object"
+],
+[
+"Cast_4.then",
+"ApplySurface_5.execute"
+],
+[
+"Cast_4.AsBP Vehicle Base",
+"ApplySurface_5.self"
+],
+[
+"Get_SurfaceType_6.SurfaceType",
+"ApplySurface_5.Surface"
+],
+[
+"GetOverlappingActors_7.OverlappingActors",
+"Node_3.Array"
+],
+[
+"ComponentEndOverlapSignature__DelegateSignature.then",
+"Cast_8.execute"
+],
+[
+"ComponentEndOverlapSignature__DelegateSignature.OtherActor",
+"Cast_8.Object"
+],
+[
+"Cast_8.then",
+"ApplySurface_9.execute"
+],
+[
+"Cast_8.AsBP Vehicle Base",
+"ApplySurface_9.self"
+],
+[
+"Get_RestoreSurface_10.RestoreSurface",
+"ApplySurface_9.Surface"
+]
+],
+"pins": []
+},
+"BP_Field:EventGraph": {
+"nodes": [
+[
+"ReceiveActorBeginOverlap",
+"event",
+{
+"event": "ReceiveActorBeginOverlap"
+}
+],
+[
+"ReceiveTick",
+"event",
+{
+"event": "ReceiveTick"
+}
+],
+[
+"ComponentBeginOverlapSignature__DelegateSignature",
+"event",
+{
+"event": "ComponentBeginOverlapSignature__DelegateSignature"
+}
+],
+[
+"Cast_0",
+"cast",
+{
+"target_class": "BP_VehicleBase_C"
+}
+],
+[
+"ApplySurface_1",
+"function_call",
+{
+"class": "SKEL_BP_VehicleBase_C",
+"function": "ApplySurface"
+}
+],
+[
+"Get_SurfaceType_2",
+"variable_get",
+{
+"variable": "SurfaceType"
+}
+],
+[
+"ReceiveBeginPlay",
+"event",
+{
+"event": "ReceiveBeginPlay"
+}
+],
+[
+"Node_3",
+"spawner_key",
+{
+"key": "NODE K2Node_MacroInstance"
+}
+],
+[
+"Cast_4",
+"cast",
+{
+"target_class": "BP_VehicleBase_C"
+}
+],
+[
+"ApplySurface_5",
+"function_call",
+{
+"class": "SKEL_BP_VehicleBase_C",
+"function": "ApplySurface"
+}
+],
+[
+"Get_SurfaceType_6",
+"variable_get",
+{
+"variable": "SurfaceType"
+}
+],
+[
+"GetOverlappingActors_7",
+"function_call",
+{
+"class": "Actor",
+"function": "GetOverlappingActors"
+}
+]
+],
+"conns": [
+[
+"ComponentBeginOverlapSignature__DelegateSignature.then",
+"Cast_0.execute"
+],
+[
+"ComponentBeginOverlapSignature__DelegateSignature.OtherActor",
+"Cast_0.Object"
+],
+[
+"Cast_0.then",
+"ApplySurface_1.execute"
+],
+[
+"Cast_0.AsBP Vehicle Base",
+"ApplySurface_1.self"
+],
+[
+"Get_SurfaceType_2.SurfaceType",
+"ApplySurface_1.Surface"
+],
+[
+"ReceiveBeginPlay.then",
+"Node_3.Exec"
+],
+[
+"Node_3.LoopBody",
+"Cast_4.execute"
+],
+[
+"Node_3.Array Element",
+"Cast_4.Object"
+],
+[
+"Cast_4.then",
+"ApplySurface_5.execute"
+],
+[
+"Cast_4.AsBP Vehicle Base",
+"ApplySurface_5.self"
+],
+[
+"Get_SurfaceType_6.SurfaceType",
+"ApplySurface_5.Surface"
+],
+[
+"GetOverlappingActors_7.OverlappingActors",
+"Node_3.Array"
+]
+],
+"pins": []
+}
+}

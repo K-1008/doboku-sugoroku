@@ -1,0 +1,77 @@
+{
+ "Link_11_0": {
+  "mesh": "/Game/Cartoon_City_Free/Meshes/Sidewalks/SM_Set_B_Tiles_01.SM_Set_B_Tiles_01",
+  "mats": [
+   "/Game/Doboroku/Map/Materials/CC/M_Asphalt_Dark_Gray_Dark.M_Asphalt_Dark_Gray_Dark",
+   "/Game/Doboroku/Map/Materials/CC/M_Asphalt_Dark_Gray_Dark.M_Asphalt_Dark_Gray_Dark",
+   "/Game/Doboroku/Map/Materials/CC/M_Asphalt_Dark_Gray_Dark.M_Asphalt_Dark_Gray_Dark",
+   "/Game/Doboroku/Map/Materials/CC/M_Asphalt_Dark_Gray_Dark.M_Asphalt_Dark_Gray_Dark"
+  ],
+  "loc": [
+   -26500.0,
+   14800.0,
+   23.60627555847168
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   0.4266666666666667,
+   1.0
+  ],
+  "folder": "Town/Links"
+ },
+ "Patch_Mouth_Link_11_0_2": {
+  "mesh": "/Game/Doboroku/Map/Patches/SM_Patch_Mouth_Link_11_0_2.SM_Patch_Mouth_Link_11_0_2",
+  "mats": [
+   "/Game/Doboroku/Map/Materials/CC/M_Asphalt_Dark_Gray_Dark.M_Asphalt_Dark_Gray_Dark"
+  ],
+  "loc": [
+   -26558.825,
+   15218.325,
+   28.2
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "folder": "Town/Patches"
+ },
+ "RM_Walk_64": {
+  "mesh": "/Game/Cartoon_City_Free/Meshes/Sidewalks/SM_Set_B_Tiles_09.SM_Set_B_Tiles_09",
+  "mats": [
+   "/Game/Doboroku/Map/Materials/CC/M_Tile_1_Dark.M_Tile_1_Dark"
+  ],
+  "loc": [
+   -25630.0,
+   13730.0,
+   42.0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   0.2,
+   0.9733333333333334,
+   1.0
+  ],
+  "folder": "Town/RightMap"
+ },
+ "RM_Walk_65": {
+  "mesh": "/Game/Cartoon_City_Free/Meshes/Sidewalks/SM_Set_B_Tiles_09.SM_Set_B_Tiles_09",
+  "mats": [
+   "/Game/Doboroku/Map/Materials/CC/M_Tile_1_Dark.M_Tile_1_Dark"
+  ],
+  "loc": [
+   -27370.0,
+   13730.0,
+   42.0
+  ],
+  "yaw": 0.0,
+  "scale": [
+   0.2,
+   0.9733333333333334,
+   1.0
+  ],
+  "folder": "Town/RightMap"
+ }
+}

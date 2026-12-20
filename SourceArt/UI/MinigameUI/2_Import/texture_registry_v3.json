@@ -1,0 +1,25 @@
+{
+ "note": "Textures_v3: tex = display x2",
+ "textures": {
+  "T_Pipe_DirtRemain": {
+   "texture": [
+    678,
+    240
+   ],
+   "display": [
+    339,
+    120
+   ]
+  },
+  "T_Pipe_SewageWarning": {
+   "texture": [
+    1422,
+    616
+   ],
+   "display": [
+    711,
+    308
+   ]
+  }
+ }
+}

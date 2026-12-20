@@ -1,0 +1,5 @@
+﻿---,Label,Segments,Cost,Point,Category,RequiredFacility,Icon,IconDisabled
+BridgeRetrofit,橋の耐震補強,橋:はし|の|耐震補強:たいしんほきょう,2,1,安全,Bridge,/Game/UI/Common/Textures/T_Icon_Bridge.T_Icon_Bridge,/Game/UI/Common/Textures/T_Icon_Bridge_Disabled.T_Icon_Bridge_Disabled
+BuildingRetrofit,建物の耐震補強,建物:たてもの|の|耐震補強:たいしんほきょう,3,2,安全,,/Game/UI/Common/Textures/T_Icon_BuildingRetrofit.T_Icon_BuildingRetrofit,/Game/UI/Common/Textures/T_Icon_BuildingRetrofit_Disabled.T_Icon_BuildingRetrofit_Disabled
+Floodgate,水門,水門:すいもん,3,2,安全,,/Game/UI/Common/Textures/T_Icon_Floodgate.T_Icon_Floodgate,/Game/UI/Common/Textures/T_Icon_Floodgate_Disabled.T_Icon_Floodgate_Disabled
+RetainingWall,擁壁,擁壁:ようへき,4,3,安全,,/Game/UI/Common/Textures/T_Icon_RetainingWall.T_Icon_RetainingWall,/Game/UI/Common/Textures/T_Icon_RetainingWall_Disabled.T_Icon_RetainingWall_Disabled

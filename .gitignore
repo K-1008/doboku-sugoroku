@@ -1,0 +1,120 @@
+# Unreal Engine generated folders (any depth, incl. Plugins/*)
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+Build/
+.vs/
+
+# Visual Studio
+*.sln
+*.VC.db
+
+# Archives
+*.zip
+
+# Packaged builds / submission copies / other VCS
+/Packaged/
+/PackagedDev/
+/提出用/
+/最終提出/
+/.diversion/
+
+# External assets (Fab / Marketplace / free packs) - not redistributable
+/Content/OldWest/
+/Content/Modular_Rural_Cabin/
+/Content/ProceduralBuildingGenerator/
+/Content/Construction_VOL2/
+/Content/IndustrialPropsPack/
+/Content/StyleHex_Studio/
+/Content/_SplineVFX/
+/Content/Cartoon_City_Free/
+/Content/Warehouse_Building/
+/Content/BluBlu/
+/Content/Downwash_Dust_FX/
+/Content/ModernStreetProps_01/
+/Content/Fab/
+
+# Per-user editor folder
+/Content/Developers/
+
+# Editor-only AI plugin with its own git repo
+/Plugins/VibeUE/
+
+# Design docs / reference images (README images added individually later)
+/Docs/
+
+# TerrainGen plan backups (keep town_fill_plan_all.json and _mask.json)
+/Tools/TerrainGen/town_fill_plan_all.bak_*.json
+/Tools/TerrainGen/town_fill_plan_all.before_*.json
+/Tools/TerrainGen/town_fill_plan_all.prev.json
+/Tools/TerrainGen/town_fill_plan_all_before_*.json
+/Tools/TerrainGen/town_fill_plan_all_prev.json
+
+# Tripo-generated models (license) and third-party materials
+/Content/Doboroku/Map/Models/Apartment_LowPoly/
+/Content/Doboroku/Map/Models/Apartment_Modern/
+/Content/Doboroku/Map/Models/Bakery/
+/Content/Doboroku/Map/Models/Breakwater_Lighthouse/
+/Content/Doboroku/Map/Models/Bridge_Damaged2/
+/Content/Doboroku/Map/Models/Bridge_Normal/
+/Content/Doboroku/Map/Models/Bridge_Reinforced/
+/Content/Doboroku/Map/Models/Bridge_Reinforced2/
+/Content/Doboroku/Map/Models/Building_Damaged_Concrete/
+/Content/Doboroku/Map/Models/Building_Modern/
+/Content/Doboroku/Map/Models/CityHall/
+/Content/Doboroku/Map/Models/Concrete_Seawall/
+/Content/Doboroku/Map/Models/ConvenienceStore/
+/Content/Doboroku/Map/Models/Dam_Gate/
+/Content/Doboroku/Map/Models/Dam_Normal/
+/Content/Doboroku/Map/Models/Guardrail/
+/Content/Doboroku/Map/Models/Harbor/
+/Content/Doboroku/Map/Models/House_B/
+/Content/Doboroku/Map/Models/House_B2/
+/Content/Doboroku/Map/Models/House_C/
+/Content/Doboroku/Map/Models/House_Damaged/
+/Content/Doboroku/Map/Models/House_LowPoly/
+/Content/Doboroku/Map/Models/House_Stylized/
+/Content/Doboroku/Map/Models/Lighthouse/
+/Content/Doboroku/Map/Models/OfficeBuilding_Normal/
+/Content/Doboroku/Map/Models/OfficeBuilding_Reinforced/
+/Content/Doboroku/Map/Models/Office_LowPoly_Normal/
+/Content/Doboroku/Map/Models/Pier_Lighthouse/
+/Content/Doboroku/Map/Models/Port_ContainerYard/
+/Content/Doboroku/Map/Models/SewagePlant/
+/Content/Doboroku/Map/Models/StopSign/
+/Content/Doboroku/Map/Models/TunnelEntrance/
+/Content/Doboroku/Map/Models/WaterGate/
+/Content/Meshes/Bulldozer/
+/Content/Meshes/DumpTruck/
+/Content/Meshes/RoadRoller/
+/Content/Meshes/WheelLoader/
+/Content/Meshes/Obstacles/Crack/
+/Content/Meshes/Obstacles/Mud/
+/Content/Meshes/Obstacles/Rock/
+/Content/Meshes/Obstacles/Snow/
+/Content/Meshes/Obstacles/Snowman/
+/Content/Doboroku/Characters/Result/P1/
+/Content/Doboroku/Characters/Result/P2/
+/Content/Doboroku/Characters/Result/P3/
+/Content/Doboroku/Characters/Result/P4/
+/Content/Doboroku/Map/Foliage/
+/Content/Doboroku/Map/Materials/MI_WW_*.uasset
+
+# Tripo-generated player pieces / pipe-cleaner minigame meshes (no Blueprints inside)
+/Content/Characters/
+/Content/MiniGames/PipeCleaner/Meshes/
+
+# DT3D models (unknown origin)
+/Content/Doboroku/Map/Models/Bridge_Damaged/
+/Content/Doboroku/Map/Models/House_D/
+/Content/Doboroku/Map/Models/RetainingWall/
+
+# Street props (likely from ModernStreetProps pack)
+/Content/Meshes/SM_*.uasset
+
+# Pack promo images / local agent settings
+/Construction_VOL2.png
+/OldWest_VOL4.png
+/.claude/settings.local.json
+/.codex/config.toml

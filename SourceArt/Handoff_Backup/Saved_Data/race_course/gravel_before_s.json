@@ -1,0 +1,600 @@
+[
+ {
+  "label": "Road_Gravel",
+  "class": "StaticMeshActor",
+  "loc": [
+   6750.0,
+   26000.0,
+   -10.0
+  ],
+  "rot": 0.0,
+  "scale": [
+   135.0,
+   48.0,
+   0.2
+  ],
+  "mat": "/Game/Materials/MI_Gravel.MI_Gravel"
+ },
+ {
+  "label": "Wall_L_Gravel",
+  "class": "StaticMeshActor",
+  "loc": [
+   5950.0,
+   28425.0,
+   400.0
+  ],
+  "rot": 0.0,
+  "scale": [
+   151.0,
+   0.5,
+   8.0
+  ],
+  "mat": "/Game/Materials/MI_Wall.MI_Wall"
+ },
+ {
+  "label": "Wall_R_Gravel",
+  "class": "StaticMeshActor",
+  "loc": [
+   5950.0,
+   23575.0,
+   400.0
+  ],
+  "rot": 0.0,
+  "scale": [
+   151.0,
+   0.5,
+   8.0
+  ],
+  "mat": "/Game/Materials/MI_Wall.MI_Wall"
+ },
+ {
+  "label": "StartLine_Gravel",
+  "class": "StaticMeshActor",
+  "loc": [
+   100.0,
+   26000.0,
+   1.5
+  ],
+  "rot": 0.0,
+  "scale": [
+   0.3,
+   48.0,
+   0.01
+  ],
+  "mat": "/Game/Materials/MI_LaneLine.MI_LaneLine"
+ },
+ {
+  "label": "GoalLine_Gravel",
+  "class": "StaticMeshActor",
+  "loc": [
+   11800.0,
+   26000.0,
+   1.5
+  ],
+  "rot": 0.0,
+  "scale": [
+   4.0,
+   48.0,
+   0.01
+  ],
+  "mat": "/Game/Materials/MI_GoalChecker.MI_GoalChecker"
+ },
+ {
+  "label": "PlayerStart_Gravel",
+  "class": "PlayerStart",
+  "loc": [
+   200.0,
+   26000.0,
+   160.0
+  ],
+  "rot": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "label": "Field_Gravel",
+  "class": "BP_Field_C",
+  "loc": [
+   6000.0,
+   26000.0,
+   100.0
+  ],
+  "rot": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "box": [
+   6000.0,
+   2400.0,
+   200.0
+  ]
+ },
+ {
+  "label": "GoalPost_L_Gravel",
+  "class": "StaticMeshActor",
+  "loc": [
+   11900.0,
+   28480.0,
+   200.0
+  ],
+  "rot": 0.0,
+  "scale": [
+   0.4,
+   0.4,
+   4.0
+  ],
+  "mat": "/Game/Materials/MI_Goal.MI_Goal"
+ },
+ {
+  "label": "GoalPost_R_Gravel",
+  "class": "StaticMeshActor",
+  "loc": [
+   11900.0,
+   23520.0,
+   200.0
+  ],
+  "rot": 0.0,
+  "scale": [
+   0.4,
+   0.4,
+   4.0
+  ],
+  "mat": "/Game/Materials/MI_Goal.MI_Goal"
+ },
+ {
+  "label": "GoalTrigger_Gravel",
+  "class": "BP_GoalTrigger_C",
+  "loc": [
+   11900.0,
+   26000.0,
+   150.0
+  ],
+  "rot": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "box": [
+   100.0,
+   2400.0,
+   300.0
+  ]
+ },
+ {
+  "label": "EndWall_Gravel",
+  "class": "StaticMeshActor",
+  "loc": [
+   13500.0,
+   26000.0,
+   400.0
+  ],
+  "rot": 0.0,
+  "scale": [
+   0.5,
+   48.5,
+   8.0
+  ],
+  "mat": "/Game/Materials/MI_Wall.MI_Wall"
+ },
+ {
+  "label": "Obstacle_Gravel_00",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   3000.0,
+   25400.0,
+   0.0
+  ],
+  "rot": 177.76,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "box": [
+   86.0,
+   101.0,
+   62.0
+  ],
+  "mat": "/Game/Materials/MI_Obstacle_Rock.MI_Obstacle_Rock"
+ },
+ {
+  "label": "Obstacle_Gravel_01",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   3000.0,
+   26600.0,
+   0.0
+  ],
+  "rot": -95.05,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "box": [
+   86.0,
+   101.0,
+   62.0
+  ],
+  "mat": "/Game/Materials/MI_Obstacle_Rock.MI_Obstacle_Rock"
+ },
+ {
+  "label": "Obstacle_Gravel_02",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   5200.0,
+   25400.0,
+   0.0
+  ],
+  "rot": -117.94,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "box": [
+   86.0,
+   101.0,
+   62.0
+  ],
+  "mat": "/Game/Materials/MI_Obstacle_Rock.MI_Obstacle_Rock"
+ },
+ {
+  "label": "Obstacle_Gravel_03",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   5800.0,
+   27800.0,
+   0.0
+  ],
+  "rot": 142.64,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "box": [
+   86.0,
+   101.0,
+   62.0
+  ],
+  "mat": "/Game/Materials/MI_Obstacle_Rock.MI_Obstacle_Rock"
+ },
+ {
+  "label": "Obstacle_Gravel_04",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   7400.0,
+   26600.0,
+   0.0
+  ],
+  "rot": 69.44,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "box": [
+   86.0,
+   101.0,
+   62.0
+  ],
+  "mat": "/Game/Materials/MI_Obstacle_Rock.MI_Obstacle_Rock"
+ },
+ {
+  "label": "Obstacle_Gravel_05",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   7800.0,
+   24200.0,
+   0.0
+  ],
+  "rot": -102.43,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "box": [
+   86.0,
+   101.0,
+   62.0
+  ],
+  "mat": "/Game/Materials/MI_Obstacle_Rock.MI_Obstacle_Rock"
+ },
+ {
+  "label": "Obstacle_Gravel_06",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   9600.0,
+   25400.0,
+   0.0
+  ],
+  "rot": -97.03,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "box": [
+   86.0,
+   101.0,
+   62.0
+  ],
+  "mat": "/Game/Materials/MI_Obstacle_Rock.MI_Obstacle_Rock"
+ },
+ {
+  "label": "Obstacle_Gravel_07",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   9600.0,
+   26600.0,
+   0.0
+  ],
+  "rot": -132.57,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "box": [
+   86.0,
+   101.0,
+   62.0
+  ],
+  "mat": "/Game/Materials/MI_Obstacle_Rock.MI_Obstacle_Rock"
+ },
+ {
+  "label": "Arch_Gravel",
+  "class": "StaticMeshActor",
+  "loc": [
+   -1600.0,
+   26000.0,
+   0.0
+  ],
+  "rot": 0.0,
+  "scale": [
+   15.1,
+   1.0,
+   1.0
+  ],
+  "mat": "/Game/Materials/MI_Wall.MI_Wall"
+ },
+ {
+  "label": "ArchEndCap_Gravel",
+  "class": "StaticMeshActor",
+  "loc": [
+   13475.0,
+   26000.0,
+   0.0
+  ],
+  "rot": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mat": "/Game/Materials/MI_Wall.MI_Wall"
+ },
+ {
+  "label": "ArchStartCap_Gravel",
+  "class": "StaticMeshActor",
+  "loc": [
+   -1650.0,
+   26000.0,
+   0.0
+  ],
+  "rot": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mat": "/Game/Materials/MI_Wall.MI_Wall"
+ },
+ {
+  "label": "StartWall_Gravel",
+  "class": "StaticMeshActor",
+  "loc": [
+   -1625.0,
+   26000.0,
+   400.0
+  ],
+  "rot": 0.0,
+  "scale": [
+   0.5,
+   48.5,
+   8.0
+  ],
+  "mat": "/Game/Materials/MI_Wall.MI_Wall"
+ },
+ {
+  "label": "RaceCourse_Gravel",
+  "class": "BP_RaceCourse_C",
+  "loc": [
+   0.0,
+   26000.0,
+   0.0
+  ],
+  "rot": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "label": "AvoidHint_Gravel_1",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   1900.0,
+   25400.0,
+   100.0
+  ],
+  "rot": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "box": [
+   900.0,
+   200.0,
+   200.0
+  ],
+  "SafeOffset": -1800.0
+ },
+ {
+  "label": "AvoidHint_Gravel_2",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   1900.0,
+   26600.0,
+   100.0
+  ],
+  "rot": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "box": [
+   900.0,
+   200.0,
+   200.0
+  ],
+  "SafeOffset": 1800.0
+ },
+ {
+  "label": "AvoidHint_Gravel_3",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   4100.0,
+   25400.0,
+   100.0
+  ],
+  "rot": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "box": [
+   900.0,
+   200.0,
+   200.0
+  ],
+  "SafeOffset": -1800.0
+ },
+ {
+  "label": "AvoidHint_Gravel_4",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   6300.0,
+   26600.0,
+   100.0
+  ],
+  "rot": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "box": [
+   900.0,
+   200.0,
+   200.0
+  ],
+  "SafeOffset": 1800.0
+ },
+ {
+  "label": "AvoidHint_Gravel_5",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   8500.0,
+   25400.0,
+   100.0
+  ],
+  "rot": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "box": [
+   900.0,
+   200.0,
+   200.0
+  ],
+  "SafeOffset": -1800.0
+ },
+ {
+  "label": "AvoidHint_Gravel_6",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   8500.0,
+   26600.0,
+   100.0
+  ],
+  "rot": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "box": [
+   900.0,
+   200.0,
+   200.0
+  ],
+  "SafeOffset": 1800.0
+ },
+ {
+  "label": "AvoidHint_Gravel_7",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   4700.0,
+   27800.0,
+   100.0
+  ],
+  "rot": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "box": [
+   900.0,
+   200.0,
+   200.0
+  ],
+  "SafeOffset": 600.0
+ },
+ {
+  "label": "AvoidHint_Gravel_8",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   6700.0,
+   24200.0,
+   100.0
+  ],
+  "rot": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "box": [
+   900.0,
+   200.0,
+   200.0
+  ],
+  "SafeOffset": -600.0
+ }
+]

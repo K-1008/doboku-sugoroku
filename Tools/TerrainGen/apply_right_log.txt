@@ -1,0 +1,67 @@
+DELETED Town_Bush_38
+DELETED Town_Bush_39
+DELETED Town_Bush_40
+DELETED Town_Bush_41
+DELETED Town_Bush_42
+DELETED Town_Sidewalk_000
+DELETED Town_Sidewalk_001
+DELETED Town_Sidewalk_018
+DELETED Town_Sidewalk_019
+DELETED Town_Sidewalk_030
+DELETED Town_Sidewalk_031
+DELETED Town_Sidewalk_042
+DELETED Town_Sidewalk_043
+DELETED Town_Sidewalk_066
+DELETED Town_Sidewalk_067
+DELETED Town_Sidewalk_071
+DELETED Town_Sidewalk_072
+DELETED Town_Sidewalk_089
+DELETED Town_Sidewalk_090
+DELETED Town_Sidewalk_091
+DELETED Town_Sidewalk_092
+DELETED Town_Sidewalk_119
+DELETED Town_Sidewalk_120
+DELETED Town_Sidewalk_144
+DELETED Town_Sidewalk_145
+DELETED Town_Sidewalk_158
+DELETED Town_Sidewalk_159
+DELETED Town_Sidewalk_164
+DELETED Town_Sidewalk_165
+DELETED Town_Sidewalk_185
+DELETED Town_Sidewalk_186
+DELETED Town_Sidewalk_196
+DELETED Town_Sidewalk_199
+DELETED Town_Sidewalk_200
+DELETED Town_Sidewalk_201
+DELETED Town_Sidewalk_202
+DELETED Town_Street_103
+DELETED Town_Street_104
+DELETED Town_Street_105
+DELETED Town_Street_106
+DELETED Town_Street_107
+DELETED Town_Street_108
+DELETED Town_Street_109
+DELETED Town_Street_110
+DELETED Town_Street_113
+DELETED Town_Street_114
+DELETED Town_Street_115
+DELETED Town_Street_116
+DELETED Town_Street_117
+DELETED Town_Street_118
+DELETED Town_Street_119
+DELETED Town_Street_120
+DELETED Town_Tree_00
+DELETED Town_Tree_01
+DELETED Town_Tree_02
+DELETED Town_Tree_03
+DELETED Town_Tree_04
+DELETED Town_Tree_07
+DELETED Town_Tree_10
+DELETED Town_Tree_17
+LOT HouseLot_right_00 -> Town_House_right_47 at (-31200,5520) yaw -90
+LOT HouseLot_right_01 -> Town_House_right_41 at (-36300,3480) yaw 90
+LOT HouseLot_right_02 -> Town_House_right_39 at (-34000,-5020) yaw 90
+LOT HouseLot_right_03 -> Town_House_right_46 at (-29800,-5020) yaw 90
+LOT HouseLot_right_04 -> Town_House_right_45 at (-25480,5600) yaw 180
+LOT HouseLot_right_05 -> Town_House_right_43 at (-25480,10000) yaw 180
+MODIFIED office

@@ -1,0 +1,166 @@
+[
+ {
+  "surf": "Mud",
+  "round": 0,
+  "limit": 22.3,
+  "t0": 11.523367810994387,
+  "go": 0.19,
+  "v": {
+   "0": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 9.22,
+    "stops": [],
+    "hits": [],
+    "maxx": 12469
+   },
+   "1": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 10.26,
+    "stops": [],
+    "hits": [],
+    "maxx": 12312
+   },
+   "2": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 11.43,
+    "stops": [],
+    "hits": [],
+    "maxx": 12132
+   },
+   "3": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 12.13,
+    "stops": [],
+    "hits": [],
+    "maxx": 11418
+   }
+  }
+ },
+ {
+  "surf": "Mud",
+  "round": 1,
+  "limit": 22.3,
+  "t0": 26.665158912539482,
+  "go": 0.18,
+  "v": {
+   "0": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 9.6,
+    "stops": [],
+    "hits": [],
+    "maxx": 12348
+   },
+   "1": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 18.05,
+    "stops": [],
+    "hits": [],
+    "maxx": 8737
+   },
+   "2": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 13.04,
+    "stops": [],
+    "hits": [],
+    "maxx": 12057
+   },
+   "3": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 8.6,
+    "stops": [],
+    "hits": [],
+    "maxx": 12452
+   }
+  }
+ },
+ {
+  "surf": "Mud",
+  "round": 2,
+  "limit": 22.3,
+  "t0": 47.722224209457636,
+  "go": 0.18,
+  "v": {
+   "0": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 9.02,
+    "stops": [],
+    "hits": [],
+    "maxx": 12444
+   },
+   "1": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 15.83,
+    "stops": [],
+    "hits": [],
+    "maxx": 11419
+   },
+   "2": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 14.54,
+    "stops": [],
+    "hits": [],
+    "maxx": 12062
+   },
+   "3": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 9.64,
+    "stops": [],
+    "hits": [],
+    "maxx": 12373
+   }
+  }
+ },
+ {
+  "surf": "None",
+  "round": 3,
+  "limit": 35.0,
+  "t0": 66.56034760922194,
+  "go": 0.19,
+  "v": {
+   "0": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 35.0,
+    "stops": [],
+    "hits": [],
+    "maxx": 2644
+   },
+   "1": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 35.0,
+    "stops": [],
+    "hits": [],
+    "maxx": 734
+   },
+   "2": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 35.0,
+    "stops": [],
+    "hits": [],
+    "maxx": 1044
+   },
+   "3": {
+    "machine": "WheelLoader",
+    "cpu": true,
+    "finish": 35.0,
+    "stops": [],
+    "hits": [],
+    "maxx": 3591
+   }
+  }
+ }
+]

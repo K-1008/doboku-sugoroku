@@ -1,0 +1,731 @@
+{
+ "before": [
+  {
+   "label": "GoalLine_Gravel",
+   "class": "StaticMeshActor",
+   "loc": [
+    11800.0,
+    26000.0,
+    1.5
+   ],
+   "yaw": 0.0
+  },
+  {
+   "label": "GoalTrigger_Gravel",
+   "class": "BP_GoalTrigger_C",
+   "loc": [
+    11900.0,
+    26000.0,
+    150.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    100.0,
+    2400.0,
+    300.0
+   ]
+  },
+  {
+   "label": "GoalPost_L_Gravel",
+   "class": "StaticMeshActor",
+   "loc": [
+    11900.0,
+    28480.0,
+    200.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "label": "GoalPost_R_Gravel",
+   "class": "StaticMeshActor",
+   "loc": [
+    11900.0,
+    23520.0,
+    200.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "label": "EndWall_Gravel",
+   "class": "StaticMeshActor",
+   "loc": [
+    13500.0,
+    26000.0,
+    400.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "label": "ArchEndCap_Gravel",
+   "class": "StaticMeshActor",
+   "loc": [
+    13475.0,
+    26000.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "label": "Road_Gravel",
+   "class": "StaticMeshActor",
+   "loc": [
+    6750.0,
+    26000.0,
+    -10.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "label": "Wall_L_Gravel",
+   "class": "StaticMeshActor",
+   "loc": [
+    5950.0,
+    28425.0,
+    400.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "label": "Wall_R_Gravel",
+   "class": "StaticMeshActor",
+   "loc": [
+    5950.0,
+    23575.0,
+    400.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "label": "Arch_Gravel",
+   "class": "StaticMeshActor",
+   "loc": [
+    -1600.0,
+    26000.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "label": "Obstacle_Gravel_00",
+   "class": "BP_RaceObstacle_Rock_C",
+   "loc": [
+    3000.0,
+    25400.0,
+    0.0
+   ],
+   "yaw": 177.76,
+   "box": [
+    86.0,
+    101.0,
+    62.0
+   ]
+  },
+  {
+   "label": "Obstacle_Gravel_01",
+   "class": "BP_RaceObstacle_Rock_C",
+   "loc": [
+    3000.0,
+    26600.0,
+    0.0
+   ],
+   "yaw": -95.05,
+   "box": [
+    86.0,
+    101.0,
+    62.0
+   ]
+  },
+  {
+   "label": "Obstacle_Gravel_02",
+   "class": "BP_RaceObstacle_Rock_C",
+   "loc": [
+    5200.0,
+    25400.0,
+    0.0
+   ],
+   "yaw": -117.94,
+   "box": [
+    86.0,
+    101.0,
+    62.0
+   ]
+  },
+  {
+   "label": "Obstacle_Gravel_03",
+   "class": "BP_RaceObstacle_Rock_C",
+   "loc": [
+    5800.0,
+    27800.0,
+    0.0
+   ],
+   "yaw": 142.64,
+   "box": [
+    86.0,
+    101.0,
+    62.0
+   ]
+  },
+  {
+   "label": "Obstacle_Gravel_04",
+   "class": "BP_RaceObstacle_Rock_C",
+   "loc": [
+    7400.0,
+    26600.0,
+    0.0
+   ],
+   "yaw": 69.44,
+   "box": [
+    86.0,
+    101.0,
+    62.0
+   ]
+  },
+  {
+   "label": "Obstacle_Gravel_05",
+   "class": "BP_RaceObstacle_Rock_C",
+   "loc": [
+    7800.0,
+    24200.0,
+    0.0
+   ],
+   "yaw": -102.43,
+   "box": [
+    86.0,
+    101.0,
+    62.0
+   ]
+  },
+  {
+   "label": "Obstacle_Gravel_06",
+   "class": "BP_RaceObstacle_Rock_C",
+   "loc": [
+    9600.0,
+    25400.0,
+    0.0
+   ],
+   "yaw": -97.03,
+   "box": [
+    86.0,
+    101.0,
+    62.0
+   ]
+  },
+  {
+   "label": "Obstacle_Gravel_07",
+   "class": "BP_RaceObstacle_Rock_C",
+   "loc": [
+    9600.0,
+    26600.0,
+    0.0
+   ],
+   "yaw": -132.57,
+   "box": [
+    86.0,
+    101.0,
+    62.0
+   ]
+  },
+  {
+   "label": "AvoidHint_Gravel_1",
+   "class": "BP_AvoidHint_C",
+   "loc": [
+    1900.0,
+    25400.0,
+    100.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    900.0,
+    200.0,
+    200.0
+   ],
+   "SafeOffset": -1800.0
+  },
+  {
+   "label": "AvoidHint_Gravel_2",
+   "class": "BP_AvoidHint_C",
+   "loc": [
+    1900.0,
+    26600.0,
+    100.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    900.0,
+    200.0,
+    200.0
+   ],
+   "SafeOffset": 1800.0
+  },
+  {
+   "label": "AvoidHint_Gravel_3",
+   "class": "BP_AvoidHint_C",
+   "loc": [
+    4100.0,
+    25400.0,
+    100.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    900.0,
+    200.0,
+    200.0
+   ],
+   "SafeOffset": -1800.0
+  },
+  {
+   "label": "AvoidHint_Gravel_4",
+   "class": "BP_AvoidHint_C",
+   "loc": [
+    6300.0,
+    26600.0,
+    100.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    900.0,
+    200.0,
+    200.0
+   ],
+   "SafeOffset": 1800.0
+  },
+  {
+   "label": "AvoidHint_Gravel_5",
+   "class": "BP_AvoidHint_C",
+   "loc": [
+    8500.0,
+    25400.0,
+    100.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    900.0,
+    200.0,
+    200.0
+   ],
+   "SafeOffset": -1800.0
+  },
+  {
+   "label": "AvoidHint_Gravel_6",
+   "class": "BP_AvoidHint_C",
+   "loc": [
+    8500.0,
+    26600.0,
+    100.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    900.0,
+    200.0,
+    200.0
+   ],
+   "SafeOffset": 1800.0
+  },
+  {
+   "label": "AvoidHint_Gravel_7",
+   "class": "BP_AvoidHint_C",
+   "loc": [
+    4700.0,
+    27800.0,
+    100.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    900.0,
+    200.0,
+    200.0
+   ],
+   "SafeOffset": 600.0
+  },
+  {
+   "label": "AvoidHint_Gravel_8",
+   "class": "BP_AvoidHint_C",
+   "loc": [
+    6700.0,
+    24200.0,
+    100.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    900.0,
+    200.0,
+    200.0
+   ],
+   "SafeOffset": -600.0
+  },
+  {
+   "label": "Field_Gravel",
+   "class": "BP_Field_C",
+   "loc": [
+    6000.0,
+    26000.0,
+    100.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    6000.0,
+    2400.0,
+    200.0
+   ]
+  }
+ ],
+ "after": [
+  {
+   "label": "GoalLine_Gravel",
+   "class": "StaticMeshActor",
+   "loc": [
+    11800.0,
+    31000.0,
+    1.5
+   ],
+   "yaw": 0.0
+  },
+  {
+   "label": "GoalTrigger_Gravel",
+   "class": "BP_GoalTrigger_C",
+   "loc": [
+    11900.0,
+    31000.0,
+    150.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    100.0,
+    2400.0,
+    300.0
+   ]
+  },
+  {
+   "label": "GoalPost_L_Gravel",
+   "class": "StaticMeshActor",
+   "loc": [
+    11900.0,
+    33480.0,
+    200.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "label": "GoalPost_R_Gravel",
+   "class": "StaticMeshActor",
+   "loc": [
+    11900.0,
+    28520.0,
+    200.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "label": "EndWall_Gravel",
+   "class": "StaticMeshActor",
+   "loc": [
+    13500.0,
+    31000.0,
+    400.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "label": "ArchEndCap_Gravel",
+   "class": "StaticMeshActor",
+   "loc": [
+    13475.0,
+    31000.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "label": "AvoidHint_Gravel_1",
+   "class": "BP_AvoidHint_C",
+   "loc": [
+    2050.0,
+    26000.0,
+    100.0
+   ],
+   "yaw": 1.0,
+   "box": [
+    900.0,
+    2400.0,
+    200.0
+   ],
+   "SafeOffset": -1400.0
+  },
+  {
+   "label": "AvoidHint_Gravel_2",
+   "class": "BP_AvoidHint_C",
+   "loc": [
+    6650.0,
+    28868.0,
+    100.0
+   ],
+   "yaw": 42.4,
+   "box": [
+    900.0,
+    2400.0,
+    200.0
+   ],
+   "SafeOffset": 0.0
+  },
+  {
+   "label": "AvoidHint_Gravel_3",
+   "class": "BP_AvoidHint_C",
+   "loc": [
+    7650.0,
+    29737.0,
+    100.0
+   ],
+   "yaw": 38.8,
+   "box": [
+    900.0,
+    2400.0,
+    200.0
+   ],
+   "SafeOffset": 1400.0
+  },
+  {
+   "label": "Obstacle_Gravel_00",
+   "class": "BP_RaceObstacle_Rock_C",
+   "loc": [
+    4159.0,
+    26398.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    86.0,
+    101.0,
+    62.0
+   ]
+  },
+  {
+   "label": "Obstacle_Gravel_01",
+   "class": "BP_RaceObstacle_Rock_C",
+   "loc": [
+    3947.0,
+    26737.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    86.0,
+    101.0,
+    62.0
+   ]
+  },
+  {
+   "label": "Obstacle_Gravel_02",
+   "class": "BP_RaceObstacle_Rock_C",
+   "loc": [
+    3736.0,
+    27077.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    86.0,
+    101.0,
+    62.0
+   ]
+  },
+  {
+   "label": "Obstacle_Gravel_03",
+   "class": "BP_RaceObstacle_Rock_C",
+   "loc": [
+    3524.0,
+    27417.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    86.0,
+    101.0,
+    62.0
+   ]
+  },
+  {
+   "label": "Obstacle_Gravel_04",
+   "class": "BP_RaceObstacle_Rock_C",
+   "loc": [
+    3313.0,
+    27756.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    86.0,
+    101.0,
+    62.0
+   ]
+  },
+  {
+   "label": "Obstacle_Gravel_05",
+   "class": "BP_RaceObstacle_Rock_C",
+   "loc": [
+    3102.0,
+    28096.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    86.0,
+    101.0,
+    62.0
+   ]
+  },
+  {
+   "label": "Obstacle_Gravel_06",
+   "class": "BP_RaceObstacle_Rock_C",
+   "loc": [
+    2890.0,
+    28435.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    86.0,
+    101.0,
+    62.0
+   ]
+  },
+  {
+   "label": "Obstacle_Gravel_07",
+   "class": "BP_RaceObstacle_Rock_C",
+   "loc": [
+    9636.0,
+    28522.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    86.0,
+    101.0,
+    62.0
+   ]
+  },
+  {
+   "label": "Obstacle_Gravel_08",
+   "class": "BP_RaceObstacle_Rock_C",
+   "loc": [
+    9425.0,
+    28862.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    86.0,
+    101.0,
+    62.0
+   ]
+  },
+  {
+   "label": "Obstacle_Gravel_09",
+   "class": "BP_RaceObstacle_Rock_C",
+   "loc": [
+    9213.0,
+    29201.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    86.0,
+    101.0,
+    62.0
+   ]
+  },
+  {
+   "label": "Obstacle_Gravel_10",
+   "class": "BP_RaceObstacle_Rock_C",
+   "loc": [
+    9002.0,
+    29541.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    86.0,
+    101.0,
+    62.0
+   ]
+  },
+  {
+   "label": "Obstacle_Gravel_11",
+   "class": "BP_RaceObstacle_Rock_C",
+   "loc": [
+    8791.0,
+    29881.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    86.0,
+    101.0,
+    62.0
+   ]
+  },
+  {
+   "label": "Obstacle_Gravel_12",
+   "class": "BP_RaceObstacle_Rock_C",
+   "loc": [
+    8579.0,
+    30220.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    86.0,
+    101.0,
+    62.0
+   ]
+  },
+  {
+   "label": "Obstacle_Gravel_13",
+   "class": "BP_RaceObstacle_Rock_C",
+   "loc": [
+    8368.0,
+    30560.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    86.0,
+    101.0,
+    62.0
+   ]
+  },
+  {
+   "label": "Field_Gravel",
+   "class": "BP_Field_C",
+   "loc": [
+    5950.0,
+    28500.0,
+    100.0
+   ],
+   "yaw": 0.0,
+   "box": [
+    7550.0,
+    4950.0,
+    200.0
+   ]
+  }
+ ],
+ "deleted": [
+  "AvoidHint_Gravel_4",
+  "AvoidHint_Gravel_5",
+  "AvoidHint_Gravel_6",
+  "AvoidHint_Gravel_7",
+  "AvoidHint_Gravel_8",
+  "Road_Gravel",
+  "Wall_L_Gravel",
+  "Wall_R_Gravel",
+  "Arch_Gravel"
+ ],
+ "created": [
+  "Obstacle_Gravel_08",
+  "Obstacle_Gravel_09",
+  "Obstacle_Gravel_10",
+  "Obstacle_Gravel_11",
+  "Obstacle_Gravel_12",
+  "Obstacle_Gravel_13"
+ ]
+}

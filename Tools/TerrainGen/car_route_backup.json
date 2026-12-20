@@ -1,0 +1,156 @@
+{
+ "Prop_Work_03L": {
+  "mesh": "/Game/IndustrialPropsPack/Mesh/SM_LowPoly/SM_GH_ENV_TrafficCone_A_Low.SM_GH_ENV_TrafficCone_A_Low",
+  "loc": [
+   31222.902280558465,
+   -4663.808665675172,
+   -17.322021484375
+  ],
+  "yaw": -153.83645629882812,
+  "scale": [
+   6.0,
+   6.0,
+   6.0
+  ]
+ },
+ "Prop_Work_04L": {
+  "mesh": "/Game/IndustrialPropsPack/Mesh/SM_LowPoly/SM_GH_ENV_Barrier_Road_A_Low.SM_GH_ENV_Barrier_Road_A_Low",
+  "loc": [
+   25589.57070564149,
+   -7023.271759751548,
+   -5.29962158203125
+  ],
+  "yaw": -160.7081298828125,
+  "scale": [
+   6.0,
+   6.0,
+   6.0
+  ]
+ },
+ "Prop_Work_01R": {
+  "mesh": "/Game/IndustrialPropsPack/Mesh/SM_LowPoly/SM_GH_ENV_TrafficCone_A_Low.SM_GH_ENV_TrafficCone_A_Low",
+  "loc": [
+   34834.25131999508,
+   835.0363811017896,
+   -6.0
+  ],
+  "yaw": -146.82720947265625,
+  "scale": [
+   6.0,
+   6.0,
+   6.0
+  ]
+ },
+ "Dirt_Deco_009": {
+  "mesh": "/Game/BluBlu/FreeLowpolyPack/Models/SM_Rock_10.SM_Rock_10",
+  "loc": [
+   36626.99489354941,
+   618.153815155671,
+   -12.0
+  ],
+  "yaw": 104.72504425048832,
+  "scale": [
+   0.3769507762912355,
+   0.3769507762912355,
+   0.3015606210329884
+  ]
+ },
+ "Dirt_Deco_010": {
+  "mesh": "/Game/BluBlu/FreeLowpolyPack/Models/SM_Rock_07.SM_Rock_07",
+  "loc": [
+   36103.2564844984,
+   613.2461641826242,
+   -12.0
+  ],
+  "yaw": -32.30209350585939,
+  "scale": [
+   0.40242935368240274,
+   0.40242935368240274,
+   0.32194348294592223
+  ]
+ },
+ "Town_DirtConnector_A": {
+  "mesh": "/Engine/BasicShapes/Plane.Plane",
+  "loc": [
+   19357.725674254678,
+   -13038.386296636101,
+   14.66241455078125
+  ],
+  "yaw": -74.09999847412107,
+  "scale": [
+   59.438988860327946,
+   15.6,
+   1.0
+  ]
+ },
+ "Paved_Connector_A_0": {
+  "mesh": "/Game/Cartoon_City_Free/Meshes/Sidewalks/SM_Set_B_Tiles_01.SM_Set_B_Tiles_01",
+  "loc": [
+   18748.708841747935,
+   -10900.416094983144,
+   20.8104248046875
+  ],
+  "yaw": -164.1000061035156,
+  "scale": [
+   1.0,
+   1.132375139073407,
+   1.0
+  ]
+ },
+ "Patch_Circle_Town_Street_029": {
+  "mesh": "/Game/Doboroku/Map/Patches/SM_Patch_Circle_Town_Street_029.SM_Patch_Circle_Town_Street_029",
+  "loc": [
+   32140.50000000001,
+   2328.4999999999995,
+   27.225122181759918
+  ],
+  "yaw": 0.0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "Town_Tree_14": {
+  "mesh": "/Game/BluBlu/FreeLowpolyPack/Models/SM_Tree_01.SM_Tree_01",
+  "loc": [
+   35961.0,
+   1366.0,
+   -29.0
+  ],
+  "yaw": -118.00000000000001,
+  "scale": [
+   3.3,
+   3.3,
+   3.3
+  ]
+ },
+ "Town_Tree_11": {
+  "mesh": "/Game/BluBlu/FreeLowpolyPack/Models/SM_Tree_01.SM_Tree_01",
+  "loc": [
+   33858.0,
+   1345.0,
+   -21.0
+  ],
+  "yaw": -154.0,
+  "scale": [
+   3.14,
+   3.14,
+   3.14
+  ]
+ },
+ "Paved_Town_DirtShoulder_Paving": {
+  "mesh": "/Game/Cartoon_City_Free/Meshes/Roads/SM_road_009.SM_road_009",
+  "loc": [
+   19585.528288312213,
+   -9109.503969553965,
+   23.3017578125
+  ],
+  "yaw": -78.9000015258789,
+  "scale": [
+   1.0,
+   1.7333333333333343,
+   1.0
+  ]
+ }
+}

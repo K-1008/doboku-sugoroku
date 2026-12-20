@@ -1,0 +1,452 @@
+[
+{
+"kind": "mid",
+"area": "center",
+"mesh": "Office_LowPoly_Normal",
+"x": 11168,
+"y": 2290,
+"z": -32,
+"yaw": -185.3,
+"scale": 4719
+},
+{
+"kind": "mid",
+"area": "center",
+"mesh": "OfficeBuilding_Normal",
+"x": 13785,
+"y": 17243,
+"z": -33,
+"yaw": 77.1,
+"scale": 4809
+},
+{
+"kind": "mid",
+"area": "center",
+"mesh": "Building_Modern",
+"x": -6402,
+"y": 1168,
+"z": -37,
+"yaw": -225.8,
+"scale": 4618
+},
+{
+"kind": "mid",
+"area": "right",
+"mesh": "Office_LowPoly_Normal",
+"x": -38552,
+"y": -2196,
+"z": -34,
+"yaw": -259.2,
+"scale": 4606
+},
+{
+"kind": "mid",
+"area": "right",
+"mesh": "OfficeBuilding_Normal",
+"x": -26963,
+"y": 6028,
+"z": -35,
+"yaw": 24.1,
+"scale": 4888
+},
+{
+"kind": "mid",
+"area": "right",
+"mesh": "Building_Modern",
+"x": -23225,
+"y": 2290,
+"z": -34,
+"yaw": -66.9,
+"scale": 4817
+},
+{
+"kind": "apt",
+"area": "left",
+"mesh": "Apartment_LowPoly",
+"x": 18271,
+"y": -3692,
+"z": -31,
+"yaw": -166.7,
+"scale": 4552
+},
+{
+"kind": "apt",
+"area": "left",
+"mesh": "Apartment_Modern",
+"x": 28739,
+"y": 4159,
+"z": -32,
+"yaw": -146.4,
+"scale": 4298
+},
+{
+"kind": "apt",
+"area": "left",
+"mesh": "Apartment_LowPoly",
+"x": 39954,
+"y": 11262,
+"z": -30,
+"yaw": -157.1,
+"scale": 4350
+},
+{
+"kind": "apt",
+"area": "left",
+"mesh": "Apartment_Modern",
+"x": 20514,
+"y": 14626,
+"z": -33,
+"yaw": -157.7,
+"scale": 4611
+},
+{
+"kind": "apt",
+"area": "center",
+"mesh": "Apartment_LowPoly",
+"x": -5654,
+"y": 23225,
+"z": -29,
+"yaw": -225.5,
+"scale": 4540
+},
+{
+"kind": "house",
+"area": "left",
+"mesh": "House_B",
+"x": 23505,
+"y": -3692,
+"z": -28,
+"yaw": -155.1,
+"scale": 2715
+},
+{
+"kind": "house",
+"area": "left",
+"mesh": "House_LowPoly",
+"x": 28365,
+"y": -1449,
+"z": -26,
+"yaw": -151.4,
+"scale": 2603
+},
+{
+"kind": "house",
+"area": "left",
+"mesh": "House_Stylized",
+"x": 34347,
+"y": 1542,
+"z": -33,
+"yaw": -141.6,
+"scale": 2823
+},
+{
+"kind": "house",
+"area": "left",
+"mesh": "House_B",
+"x": 45188,
+"y": 4159,
+"z": -20,
+"yaw": 75.6,
+"scale": 2849
+},
+{
+"kind": "house",
+"area": "left",
+"mesh": "House_LowPoly",
+"x": 38833,
+"y": 6028,
+"z": -23,
+"yaw": -139.1,
+"scale": 2715
+},
+{
+"kind": "house",
+"area": "left",
+"mesh": "House_Stylized",
+"x": 44440,
+"y": 8271,
+"z": -28,
+"yaw": -211.7,
+"scale": 2914
+},
+{
+"kind": "house",
+"area": "left",
+"mesh": "House_B",
+"x": 35094,
+"y": 4907,
+"z": -32,
+"yaw": -154.0,
+"scale": 2735
+},
+{
+"kind": "house",
+"area": "left",
+"mesh": "House_LowPoly",
+"x": 25001,
+"y": -327,
+"z": -27,
+"yaw": -153.8,
+"scale": 2741
+},
+{
+"kind": "house",
+"area": "left",
+"mesh": "House_Stylized",
+"x": 39580,
+"y": -5187,
+"z": -23,
+"yaw": 29.9,
+"scale": 2889
+},
+{
+"kind": "house",
+"area": "left",
+"mesh": "House_B",
+"x": 34720,
+"y": -8178,
+"z": -34,
+"yaw": 24.1,
+"scale": 3074
+},
+{
+"kind": "house",
+"area": "left",
+"mesh": "House_LowPoly",
+"x": 42945,
+"y": -2570,
+"z": -29,
+"yaw": 50.7,
+"scale": 2665
+},
+{
+"kind": "house",
+"area": "left",
+"mesh": "House_Stylized",
+"x": 30982,
+"y": -10047,
+"z": -38,
+"yaw": 21.8,
+"scale": 2685
+},
+{
+"kind": "house",
+"area": "left",
+"mesh": "House_B",
+"x": 21262,
+"y": 421,
+"z": -36,
+"yaw": -161.6,
+"scale": 2742
+},
+{
+"kind": "house",
+"area": "left",
+"mesh": "House_LowPoly",
+"x": 45188,
+"y": 47,
+"z": -32,
+"yaw": 45.7,
+"scale": 3043
+},
+{
+"kind": "house",
+"area": "center",
+"mesh": "House_Stylized",
+"x": 13412,
+"y": -5187,
+"z": -33,
+"yaw": -185.0,
+"scale": 3001
+},
+{
+"kind": "house",
+"area": "center",
+"mesh": "House_B",
+"x": -12010,
+"y": 15000,
+"z": -31,
+"yaw": -139.6,
+"scale": 2835
+},
+{
+"kind": "house",
+"area": "center",
+"mesh": "House_LowPoly",
+"x": -15374,
+"y": 12010,
+"z": -39,
+"yaw": -113.9,
+"scale": 3001
+},
+{
+"kind": "house",
+"area": "center",
+"mesh": "House_Stylized",
+"x": -3037,
+"y": 17243,
+"z": -36,
+"yaw": 68.5,
+"scale": 2797
+},
+{
+"kind": "house",
+"area": "center",
+"mesh": "House_B",
+"x": -4159,
+"y": 12757,
+"z": -29,
+"yaw": 53.8,
+"scale": 2706
+},
+{
+"kind": "house",
+"area": "center",
+"mesh": "House_LowPoly",
+"x": -8645,
+"y": 6028,
+"z": -31,
+"yaw": -256.5,
+"scale": 2945
+},
+{
+"kind": "house",
+"area": "center",
+"mesh": "House_Stylized",
+"x": -12757,
+"y": -6309,
+"z": -32,
+"yaw": -48.7,
+"scale": 2652
+},
+{
+"kind": "house",
+"area": "center",
+"mesh": "House_B",
+"x": -9767,
+"y": -8925,
+"z": -32,
+"yaw": -23.2,
+"scale": 2826
+},
+{
+"kind": "house",
+"area": "center",
+"mesh": "House_LowPoly",
+"x": 10795,
+"y": -2944,
+"z": -38,
+"yaw": -176.6,
+"scale": 2793
+},
+{
+"kind": "house",
+"area": "center",
+"mesh": "House_Stylized",
+"x": -5654,
+"y": 9019,
+"z": -30,
+"yaw": 43.5,
+"scale": 3086
+},
+{
+"kind": "house",
+"area": "right",
+"mesh": "House_B",
+"x": -31075,
+"y": 19113,
+"z": -23,
+"yaw": -142.9,
+"scale": 2875
+},
+{
+"kind": "house",
+"area": "right",
+"mesh": "House_LowPoly",
+"x": -43038,
+"y": 11262,
+"z": -27,
+"yaw": -136.8,
+"scale": 2740
+},
+{
+"kind": "house",
+"area": "right",
+"mesh": "House_Stylized",
+"x": -34814,
+"y": 17991,
+"z": -36,
+"yaw": -148.1,
+"scale": 3032
+},
+{
+"kind": "house",
+"area": "right",
+"mesh": "House_B",
+"x": -35562,
+"y": 5654,
+"z": -31,
+"yaw": 44.0,
+"scale": 2677
+},
+{
+"kind": "house",
+"area": "right",
+"mesh": "House_LowPoly",
+"x": -23599,
+"y": 13505,
+"z": -36,
+"yaw": 33.6,
+"scale": 2650
+},
+{
+"kind": "house",
+"area": "right",
+"mesh": "House_Stylized",
+"x": -32571,
+"y": 7524,
+"z": -25,
+"yaw": 24.2,
+"scale": 2793
+},
+{
+"kind": "house",
+"area": "right",
+"mesh": "House_B",
+"x": -45281,
+"y": 13879,
+"z": -31,
+"yaw": -129.0,
+"scale": 3058
+},
+{
+"kind": "house",
+"area": "right",
+"mesh": "House_LowPoly",
+"x": -37805,
+"y": 3037,
+"z": -38,
+"yaw": 76.5,
+"scale": 2673
+},
+{
+"kind": "house",
+"area": "right",
+"mesh": "House_Stylized",
+"x": -26216,
+"y": 11262,
+"z": -30,
+"yaw": 31.7,
+"scale": 2672
+},
+{
+"kind": "house",
+"area": "right",
+"mesh": "House_B",
+"x": -33692,
+"y": -5561,
+"z": -34,
+"yaw": -254.0,
+"scale": 2887
+}
+]

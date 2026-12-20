@@ -1,0 +1,35 @@
+BP /Game/Blueprints/BP_GS_Race
+  hooks: ApplyPick:ApplyPick | AutoPickForCurrent:AutoPickForCurrent | BeginRaceTimer:BeginRaceTimer | CloseIntro:CloseIntro | ConfirmPick:ConfirmPick | EndDraft:EndDraft | NextRound:NextRound | RegisterFinish:RegisterFinish | RequestFinish:RequestFinish | ShowIntro:ShowIntro | ShowResult:ShowResult | StartDraft:StartDraft | StartGame:StartGame | StartRound:StartRound | StartTurn:StartTurn | TickDraft:TickDraft | TickRace:TickRace
+BP /Game/Blueprints/BP_RacePC
+  hooks: SetDraftInputActive:SetDraftInputActive
+BP /Game/Blueprints/BP_VehicleBase
+  hooks: ShowCaption:ShowCaption | ShowGoalCelebration:ShowGoalCelebration
+BP /Game/Blueprints/BP_GoalTrigger
+  hooks: EventGraph:On Component Begin Overlap (GoalBox)
+BP /Game/Blueprints/BP_GM_RaceTest
+  hooks: EndRound:EndRound | EventGraph:StartGameFlow
+Custom Event | EventGraph:StartRace
+Custom Event | FinishMiniGame:FinishMiniGame | ForceFinishRemaining:ForceFinishRemaining | HandleCountdownTick:HandleCountdownTick | ReportResult:ReportResult | UpdateStartLocation:UpdateStartLocation
+BP /Game/Blueprints/BP_Obstacle
+  hooks: EventGraph:On Component End Overlap (FieldBox)
+BP /Game/UI/WBP_RaceCaption
+  sound: EventGraph:Set FadeTimer | EventGraph:Set FadeTimer | EventGraph:Get FadeTimer | EventGraph:Set FadeTimer | EventGraph:Get FadeOutDuration
+  hooks: EventGraph:ShowCaption
+Custom Event
+BP /Game/UI/WBP_GoalCelebration
+  sound: EventGraph:Get FadeOutDuration
+  hooks: ShowGoalCelebration:ShowGoalCelebration
+BP /Game/UI/WBP_RaceIntro
+  hooks: EventGraph:On Clicked (BtnStart)
+ASSET SoundWave /Game/MiniGames/racegame/sound/resultbotton/ミニゲーム結果発表_BGM
+ASSET SoundWave /Game/MiniGames/racegame/sound/gorl/レースゴール
+ASSET SoundWave /Game/MiniGames/racegame/sound/start/レースゲーム_開始ボタン
+ASSET SoundWave /Game/MiniGames/racegame/sound/ingame/レースゲームBGM
+ASSET SoundWave /Game/MiniGames/PipeCleaner/sound/得点音
+BP /Game/MiniGames/PipeCleaner/Blueprints/BP_GM_PipeCleaner
+  hooks: GetHumanPlayerCount:GetHumanPlayerCount
+BP /Game/MiniGames/PipeCleaner/Blueprints/BP_GS_PipeCleaner
+  hooks: ClaimDirt:ClaimDirt | CloseIntro:CloseIntro | NotifyDirtRemoved:NotifyDirtRemoved | RegisterDirt:RegisterDirt
+BP /Game/MiniGames/PipeCleaner/Blueprints/BP_CleanerRobot
+  hooks: CPUPickGoal:CPUPickGoal | EventGraph:イベント ActorEndOverlap
+ASSET SoundWave /Game/MiniGames/racegame/sound/gorl/下水道_最低得点

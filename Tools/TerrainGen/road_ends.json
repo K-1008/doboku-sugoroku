@@ -1,0 +1,398 @@
+[
+{
+"label": "Route_CarDirt_06",
+"kind": "dirt",
+"hidden": false,
+"x": 8701,
+"y": -8337,
+"dir": [
+-0.98,
+0.199
+],
+"lone": false,
+"ahead": [
+-12,
+-12,
+-1450
+],
+"ztop": 15,
+"near": [
+0,
+"Paved_Route_CarDirt_06"
+]
+},
+{
+"label": "Town_Street_075",
+"kind": "street",
+"hidden": false,
+"x": -12654,
+"y": -13953,
+"dir": [
+0.802,
+-0.598
+],
+"lone": false,
+"ahead": [
+-6,
+-2,
+-226
+],
+"ztop": 31,
+"near": [
+8747,
+"Town_Street_084"
+]
+},
+{
+"label": "Paved_Route_CarDirt_06",
+"kind": "road",
+"hidden": true,
+"x": 8701,
+"y": -8337,
+"dir": [
+-0.98,
+0.199
+],
+"lone": false,
+"ahead": [
+-12,
+-12,
+-1450
+],
+"ztop": 31,
+"near": [
+0,
+"Route_CarDirt_06"
+]
+},
+{
+"label": "Paved_Town_DirtShoulder_Paving",
+"kind": "road",
+"hidden": true,
+"x": 20861,
+"y": -8859,
+"dir": [
+0.981,
+0.193
+],
+"lone": false,
+"ahead": [
+-1,
+0,
+-1
+],
+"ztop": 33,
+"near": [
+0,
+"Town_DirtShoulder_Paving"
+]
+},
+{
+"label": "Town_DirtRoad_05",
+"kind": "dirt",
+"hidden": false,
+"x": 9013,
+"y": -6811,
+"dir": [
+-0.997,
+0.078
+],
+"lone": false,
+"ahead": [
+4,
+-7,
+-1443
+],
+"ztop": 19,
+"near": [
+1558,
+"Route_CarDirt_06"
+]
+},
+{
+"label": "Town_DirtRoad_00",
+"kind": "dirt",
+"hidden": false,
+"x": 42104,
+"y": 4907,
+"dir": [
+0.732,
+0.681
+],
+"lone": false,
+"ahead": [
+0,
+0,
+1
+],
+"ztop": 8,
+"near": [
+9480,
+"Town_Street_049"
+]
+},
+{
+"label": "Town_DirtShoulder_Paving",
+"kind": "dirt",
+"hidden": false,
+"x": 20861,
+"y": -8859,
+"dir": [
+0.981,
+0.193
+],
+"lone": false,
+"ahead": [
+-1,
+0,
+-1
+],
+"ztop": 12,
+"near": [
+0,
+"Paved_Town_DirtShoulder_Paving"
+]
+},
+{
+"label": "Town_DirtConnector_Ext",
+"kind": "dirt",
+"hidden": false,
+"x": 20591,
+"y": -17368,
+"dir": [
+0.274,
+-0.962
+],
+"lone": false,
+"ahead": [
+-296,
+-901,
+-2352
+],
+"ztop": 16,
+"near": [
+8513,
+"Paved_Town_DirtShoulder_Paving"
+]
+},
+{
+"label": "Town_Street_095",
+"kind": "street",
+"hidden": false,
+"x": 4958,
+"y": 19693,
+"dir": [
+-0.802,
+0.598
+],
+"lone": false,
+"ahead": [
+0,
+-214,
+-923
+],
+"ztop": 25,
+"near": [
+26777,
+"Town_Road_100"
+]
+},
+{
+"label": "Town_Street_063",
+"kind": "street",
+"hidden": false,
+"x": 34525,
+"y": 18604,
+"dir": [
+0.962,
+0.274
+],
+"lone": false,
+"ahead": [
+72,
+150,
+150
+],
+"ztop": 241,
+"near": [
+7664,
+"Town_TunnelRoad_00b"
+]
+},
+{
+"label": "Town_Street_029",
+"kind": "street",
+"hidden": false,
+"x": 31419,
+"y": 2123,
+"dir": [
+0.962,
+0.274
+],
+"lone": false,
+"ahead": [
+-8,
+0,
+1
+],
+"ztop": 24,
+"near": [
+11042,
+"Town_DirtRoad_00"
+]
+},
+{
+"label": "Town_Street_084",
+"kind": "street",
+"hidden": false,
+"x": -4562,
+"y": -10632,
+"dir": [
+0.802,
+-0.598
+],
+"lone": false,
+"ahead": [
+-20,
+-16,
+-84
+],
+"ztop": 25,
+"near": [
+5155,
+"Town_Road_100"
+]
+},
+{
+"label": "RM_Street_C_00",
+"kind": "street",
+"hidden": false,
+"x": -26500,
+"y": -11000,
+"dir": [
+0.0,
+-1.0
+],
+"lone": false,
+"ahead": [
+-849,
+-2018,
+-2102
+],
+"ztop": 40,
+"near": [
+14157,
+"Town_Street_075"
+]
+},
+{
+"label": "Town_Street_049",
+"kind": "street",
+"hidden": false,
+"x": 45235,
+"y": 13855,
+"dir": [
+0.962,
+0.274
+],
+"lone": false,
+"ahead": [
+36,
+97,
+440
+],
+"ztop": 109,
+"near": [
+4477,
+"Town_TunnelRoad_00b"
+]
+},
+{
+"label": "Town_Road_100",
+"kind": "road",
+"hidden": false,
+"x": -1982,
+"y": -6169,
+"dir": [
+0.964,
+-0.266
+],
+"lone": false,
+"ahead": [
+-11,
+-12,
+-717
+],
+"ztop": 41,
+"near": [
+5155,
+"Town_Street_084"
+]
+},
+{
+"label": "Town_TunnelRoad_00b",
+"kind": "road",
+"hidden": false,
+"x": 42011,
+"y": 16961,
+"dir": [
+-0.274,
+0.962
+],
+"lone": false,
+"ahead": [
+909,
+1535,
+2987
+],
+"ztop": 191,
+"near": [
+4477,
+"Town_Street_049"
+]
+},
+{
+"label": "Town_TunnelRoad_04b",
+"kind": "road",
+"hidden": false,
+"x": -42938,
+"y": 18253,
+"dir": [
+-0.606,
+0.795
+],
+"lone": false,
+"ahead": [
+1259,
+2352,
+3907
+],
+"ztop": 70,
+"near": [
+33555,
+"RM_Street_C_00"
+]
+},
+{
+"label": "Town_Road_G22",
+"kind": "road",
+"hidden": false,
+"x": -37963,
+"y": -22352,
+"dir": [
+-0.762,
+-0.647
+],
+"lone": false,
+"ahead": [
+-5,
+0,
+0
+],
+"ztop": 24,
+"near": [
+16133,
+"RM_Street_C_00"
+]
+}
+]

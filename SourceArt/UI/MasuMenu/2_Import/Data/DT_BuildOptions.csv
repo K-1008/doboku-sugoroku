@@ -1,0 +1,6 @@
+﻿---,Label,Segments,BuildCost,BuildPoint,UpgradeCost,UpgradePoint,Category,Icon,IconDisabled
+Road,道路舗装,道路舗装:どうろほそう,3,2,2,1,便利,/Game/UI/Common/Textures/T_Icon_Road.T_Icon_Road,/Game/UI/Common/Textures/T_Icon_Road_Disabled.T_Icon_Road_Disabled
+Levee,堤防,堤防:ていぼう,3,2,2,1,安全,/Game/UI/Common/Textures/T_Icon_Levee.T_Icon_Levee,/Game/UI/Common/Textures/T_Icon_Levee_Disabled.T_Icon_Levee_Disabled
+Bridge,橋,橋:はし,4,3,3,1,便利,/Game/UI/Common/Textures/T_Icon_Bridge.T_Icon_Bridge,/Game/UI/Common/Textures/T_Icon_Bridge_Disabled.T_Icon_Bridge_Disabled
+Sewage,下水処理場,下水処理場:げすいしょりじょう,4,3,3,1,発展,/Game/UI/Common/Textures/T_Icon_Sewage.T_Icon_Sewage,/Game/UI/Common/Textures/T_Icon_Sewage_Disabled.T_Icon_Sewage_Disabled
+Dam,ダム,ダム,5,4,4,1,安全,/Game/UI/Common/Textures/T_Icon_Dam.T_Icon_Dam,/Game/UI/Common/Textures/T_Icon_Dam_Disabled.T_Icon_Dam_Disabled

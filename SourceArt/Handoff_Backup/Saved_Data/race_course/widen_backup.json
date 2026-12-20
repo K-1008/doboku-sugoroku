@@ -1,0 +1,1896 @@
+[
+ {
+  "label": "PlayerStart",
+  "class": "PlayerStart",
+  "loc": [
+   200.0,
+   0.0,
+   160.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Floor",
+  "class": "StaticMeshActor",
+  "loc": [
+   7500.0,
+   4500.0,
+   -0.5
+  ],
+  "scale": [
+   36.0,
+   16.0,
+   8.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Road",
+  "class": "StaticMeshActor",
+  "loc": [
+   6750.0,
+   0.0,
+   -10.0
+  ],
+  "scale": [
+   135.0,
+   24.0,
+   0.2
+  ],
+  "extra": {}
+ },
+ {
+  "label": "LaneLine_1",
+  "class": "StaticMeshActor",
+  "loc": [
+   6000.0,
+   -600.0,
+   1.5
+  ],
+  "scale": [
+   120.0,
+   0.1,
+   0.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "LaneLine_2",
+  "class": "StaticMeshActor",
+  "loc": [
+   6000.0,
+   0.0,
+   1.5
+  ],
+  "scale": [
+   120.0,
+   0.1,
+   0.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "LaneLine_3",
+  "class": "StaticMeshActor",
+  "loc": [
+   6000.0,
+   600.0,
+   1.5
+  ],
+  "scale": [
+   120.0,
+   0.1,
+   0.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Wall_L",
+  "class": "StaticMeshActor",
+  "loc": [
+   5950.0,
+   1225.0,
+   400.0
+  ],
+  "scale": [
+   151.0,
+   0.5,
+   8.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Wall_R",
+  "class": "StaticMeshActor",
+  "loc": [
+   5950.0,
+   -1225.0,
+   400.0
+  ],
+  "scale": [
+   151.0,
+   0.5,
+   8.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "StartLine",
+  "class": "StaticMeshActor",
+  "loc": [
+   100.0,
+   0.0,
+   1.5
+  ],
+  "scale": [
+   0.3,
+   24.0,
+   0.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "GoalLine",
+  "class": "StaticMeshActor",
+  "loc": [
+   11800.0,
+   0.0,
+   1.5
+  ],
+  "scale": [
+   4.0,
+   24.0,
+   0.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "GoalPost_L",
+  "class": "StaticMeshActor",
+  "loc": [
+   11900.0,
+   1280.0,
+   200.0
+  ],
+  "scale": [
+   0.4,
+   0.4,
+   4.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "GoalPost_R",
+  "class": "StaticMeshActor",
+  "loc": [
+   11900.0,
+   -1280.0,
+   200.0
+  ],
+  "scale": [
+   0.4,
+   0.4,
+   4.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Road_Mud",
+  "class": "StaticMeshActor",
+  "loc": [
+   6750.0,
+   3000.0,
+   -10.0
+  ],
+  "scale": [
+   135.0,
+   24.0,
+   0.2
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Wall_L_Mud",
+  "class": "StaticMeshActor",
+  "loc": [
+   5950.0,
+   4225.0,
+   400.0
+  ],
+  "scale": [
+   151.0,
+   0.5,
+   8.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Wall_R_Mud",
+  "class": "StaticMeshActor",
+  "loc": [
+   5950.0,
+   1775.0,
+   400.0
+  ],
+  "scale": [
+   151.0,
+   0.5,
+   8.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "StartLine_Mud",
+  "class": "StaticMeshActor",
+  "loc": [
+   100.0,
+   3000.0,
+   1.5
+  ],
+  "scale": [
+   0.3,
+   24.0,
+   0.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "GoalLine_Mud",
+  "class": "StaticMeshActor",
+  "loc": [
+   11800.0,
+   3000.0,
+   1.5
+  ],
+  "scale": [
+   4.0,
+   24.0,
+   0.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "PlayerStart_Mud",
+  "class": "PlayerStart",
+  "loc": [
+   200.0,
+   3000.0,
+   160.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Road_Snow",
+  "class": "StaticMeshActor",
+  "loc": [
+   6750.0,
+   6000.0,
+   -10.0
+  ],
+  "scale": [
+   135.0,
+   24.0,
+   0.2
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Wall_L_Snow",
+  "class": "StaticMeshActor",
+  "loc": [
+   5950.0,
+   7225.0,
+   400.0
+  ],
+  "scale": [
+   151.0,
+   0.5,
+   8.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Wall_R_Snow",
+  "class": "StaticMeshActor",
+  "loc": [
+   5950.0,
+   4775.0,
+   400.0
+  ],
+  "scale": [
+   151.0,
+   0.5,
+   8.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "StartLine_Snow",
+  "class": "StaticMeshActor",
+  "loc": [
+   100.0,
+   6000.0,
+   1.5
+  ],
+  "scale": [
+   0.3,
+   24.0,
+   0.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "GoalLine_Snow",
+  "class": "StaticMeshActor",
+  "loc": [
+   11800.0,
+   6000.0,
+   1.5
+  ],
+  "scale": [
+   4.0,
+   24.0,
+   0.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Road_Gravel",
+  "class": "StaticMeshActor",
+  "loc": [
+   6750.0,
+   9000.0,
+   -10.0
+  ],
+  "scale": [
+   135.0,
+   24.0,
+   0.2
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Wall_L_Gravel",
+  "class": "StaticMeshActor",
+  "loc": [
+   5950.0,
+   10225.0,
+   400.0
+  ],
+  "scale": [
+   151.0,
+   0.5,
+   8.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Wall_R_Gravel",
+  "class": "StaticMeshActor",
+  "loc": [
+   5950.0,
+   7775.0,
+   400.0
+  ],
+  "scale": [
+   151.0,
+   0.5,
+   8.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "StartLine_Gravel",
+  "class": "StaticMeshActor",
+  "loc": [
+   100.0,
+   9000.0,
+   1.5
+  ],
+  "scale": [
+   0.3,
+   24.0,
+   0.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "GoalLine_Gravel",
+  "class": "StaticMeshActor",
+  "loc": [
+   11800.0,
+   9000.0,
+   1.5
+  ],
+  "scale": [
+   4.0,
+   24.0,
+   0.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "PlayerStart_Snow",
+  "class": "PlayerStart",
+  "loc": [
+   200.0,
+   6000.0,
+   160.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "PlayerStart_Gravel",
+  "class": "PlayerStart",
+  "loc": [
+   200.0,
+   9000.0,
+   160.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Field_Gravel",
+  "class": "BP_Field_C",
+  "loc": [
+   6000.0,
+   9000.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "FieldBox": [
+    6000.0,
+    1200.0,
+    200.0
+   ]
+  }
+ },
+ {
+  "label": "Field_Asphalt",
+  "class": "BP_Field_C",
+  "loc": [
+   6000.0,
+   0.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "FieldBox": [
+    6000.0,
+    1200.0,
+    200.0
+   ]
+  }
+ },
+ {
+  "label": "Field_Mud",
+  "class": "BP_Field_C",
+  "loc": [
+   6000.0,
+   3000.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "FieldBox": [
+    6000.0,
+    1200.0,
+    200.0
+   ]
+  }
+ },
+ {
+  "label": "Field_Snow",
+  "class": "BP_Field_C",
+  "loc": [
+   6000.0,
+   6000.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "FieldBox": [
+    6000.0,
+    1200.0,
+    200.0
+   ]
+  }
+ },
+ {
+  "label": "AvoidHint_Mud_1",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   1900.0,
+   2700.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 2100.0
+  }
+ },
+ {
+  "label": "AvoidHint_Mud_2",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   1900.0,
+   3300.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 3900.0
+  }
+ },
+ {
+  "label": "AvoidHint_Mud_3",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   4100.0,
+   2700.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 2100.0
+  }
+ },
+ {
+  "label": "AvoidHint_Mud_4",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   6300.0,
+   3300.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 3900.0
+  }
+ },
+ {
+  "label": "AvoidHint_Mud_5",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   8500.0,
+   2700.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 2100.0
+  }
+ },
+ {
+  "label": "AvoidHint_Mud_6",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   8500.0,
+   3300.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 3900.0
+  }
+ },
+ {
+  "label": "AvoidHint_Snow_1",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   1900.0,
+   5700.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 5100.0
+  }
+ },
+ {
+  "label": "AvoidHint_Snow_2",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   1900.0,
+   6300.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 6900.0
+  }
+ },
+ {
+  "label": "AvoidHint_Snow_3",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   4100.0,
+   5700.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 5100.0
+  }
+ },
+ {
+  "label": "AvoidHint_Snow_4",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   6300.0,
+   6300.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 6900.0
+  }
+ },
+ {
+  "label": "AvoidHint_Snow_5",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   8500.0,
+   5700.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 5100.0
+  }
+ },
+ {
+  "label": "AvoidHint_Snow_6",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   8500.0,
+   6300.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 6900.0
+  }
+ },
+ {
+  "label": "AvoidHint_Gravel_1",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   1900.0,
+   8700.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 8100.0
+  }
+ },
+ {
+  "label": "AvoidHint_Gravel_2",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   1900.0,
+   9300.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 9900.0
+  }
+ },
+ {
+  "label": "AvoidHint_Gravel_3",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   4100.0,
+   8700.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 8100.0
+  }
+ },
+ {
+  "label": "AvoidHint_Gravel_4",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   6300.0,
+   9300.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 9900.0
+  }
+ },
+ {
+  "label": "AvoidHint_Gravel_5",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   8500.0,
+   8700.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 8100.0
+  }
+ },
+ {
+  "label": "AvoidHint_Gravel_6",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   8500.0,
+   9300.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 9900.0
+  }
+ },
+ {
+  "label": "AvoidHint_Mud_7",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   4700.0,
+   3900.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 3300.0
+  }
+ },
+ {
+  "label": "AvoidHint_Mud_8",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   6700.0,
+   2100.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 2700.0
+  }
+ },
+ {
+  "label": "AvoidHint_Snow_7",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   4700.0,
+   6900.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 6300.0
+  }
+ },
+ {
+  "label": "AvoidHint_Snow_8",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   6700.0,
+   5100.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 5700.0
+  }
+ },
+ {
+  "label": "AvoidHint_Gravel_7",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   4700.0,
+   9900.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 9300.0
+  }
+ },
+ {
+  "label": "AvoidHint_Gravel_8",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   6700.0,
+   8100.0,
+   100.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 8700.0
+  }
+ },
+ {
+  "label": "Ceiling_Asphalt",
+  "class": "StaticMeshActor",
+  "loc": [
+   5950.0,
+   0.0,
+   810.0
+  ],
+  "scale": [
+   151.0,
+   25.0,
+   0.2
+  ],
+  "extra": {
+   "delete": true
+  }
+ },
+ {
+  "label": "Ceiling_Mud",
+  "class": "StaticMeshActor",
+  "loc": [
+   5950.0,
+   3000.0,
+   810.0
+  ],
+  "scale": [
+   151.0,
+   25.0,
+   0.2
+  ],
+  "extra": {
+   "delete": true
+  }
+ },
+ {
+  "label": "Ceiling_Snow",
+  "class": "StaticMeshActor",
+  "loc": [
+   5950.0,
+   6000.0,
+   810.0
+  ],
+  "scale": [
+   151.0,
+   25.0,
+   0.2
+  ],
+  "extra": {
+   "delete": true
+  }
+ },
+ {
+  "label": "Ceiling_Gravel",
+  "class": "StaticMeshActor",
+  "loc": [
+   5950.0,
+   9000.0,
+   810.0
+  ],
+  "scale": [
+   151.0,
+   25.0,
+   0.2
+  ],
+  "extra": {
+   "delete": true
+  }
+ },
+ {
+  "label": "GoalPost_L_Mud",
+  "class": "StaticMeshActor",
+  "loc": [
+   11900.0,
+   4280.0,
+   200.0
+  ],
+  "scale": [
+   0.4,
+   0.4,
+   4.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "GoalPost_R_Mud",
+  "class": "StaticMeshActor",
+  "loc": [
+   11900.0,
+   1720.0,
+   200.0
+  ],
+  "scale": [
+   0.4,
+   0.4,
+   4.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "GoalPost_L_Snow",
+  "class": "StaticMeshActor",
+  "loc": [
+   11900.0,
+   7280.0,
+   200.0
+  ],
+  "scale": [
+   0.4,
+   0.4,
+   4.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "GoalPost_R_Snow",
+  "class": "StaticMeshActor",
+  "loc": [
+   11900.0,
+   4720.0,
+   200.0
+  ],
+  "scale": [
+   0.4,
+   0.4,
+   4.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "GoalPost_L_Gravel",
+  "class": "StaticMeshActor",
+  "loc": [
+   11900.0,
+   10280.0,
+   200.0
+  ],
+  "scale": [
+   0.4,
+   0.4,
+   4.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "GoalPost_R_Gravel",
+  "class": "StaticMeshActor",
+  "loc": [
+   11900.0,
+   7720.0,
+   200.0
+  ],
+  "scale": [
+   0.4,
+   0.4,
+   4.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "AvoidHint_Asphalt_3000_-300",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   1900.0,
+   -300.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": -900.0
+  }
+ },
+ {
+  "label": "AvoidHint_Asphalt_3000_300",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   1900.0,
+   300.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 900.0
+  }
+ },
+ {
+  "label": "AvoidHint_Asphalt_5200_-300",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   4100.0,
+   -300.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": -900.0
+  }
+ },
+ {
+  "label": "AvoidHint_Asphalt_5800_900",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   4700.0,
+   900.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 300.0
+  }
+ },
+ {
+  "label": "AvoidHint_Asphalt_7400_300",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   6300.0,
+   300.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 900.0
+  }
+ },
+ {
+  "label": "AvoidHint_Asphalt_7800_-900",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   6700.0,
+   -900.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": -300.0
+  }
+ },
+ {
+  "label": "AvoidHint_Asphalt_9600_-300",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   8500.0,
+   -300.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": -900.0
+  }
+ },
+ {
+  "label": "AvoidHint_Asphalt_9600_300",
+  "class": "BP_AvoidHint_C",
+  "loc": [
+   8500.0,
+   300.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "SafeY": 900.0
+  }
+ },
+ {
+  "label": "GoalTrigger_Snow",
+  "class": "BP_GoalTrigger_C",
+  "loc": [
+   11900.0,
+   6000.0,
+   150.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "GoalBox": [
+    100.0,
+    1200.0,
+    300.0
+   ]
+  }
+ },
+ {
+  "label": "GoalTrigger_Gravel",
+  "class": "BP_GoalTrigger_C",
+  "loc": [
+   11900.0,
+   9000.0,
+   150.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "GoalBox": [
+    100.0,
+    1200.0,
+    300.0
+   ]
+  }
+ },
+ {
+  "label": "GoalTrigger_Asphalt",
+  "class": "BP_GoalTrigger_C",
+  "loc": [
+   11900.0,
+   0.0,
+   150.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "GoalBox": [
+    100.0,
+    1200.0,
+    300.0
+   ]
+  }
+ },
+ {
+  "label": "GoalTrigger_Mud",
+  "class": "BP_GoalTrigger_C",
+  "loc": [
+   11900.0,
+   3000.0,
+   150.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "GoalBox": [
+    100.0,
+    1200.0,
+    300.0
+   ]
+  }
+ },
+ {
+  "label": "EndWall",
+  "class": "StaticMeshActor",
+  "loc": [
+   13500.0,
+   0.0,
+   400.0
+  ],
+  "scale": [
+   0.5,
+   24.5,
+   8.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "EndWall_Mud",
+  "class": "StaticMeshActor",
+  "loc": [
+   13500.0,
+   3000.0,
+   400.0
+  ],
+  "scale": [
+   0.5,
+   24.5,
+   8.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "EndWall_Snow",
+  "class": "StaticMeshActor",
+  "loc": [
+   13500.0,
+   6000.0,
+   400.0
+  ],
+  "scale": [
+   0.5,
+   24.5,
+   8.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "EndWall_Gravel",
+  "class": "StaticMeshActor",
+  "loc": [
+   13500.0,
+   9000.0,
+   400.0
+  ],
+  "scale": [
+   0.5,
+   24.5,
+   8.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Snowman_01",
+  "class": "BP_MovingObstacle_Snowman_C",
+  "loc": [
+   8600.0,
+   6000.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "OscillationRange": 600.0
+  }
+ },
+ {
+  "label": "Snowman_00",
+  "class": "BP_MovingObstacle_Snowman_C",
+  "loc": [
+   4300.0,
+   6000.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {
+   "OscillationRange": 600.0
+  }
+ },
+ {
+  "label": "Obstacle_Gravel_00",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   3000.0,
+   8700.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Obstacle_Gravel_01",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   3000.0,
+   9300.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Obstacle_Mud_00",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   3000.0,
+   2700.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Obstacle_Mud_01",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   3000.0,
+   3300.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Obstacle_Gravel_02",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   5200.0,
+   8700.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Obstacle_Gravel_03",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   5800.0,
+   9900.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Obstacle_Gravel_04",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   7400.0,
+   9300.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Obstacle_Gravel_05",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   7800.0,
+   8100.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Obstacle_Gravel_06",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   9600.0,
+   8700.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Obstacle_Gravel_07",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   9600.0,
+   9300.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Obstacle_Mud_02",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   5200.0,
+   2700.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Obstacle_Mud_03",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   5800.0,
+   3900.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Obstacle_Mud_04",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   7400.0,
+   3300.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Obstacle_Mud_05",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   7800.0,
+   2100.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Obstacle_Mud_06",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   9600.0,
+   2700.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Obstacle_Mud_07",
+  "class": "BP_RaceObstacle_Rock_C",
+  "loc": [
+   9600.0,
+   3300.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Obstacle_Snow_06",
+  "class": "BP_RaceObstacle_Snow_C",
+  "loc": [
+   9600.0,
+   5700.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Obstacle_Snow_07",
+  "class": "BP_RaceObstacle_Snow_C",
+  "loc": [
+   9600.0,
+   6300.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Obstacle_Snow_00",
+  "class": "BP_RaceObstacle_Snow_C",
+  "loc": [
+   3000.0,
+   5700.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Obstacle_Snow_01",
+  "class": "BP_RaceObstacle_Snow_C",
+  "loc": [
+   3000.0,
+   6300.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Obstacle_Snow_02",
+  "class": "BP_RaceObstacle_Snow_C",
+  "loc": [
+   5200.0,
+   5700.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Obstacle_Snow_03",
+  "class": "BP_RaceObstacle_Snow_C",
+  "loc": [
+   5800.0,
+   6900.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Obstacle_Snow_04",
+  "class": "BP_RaceObstacle_Snow_C",
+  "loc": [
+   7400.0,
+   6300.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Obstacle_Snow_05",
+  "class": "BP_RaceObstacle_Snow_C",
+  "loc": [
+   7800.0,
+   5100.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Crack_9600_-300",
+  "class": "BP_RaceObstacle_Crack_C",
+  "loc": [
+   9600.0,
+   -300.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Crack_9600_300",
+  "class": "BP_RaceObstacle_Crack_C",
+  "loc": [
+   9600.0,
+   300.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Crack_3000_-300",
+  "class": "BP_RaceObstacle_Crack_C",
+  "loc": [
+   3000.0,
+   -300.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Crack_3000_300",
+  "class": "BP_RaceObstacle_Crack_C",
+  "loc": [
+   3000.0,
+   300.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Crack_5200_-300",
+  "class": "BP_RaceObstacle_Crack_C",
+  "loc": [
+   5200.0,
+   -300.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Crack_5800_900",
+  "class": "BP_RaceObstacle_Crack_C",
+  "loc": [
+   5800.0,
+   900.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Crack_7400_300",
+  "class": "BP_RaceObstacle_Crack_C",
+  "loc": [
+   7400.0,
+   300.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ },
+ {
+  "label": "Crack_7800_-900",
+  "class": "BP_RaceObstacle_Crack_C",
+  "loc": [
+   7800.0,
+   -900.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "extra": {}
+ }
+]

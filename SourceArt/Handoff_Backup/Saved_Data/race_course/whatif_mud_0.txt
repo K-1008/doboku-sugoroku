@@ -1,0 +1,6 @@
+Mud shift 0.0 {'Obstacle_Mud_00': (0, 0), 'Obstacle_Mud_01': (0, 0), 'Obstacle_Mud_02': (0, 0)}
+  Mud lane  -900 : 14640
+  Mud lane  -300 : 14520
+  Mud lane  +300 : 14520
+  Mud lane  +900 : 14640
+  spread 0.83% (max/min - 1)

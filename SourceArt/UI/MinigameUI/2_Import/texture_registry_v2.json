@@ -1,0 +1,95 @@
+{
+ "note": "Textures_v2: tex = display x2 (GoalRank は ScaleBox で縮む)",
+ "textures": {
+  "T_Race_GoalRank_1": {
+   "texture": [
+    616,
+    360
+   ],
+   "display": [
+    308,
+    180
+   ]
+  },
+  "T_Race_GoalRank_2": {
+   "texture": [
+    616,
+    360
+   ],
+   "display": [
+    308,
+    180
+   ]
+  },
+  "T_Race_GoalRank_3": {
+   "texture": [
+    616,
+    360
+   ],
+   "display": [
+    308,
+    180
+   ]
+  },
+  "T_Race_GoalRank_4": {
+   "texture": [
+    616,
+    360
+   ],
+   "display": [
+    308,
+    180
+   ]
+  },
+  "T_Result_Name_1P": {
+   "texture": [
+    468,
+    180
+   ],
+   "display": [
+    234,
+    90
+   ]
+  },
+  "T_Result_Name_2P": {
+   "texture": [
+    468,
+    180
+   ],
+   "display": [
+    234,
+    90
+   ]
+  },
+  "T_Result_Name_3P": {
+   "texture": [
+    468,
+    180
+   ],
+   "display": [
+    234,
+    90
+   ]
+  },
+  "T_Result_Name_4P": {
+   "texture": [
+    468,
+    180
+   ],
+   "display": [
+    234,
+    90
+   ]
+  },
+  "T_Result_Name_CPU": {
+   "texture": [
+    296,
+    112
+   ],
+   "display": [
+    148,
+    56
+   ]
+  }
+ }
+}

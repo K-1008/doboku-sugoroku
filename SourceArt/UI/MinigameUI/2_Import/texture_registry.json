@@ -1,0 +1,305 @@
+{
+  "note": "tex = display x2. Import as UserInterface2D(RGBA), TextureGroup=UI, NoMipmaps, sRGB=True",
+  "textures": {
+    "T_HUD_TimeRemain": {
+      "texture": [
+        678,
+        240
+      ],
+      "display": [
+        339,
+        120
+      ],
+      "source": [
+        2109,
+        746
+      ]
+    },
+    "T_Race_Course_Asphalt": {
+      "texture": [
+        656,
+        240
+      ],
+      "display": [
+        328,
+        120
+      ],
+      "source": "aligned by number box"
+    },
+    "T_Draft_Turn_1P": {
+      "texture": [
+        1080,
+        360
+      ],
+      "display": [
+        540,
+        180
+      ],
+      "source": [
+        2172,
+        724
+      ]
+    },
+    "T_Draft_Turn_2P": {
+      "texture": [
+        1080,
+        360
+      ],
+      "display": [
+        540,
+        180
+      ],
+      "source": [
+        2172,
+        724
+      ]
+    },
+    "T_Draft_Turn_3P": {
+      "texture": [
+        1080,
+        360
+      ],
+      "display": [
+        540,
+        180
+      ],
+      "source": [
+        2172,
+        724
+      ]
+    },
+    "T_Draft_Turn_4P": {
+      "texture": [
+        1080,
+        360
+      ],
+      "display": [
+        540,
+        180
+      ],
+      "source": [
+        2172,
+        724
+      ]
+    },
+    "T_Race_Affinity_Good": {
+      "texture": [
+        238,
+        200
+      ],
+      "display": [
+        119,
+        100
+      ],
+      "source": "cropped to badge"
+    },
+    "T_Race_Affinity_Normal": {
+      "texture": [
+        238,
+        200
+      ],
+      "display": [
+        119,
+        100
+      ],
+      "source": "cropped to badge"
+    },
+    "T_Race_Affinity_Bad": {
+      "texture": [
+        238,
+        200
+      ],
+      "display": [
+        119,
+        100
+      ],
+      "source": "cropped to badge"
+    },
+    "T_Draft_Cursor": {
+      "texture": [
+        128,
+        128
+      ],
+      "display": [
+        64,
+        64
+      ],
+      "source": [
+        1254,
+        1254
+      ]
+    },
+    "T_Race_Course_Gravel": {
+      "texture": [
+        656,
+        240
+      ],
+      "display": [
+        328,
+        120
+      ],
+      "source": "aligned by number box"
+    },
+    "T_Race_Course_Mud": {
+      "texture": [
+        656,
+        240
+      ],
+      "display": [
+        328,
+        120
+      ],
+      "source": "aligned by number box"
+    },
+    "T_Race_Course_Snow": {
+      "texture": [
+        656,
+        240
+      ],
+      "display": [
+        328,
+        120
+      ],
+      "source": "aligned by number box"
+    },
+    "T_HUD_Player_1P": {
+      "texture": [
+        588,
+        200
+      ],
+      "display": [
+        294,
+        100
+      ],
+      "source": "aligned by score box"
+    },
+    "T_HUD_Player_2P": {
+      "texture": [
+        588,
+        200
+      ],
+      "display": [
+        294,
+        100
+      ],
+      "source": "aligned by score box"
+    },
+    "T_HUD_Player_3P": {
+      "texture": [
+        588,
+        200
+      ],
+      "display": [
+        294,
+        100
+      ],
+      "source": "aligned by score box"
+    },
+    "T_HUD_Player_4P": {
+      "texture": [
+        588,
+        200
+      ],
+      "display": [
+        294,
+        100
+      ],
+      "source": "aligned by score box"
+    },
+    "T_Draft_Name_WheelLoader": {
+      "texture": [
+        700,
+        160
+      ],
+      "display": [
+        350,
+        80
+      ],
+      "source": "plate normalized to same size"
+    },
+    "T_Draft_Name_DumpTruck": {
+      "texture": [
+        700,
+        160
+      ],
+      "display": [
+        350,
+        80
+      ],
+      "source": "plate normalized to same size"
+    },
+    "T_Draft_Name_RoadRoller": {
+      "texture": [
+        700,
+        160
+      ],
+      "display": [
+        350,
+        80
+      ],
+      "source": "plate normalized to same size"
+    },
+    "T_Draft_Name_Bulldozer": {
+      "texture": [
+        700,
+        160
+      ],
+      "display": [
+        350,
+        80
+      ],
+      "source": "plate normalized to same size"
+    },
+    "T_Race_Start": {
+      "texture": [
+        960,
+        254
+      ],
+      "display": [
+        480,
+        127
+      ],
+      "source": [
+        2172,
+        724
+      ]
+    },
+    "T_Result_LotteryBadge": {
+      "texture": [
+        338,
+        120
+      ],
+      "display": [
+        169,
+        60
+      ],
+      "source": [
+        1983,
+        793
+      ]
+    }
+  },
+  "fullscreen": {
+    "T_RaceIntroBG": {
+      "texture": [
+        1672,
+        941
+      ],
+      "ratio": 1.7768
+    },
+    "T_PipeCleanerBG": {
+      "texture": [
+        1659,
+        948
+      ],
+      "ratio": 1.75
+    },
+    "T_MinigameResultBG": {
+      "texture": [
+        1672,
+        941
+      ],
+      "ratio": 1.7768
+    }
+  }
+}

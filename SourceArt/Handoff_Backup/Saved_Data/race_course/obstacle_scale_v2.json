@@ -1,0 +1,196 @@
+{
+ "Asphalt": {
+  "k": 2.0,
+  "flush": {
+   "Crack_5800_900": 1,
+   "Crack_7800_-900": -1
+  },
+  "actors": [
+   {
+    "label": "Crack_9600_-300",
+    "y": -600,
+    "scale": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "moved": false,
+    "dy": 0
+   },
+   {
+    "label": "Crack_9600_300",
+    "y": 600,
+    "scale": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "moved": false,
+    "dy": 0
+   },
+   {
+    "label": "Crack_3000_-300",
+    "y": -600,
+    "scale": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "moved": false,
+    "dy": 0
+   },
+   {
+    "label": "Crack_3000_300",
+    "y": 600,
+    "scale": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "moved": false,
+    "dy": 0
+   },
+   {
+    "label": "Crack_5200_-300",
+    "y": -600,
+    "scale": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "moved": false,
+    "dy": 0
+   },
+   {
+    "label": "Crack_5800_900",
+    "y": 2228.8,
+    "scale": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "moved": true,
+    "dy": 428.8000000000002
+   },
+   {
+    "label": "Crack_7400_300",
+    "y": 600,
+    "scale": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "moved": false,
+    "dy": 0
+   },
+   {
+    "label": "Crack_7800_-900",
+    "y": -2228.8,
+    "scale": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "moved": true,
+    "dy": -428.8000000000002
+   }
+  ]
+ },
+ "Snow": {
+  "k": 1.12,
+  "flush": {
+   "Obstacle_Snow_03": 1,
+   "Obstacle_Snow_05": -1
+  },
+  "actors": [
+   {
+    "label": "Obstacle_Snow_06",
+    "y": 6400,
+    "scale": [
+     1.12,
+     1.12,
+     1.12
+    ],
+    "moved": false,
+    "dy": 0
+   },
+   {
+    "label": "Obstacle_Snow_07",
+    "y": 7600,
+    "scale": [
+     1.12,
+     1.12,
+     1.12
+    ],
+    "moved": false,
+    "dy": 0
+   },
+   {
+    "label": "Obstacle_Snow_00",
+    "y": 6400,
+    "scale": [
+     1.12,
+     1.12,
+     1.12
+    ],
+    "moved": false,
+    "dy": 0
+   },
+   {
+    "label": "Obstacle_Snow_01",
+    "y": 7600,
+    "scale": [
+     1.12,
+     1.12,
+     1.12
+    ],
+    "moved": false,
+    "dy": 0
+   },
+   {
+    "label": "Obstacle_Snow_02",
+    "y": 6400,
+    "scale": [
+     1.12,
+     1.12,
+     1.12
+    ],
+    "moved": false,
+    "dy": 0
+   },
+   {
+    "label": "Obstacle_Snow_03",
+    "y": 9184.515828847943,
+    "scale": [
+     1.12,
+     1.12,
+     1.12
+    ],
+    "moved": true,
+    "dy": 384.51582884794334
+   },
+   {
+    "label": "Obstacle_Snow_04",
+    "y": 7600,
+    "scale": [
+     1.12,
+     1.12,
+     1.12
+    ],
+    "moved": false,
+    "dy": 0
+   },
+   {
+    "label": "Obstacle_Snow_05",
+    "y": 4822.52949857367,
+    "scale": [
+     1.12,
+     1.12,
+     1.12
+    ],
+    "moved": true,
+    "dy": -377.47050142633
+   }
+  ]
+ }
+}
