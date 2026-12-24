@@ -25,6 +25,9 @@ public:
 	/** Presses and releases a key as Slate user UserIndex (0 = player 1's pad / keyboard, 1 = the 2nd pad, ...), through
 	 *  the real Slate input path (input pre-processors included). Lets tests act as the 2nd..4th controller. */
 	UFUNCTION(BlueprintCallable, Category = "Doboroku|Debug")
+	static bool SimulateUserKeyState(int32 UserIndex, FName KeyName, bool bDown);
+	/** Press and release in one go. */
+	UFUNCTION(BlueprintCallable, Category = "Doboroku|Debug")
 	static bool SimulateUserKey(int32 UserIndex, FName KeyName);
 	/** "none" / "viewport" / "inside viewport" / "elsewhere": where Slate user UserIndex's keyboard focus is (split-screen
 	 *  pad checks: a pad whose user has no focus in the game viewport reaches no PlayerController). */

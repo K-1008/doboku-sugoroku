@@ -290,11 +290,12 @@ void ADoborokuBridge::UpdateDetour()
 		}
 		if (!Start.Equals(D.LegStart, 1.f) || !Target.Equals(D.LegTarget, 1.f))
 		{
-			// a new leg: detour only a leg that crosses the river along the bridge, and only while it is broken
+			// a new leg: only one that crosses the river along the bridge is moved - beside the broken bridge, or off the kerb of a standing one
 			D.LegStart = Start; D.LegTarget = Target; D.bHaveSet = false;
 			const FVector LS = BT.InverseTransformPositionNoScale(Start), LT = BT.InverseTransformPositionNoScale(Target);
 			const bool bCrossing = FMath::Abs(LS.Y) < 1500.f && FMath::Abs(LT.Y) < 1500.f && LS.X * LT.X < 0.f && FMath::Abs(LT.X - LS.X) > 6000.f;
-			D.bActive = bCrossing && ShownState == EDoborokuBridgeState::Damaged;
+			D.bOnDeck = ShownState == EDoborokuBridgeState::Normal || ShownState == EDoborokuBridgeState::Reinforced;
+			D.bActive = bCrossing && (D.bOnDeck || ShownState == EDoborokuBridgeState::Damaged);
 		}
 		if (!D.bActive) continue;
 
@@ -306,7 +307,9 @@ void ADoborokuBridge::UpdateDetour()
 		const float U0 = Sgn * BT.InverseTransformPositionNoScale(Start).X, U1 = Sgn * BT.InverseTransformPositionNoScale(Target).X;
 		// 0 -> 1 (step aside) -> 1 -> 0 (step back); dW = dW/dU for the heading
 		float W = 1.f, dW = 0.f;
-		const float OA = U0 + DetourOutStart, OB = DetourOutEnd, IA = DetourInStart, IB = U1 - DetourInEnd;
+		const float Aside = D.bOnDeck ? DeckWalkOffset : DetourOffset;
+		const float OA = U0 + DetourOutStart, OB = D.bOnDeck ? -DeckWalkHalf : DetourOutEnd;
+		const float IA = D.bOnDeck ? DeckWalkHalf : DetourInStart, IB = U1 - (D.bOnDeck ? DetourOutStart : DetourInEnd);
 		if (U < OB)
 		{
 			const float L = FMath::Max(OB - OA, 1.f), A = FMath::Clamp((U - OA) / L, 0.f, 1.f);
@@ -317,15 +320,16 @@ void ADoborokuBridge::UpdateDetour()
 			const float L = FMath::Max(IB - IA, 1.f), A = FMath::Clamp((U - IA) / L, 0.f, 1.f);
 			W = 1.f - Smooth(A); dW = (A > 0.f && A < 1.f) ? -6.f * A * (1.f - A) / L : 0.f;
 		}
-		FVector Loc = Base + AY * (DetourOffset * W);
+		FVector Loc = Base + AY * (Aside * W);
 		// beside the route, stand on the ground there (also wading down the bank until the water is deep enough to swim)
 		float G = 0.f;
-		if (W > 0.f && GetGroundZ(Loc, G) && G > SwimWaterZ - SwimMinDepth) Loc.Z = FMath::Lerp(Base.Z, G + 15.f, W);
+		if (D.bOnDeck) Loc.Z = FMath::Max(Base.Z, FMath::Lerp(Base.Z, GetActorLocation().Z + DeckWalkZ, W));
+		else if (W > 0.f && GetGroundZ(Loc, G) && G > SwimWaterZ - SwimMinDepth) Loc.Z = FMath::Lerp(Base.Z, G + 15.f, W);
 		P->SetActorLocation(Loc);
-		const FVector Heading = AX * Sgn + AY * (DetourOffset * dW);
+		const FVector Heading = AX * Sgn + AY * (Aside * dW);
 		P->SetActorRotation(FRotator(0.f, Heading.Rotation().Yaw, 0.f));
 		D.LastBase = Base; D.LastSet = P->GetActorLocation(); D.bHaveSet = true;
-		if (W > 0.f) ++NumDetouring;
+		if (W > 0.f && !D.bOnDeck) ++NumDetouring;
 	}
 }
 
@@ -646,9 +650,9 @@ void ADoborokuBridge::TickSequence(float Dt)
 		else if (Phase == 2)
 		{
 			// the bridge rises out of the river, with a light shake as it settles
-			// build sound a little before the completion message (2026-09-29)
-			const float SEAt = FMath::Max(0.f, BuildRiseTime - 0.5f);
-			if (PhaseTime >= SEAt && PhaseTime - Dt < SEAt) UDoborokuAudioDirector::PlaySE(this, EDoborokuSE::BoardBuild);
+			// hammering from the start of the rise until the bridge stands (it used to come only at the end, user 2026-12-23)
+			for (float T = 0.f; T == 0.f || T <= BuildRiseTime - 0.9f; T += 1.3f)
+				if (PhaseTime >= T && (PhaseTime - Dt < T || (T == 0.f && PhaseTime - Dt <= 0.f))) UDoborokuAudioDirector::WorkSite(this, 2, FMath::RoundToInt(T / 1.3f));
 			const float A = Smooth(PhaseTime / BuildRiseTime);
 			MeshPivot->SetRelativeLocation(PivotRest - FVector(0.f, 0.f, BuildRiseDepth * (1.f - A))
 				+ FVector(FMath::Sin(PhaseTime * 30.f) * 30.f * (1.f - A), 0.f, 0.f));
@@ -718,7 +722,8 @@ void ADoborokuBridge::TickSequence(float Dt)
 				if (U >= 1.f) ReinforceGlow.End();
 				else ReinforceGlow.Set(FMath::Min(1.f, U * 5.f) * FMath::Pow(1.f - U, 0.8f) * (0.85f + 0.15f * FMath::Sin(PhaseTime * 14.f)), 3.5f);
 			}
-			if (PhaseTime >= DoneAt - 0.5f && PhaseTime - Dt < DoneAt - 0.5f) UDoborokuAudioDirector::PlaySE(this, EDoborokuSE::BoardBuild);
+			for (float T = DustStart; T <= FMath::Max(DustStart, DoneAt - 0.9f); T += 1.3f)
+				if (PhaseTime >= T && PhaseTime - Dt < T) UDoborokuAudioDirector::WorkSite(this, 8, FMath::RoundToInt((T - DustStart) / 1.3f));
 			if (!bReinforceDoneMsg && PhaseTime >= DoneAt)
 			{
 				bReinforceDoneMsg = true;

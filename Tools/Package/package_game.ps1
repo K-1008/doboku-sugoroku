@@ -16,13 +16,14 @@ $logDir = Join-Path $proj "Saved\Package"
 New-Item -ItemType Directory -Force $logDir | Out-Null
 $log = Join-Path $logDir "package_log.txt"
 
-# Only the 5 game maps (the asset packs' demo maps are not cooked).
+# Only the 6 game maps (the asset packs' demo maps are not cooked).
 $maps = @(
   "/Game/Maps/Doboroku_Main",
   "/Game/Maps/L_Result",
-  "/Game/Maps/Lvl_RaceTest",
-  "/Game/MiniGames/PipeCleaner/Maps/Lvl_PipeCleaner",
-  "/Game/MiniGames/BridgeInspection/Maps/Lvl_BridgeInspection"
+  "/Game/Prototype/RaceSwap/Lvl_RaceSwap",
+  "/Game/MiniGames/PipeCleaner/Next/Lvl_PipeCleaner_Next",
+  "/Game/MiniGames/BridgeInspection/Next/Lvl_BridgeInspection_Next",
+  "/Game/Prototype/TunnelDig/Lvl_TunnelDig"
 ) -join "+"
 
 $uatArgs = @(

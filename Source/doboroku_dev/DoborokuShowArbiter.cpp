@@ -66,6 +66,8 @@ namespace DoborokuShows
 		return !Holder || Holder == Who || Holder->GetWorld() != (Who ? Who->GetWorld() : nullptr);
 	}
 
+	bool IsAnyPlaying(const UWorld* World) { const AActor* H = GSlot.Get(); return H && World && H->GetWorld() == World; }
+
 	void Acquire(AActor* Who) { GSlot = Who; }
 
 	int32 GetNoDamageSerial() { return GNoDamageSerial; }

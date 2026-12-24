@@ -110,7 +110,7 @@ def _tick(dt):
                         r = 6
                     if _gp(gs, "DebugFixedDice") != r:
                         unreal.DoborokuDebugLibrary.set_property_by_name(gs, "DebugFixedDice", str(r))
-        elif n.endswith("Lvl_RaceTest"):
+        elif n.endswith(("Lvl_RaceTest", "Lvl_RaceSwap")):
             gs = unreal.GameplayStatics.get_game_state(w)
             if not gs:
                 return
@@ -129,7 +129,7 @@ def _tick(dt):
                 unreal.DoborokuDebugLibrary.set_property_by_name(gs, "Points", "(10,10,10,10)")
                 tr["tie_set"] = list(_gp(gs, "Points", []) or [])
                 tr["last_fo_at_tie"] = list(_gp(gs, "FinishOrder", []) or [])
-        elif n.endswith("Lvl_PipeCleaner"):
+        elif n.endswith(("Lvl_PipeCleaner", "Lvl_PipeCleaner_Next")):
             gs = unreal.GameplayStatics.get_game_state(w)
             if gs:
                 M["trip"]["lots"] = [round(x, 4) for x in (_gp(gs, "LotNumbers", []) or [])]

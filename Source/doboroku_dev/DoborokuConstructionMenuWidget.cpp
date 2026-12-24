@@ -95,7 +95,7 @@ namespace
 	{
 		UTextBlock* T = Tree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), Name);
 		FSlateFontInfo F = T->GetFont();
-		if (UFont* R = LoadObject<UFont>(nullptr, TEXT("/Engine/EngineFonts/Roboto.Roboto"))) F.FontObject = R;
+		if (UFont* R = LoadObject<UFont>(nullptr, TEXT("/Game/Doboroku/UI/Fonts/F_BIZUDGothicB.F_BIZUDGothicB"))) F.FontObject = R;
 		F.TypefaceFontName = TEXT("Bold");
 		F.Size = Size;
 		T->SetFont(F);

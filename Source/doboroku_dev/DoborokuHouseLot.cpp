@@ -26,9 +26,11 @@ namespace
 	{
 		C->ClearInstances();
 		// an unused slot keeps a placeholder mesh with no instances: a null mesh made Map Check warn for every lot
-		static UStaticMesh* Placeholder = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
+		// (weak: a plain static pointer dangled once the mesh was collected on a level change - crash on 2026-12-23)
+		static TWeakObjectPtr<UStaticMesh> Placeholder;
+		if (!Placeholder.IsValid()) Placeholder = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
 		const bool bUnused = Mesh == nullptr;
-		if (bUnused) Mesh = Placeholder;
+		if (bUnused) Mesh = Placeholder.Get();
 		C->SetVisibility(!bUnused);
 		if (C->GetStaticMesh() != Mesh) C->SetStaticMesh(Mesh);
 		C->SetMaterial(0, Mat);   // null restores the mesh's own material

@@ -143,8 +143,8 @@ PDF 版：[Media/poster/poster.pdf](Media/poster/poster.pdf)
 
 ## 使用した素材・ツール
 
-- 3D モデル生成：Tripo ／ キャラクターアニメーション：Mixamo ／ UI 素材の画像生成：ChatGPT
-- フォント：BIZ UDゴシック（SIL Open Font License）
+- 3D モデル生成：Tripo ／ キャラクターアニメーション：Mixamo ／ UI 素材の画像生成：ChatGPT、Gemini
+- フォント：M PLUS Rounded 1c、BIZ UDゴシック（どちらも SIL Open Font License）
 - Fab／マーケットプレイス：Cartoon City Free、Willowwood Free Lowpoly Pack（BluBlu）、Construction VOL2、
   Old West、Modular Rural Cabin、Industrial Props Pack、Procedural Building Generator、Modern Street Props、
   StyleHex Studio、Warehouse Building、Spline VFX、Downwash Dust FX、Classic Dice

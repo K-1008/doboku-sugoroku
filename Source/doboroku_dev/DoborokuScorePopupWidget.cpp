@@ -56,7 +56,7 @@ TSharedRef<SWidget> UDoborokuScorePopupWidget::RebuildWidget()
 		RootCanvas = WidgetTree->ConstructWidget<UCanvasPanel>(UCanvasPanel::StaticClass(), TEXT("PopupRoot"));
 		WidgetTree->RootWidget = RootCanvas;
 	}
-	if (!JPFont) JPFont = LoadObject<UFont>(nullptr, TEXT("/Game/MiniGames/PipeCleaner/UI/F_PipeCleanerJP.F_PipeCleanerJP"));
+	if (!JPFont) JPFont = LoadObject<UFont>(nullptr, TEXT("/Game/Doboroku/UI/Fonts/F_BIZUDGothicB.F_BIZUDGothicB"));
 	SetVisibility(ESlateVisibility::HitTestInvisible);
 	return Super::RebuildWidget();
 }
@@ -124,8 +124,9 @@ void UDoborokuScorePopupWidget::Spawn(int32 Seat, int32 Line, const FString& Str
 	FSlateFontInfo F = T->GetFont();
 	if (JPFont) F.FontObject = JPFont;
 	F.Size = Size > 0 ? Size : FontSize;
-	F.OutlineSettings.OutlineSize = 3;
-	F.OutlineSettings.OutlineColor = FLinearColor(0.18f, 0.09f, 0.02f);
+	F.TypefaceFontName = TEXT("Bold");
+	F.OutlineSettings.OutlineSize = 4;
+	F.OutlineSettings.OutlineColor = FLinearColor(0.035f, 0.005f, 0.002f);   // the dark rim of the "start" and "goal" signs
 	T->SetFont(F);
 	T->SetText(FText::FromString(Str));
 	T->SetColorAndOpacity(FSlateColor(Color));
@@ -232,7 +233,7 @@ void UDoborokuScorePopupWidget::NativeTick(const FGeometry& MyGeometry, float In
 			Pos = MyGeometry.AbsoluteToLocal(G.LocalToAbsolute(FVector2D(G.GetLocalSize().X * 0.5f, G.GetLocalSize().Y)));
 		}
 		if (UCanvasPanelSlot* S = Cast<UCanvasPanelSlot>(L.Text->Slot))
-			S->SetPosition(Pos + FVector2D(0.f, 6.f + L.Line * (FontSize + 10.f) - RiseDistance * FMath::Sqrt(A)));
+			S->SetPosition(Pos + FVector2D(0.f, 8.f + RiseDistance + L.Line * (FontSize + 14.f) - RiseDistance * FMath::Sqrt(A)));
 	}
 }
 

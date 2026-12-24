@@ -45,6 +45,13 @@ FString UDoborokuDebugLibrary::GetPropertyByName(UObject* Target, FName Property
 
 bool UDoborokuDebugLibrary::SimulateUserKey(int32 UserIndex, FName KeyName)
 {
+	const bool bHandled = SimulateUserKeyState(UserIndex, KeyName, true);
+	SimulateUserKeyState(UserIndex, KeyName, false);
+	return bHandled;
+}
+
+bool UDoborokuDebugLibrary::SimulateUserKeyState(int32 UserIndex, FName KeyName, bool bDown)
+{
 	const FKey Key(KeyName);
 	if (!Key.IsValid() || !FSlateApplication::IsInitialized()) return false;
 	FSlateApplication& App = FSlateApplication::Get();
@@ -60,9 +67,11 @@ bool UDoborokuDebugLibrary::SimulateUserKey(int32 UserIndex, FName KeyName)
 		if (!U.IsValid()) return false;
 		Mapper.Internal_MapInputDeviceToUser(Dev, U, EInputDeviceConnectionState::Connected);
 	}
-	const bool bHandled = App.ProcessKeyDownEvent(FKeyEvent(Key, FModifierKeysState(), Dev, false, 0, 0, UserIndex));
-	App.ProcessKeyUpEvent(FKeyEvent(Key, FModifierKeysState(), Dev, false, 0, 0, UserIndex));
-	return bHandled;
+	// player 1's keyboard is the default device; a pad's seat may have been moved (UDoborokuPadSeat)
+	const FInputDeviceId Use = UserIndex == 0 && !Key.IsGamepadKey() ? Mapper.GetDefaultInputDevice() : Dev;
+	const int32 Seat = Mapper.GetUserIndexForPlatformUser(Mapper.GetUserForInputDevice(Use));
+	const FKeyEvent E(Key, FModifierKeysState(), Use, false, 0, 0, Seat);
+	return bDown ? App.ProcessKeyDownEvent(E) : App.ProcessKeyUpEvent(E);
 }
 
 FString UDoborokuDebugLibrary::GetUserFocusInfo(int32 UserIndex)

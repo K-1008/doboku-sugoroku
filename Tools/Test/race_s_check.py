@@ -294,7 +294,7 @@ def _stick(dt):
     if n.endswith("Lvl_RaceTest"):
         st["in_race"] = True
         return
-    if n.endswith("Lvl_PipeCleaner"):
+    if n.endswith(("Lvl_PipeCleaner", "Lvl_PipeCleaner_Next")):
         return
     if st["in_race"]:                       # just came back from a race series
         st["in_race"] = False

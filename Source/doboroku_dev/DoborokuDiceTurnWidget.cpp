@@ -1,4 +1,5 @@
 #include "DoborokuDiceTurnWidget.h"
+#include "DoborokuGameLibrary.h"
 #include "DoborokuScorePopupWidget.h"
 #include "DoborokuFirstPersonSettings.h"
 #include "DoborokuCPUFastMode.h"
@@ -50,8 +51,15 @@ public:
 		if (IsActionKey(K) && (K.IsGamepadKey() || GameHasKeyboardFocus(E.GetUserIndex()))
 			&& !W->AcceptsInputFrom(E.GetUserIndex())) return true;
 		if (E.IsRepeat()) return false;
+		// Space and Enter do the same everywhere (user 2026-12-23): both go through the confirm the pads use. The pawn only
+		// knows Space, and a button clicked with the mouse before would swallow either of them.
+		if ((K == EKeys::Enter || K == EKeys::SpaceBar) && GameHasKeyboardFocus(E.GetUserIndex()) && !UDoborokuPauseMenu::IsMenuOpen(W)
+			&& W->QueuePadConfirm(E.GetUserIndex())) return true;
 		// never consumed: an open menu (registered after us) still gets the same press
-		if (E.GetUserIndex() > 0 && K == EKeys::Gamepad_FaceButton_Bottom) W->QueuePadConfirm(E.GetUserIndex());
+		if (K == EKeys::Gamepad_FaceButton_Bottom && E.GetUserIndex() > 0) W->QueuePadConfirm(E.GetUserIndex());
+		// 1P's controller: BP_BoardCamera listens to it with a Debug Key node, which a Shipping build leaves out (found
+		// 2026-12-24: 1P could not roll in the packaged game). Same confirm for everyone; consumed, or the editor would do it twice.
+		if (K == EKeys::Gamepad_FaceButton_Bottom && E.GetUserIndex() == 0 && !UDoborokuPauseMenu::IsMenuOpen(W) && W->QueuePadConfirm(0)) return true;
 		return false;
 	}
 	virtual bool HandleMouseButtonDownEvent(FSlateApplication& App, const FPointerEvent& E) override { return EatMouse(App, E); }
@@ -212,7 +220,7 @@ void UDoborokuDiceTurnWidget::BuildTree()
 	NumberText = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("NumberText"));
 	Place(RootCanvas, NumberText, 290.f, TopPad, 64.f, 78.f);
 	FSlateFontInfo Font = NumberText->GetFont();
-	if (UFont* Roboto = LoadObject<UFont>(nullptr, TEXT("/Engine/EngineFonts/Roboto.Roboto"))) Font.FontObject = Roboto;
+	if (UFont* Roboto = LoadObject<UFont>(nullptr, TEXT("/Game/Doboroku/UI/Fonts/F_BIZUDGothicB.F_BIZUDGothicB"))) Font.FontObject = Roboto;
 	Font.TypefaceFontName = TEXT("Bold");
 	Font.Size = 46;
 	Font.OutlineSettings.OutlineSize = 3;
@@ -338,12 +346,12 @@ void UDoborokuDiceTurnWidget::UpdateFirstPersonToggle()
 		FSlateBrush B;
 		B.DrawAs = ESlateBrushDrawType::RoundedBox;
 		B.TintColor = FSlateColor(Fill);
-		B.OutlineSettings = FSlateBrushOutlineSettings(FVector4(20.f, 20.f, 20.f, 20.f), FSlateColor(Line), 3.f);
+		B.OutlineSettings = FSlateBrushOutlineSettings(FVector4(14.f, 14.f, 14.f, 14.f), FSlateColor(Line), 2.f);
 		B.OutlineSettings.RoundingType = ESlateBrushRoundingType::FixedRadius;
 		return B;
 	};
-	const FLinearColor Fill = On ? FLinearColor(1.f, 0.62f, 0.05f) : FLinearColor(0.93f, 0.93f, 0.93f);
-	const FLinearColor Line = On ? FLinearColor(0.55f, 0.25f, 0.f) : FLinearColor(0.35f, 0.35f, 0.35f);
+	const FLinearColor Fill = On ? FLinearColor(0.90f, 0.36f, 0.02f, 0.95f) : FLinearColor(0.010f, 0.020f, 0.055f, 0.82f);   // the plate of the key guide
+	const FLinearColor Line(1.f, 1.f, 1.f, 0.92f);
 	FButtonStyle St = FPButton->GetStyle();
 	St.SetNormal(Rounded(Fill, Line));
 	St.SetHovered(Rounded(Fill * 1.08f, Line));
@@ -351,7 +359,7 @@ void UDoborokuDiceTurnWidget::UpdateFirstPersonToggle()
 	St.NormalPadding = FMargin(4.f, 2.f);
 	St.PressedPadding = FMargin(4.f, 3.f, 4.f, 1.f);
 	FPButton->SetStyle(St);
-	FPText->SetColorAndOpacity(FSlateColor(On ? FLinearColor::White : FLinearColor(0.2f, 0.2f, 0.2f)));
+	FPText->SetColorAndOpacity(FSlateColor(FLinearColor::White));
 	// same "pad button (keyboard key)" wording as the pause hint; printed Y on the Pro Controller = FaceButton_Top
 	FPText->SetText(FText::FromString(On ? TEXT("目線カメラ：オン\nYボタン（Vキー）") : TEXT("目線カメラ：オフ\nYボタン（Vキー）")));
 }
@@ -474,6 +482,7 @@ void UDoborokuDiceTurnWidget::NativeTick(const FGeometry& MyGeometry, float InDe
 	UpdateFirstPersonHiding();
 	UpdateCPUFastMode();
 	if (!bPaused) UpdateRoundEndRescue(InDeltaTime);
+	if (!bPaused) UDoborokuGameLibrary::WatchTurnCutin(GetWorld());
 	// widget time is real time: follow the sped-up world so the CPU tile explanation closes in step
 	if (!bPaused) UpdateCPUTileExplanation(InDeltaTime * (AppliedCPUDilation > 0.f ? AppliedCPUDilation : 1.f));
 	UpdateFirstPersonToggle();

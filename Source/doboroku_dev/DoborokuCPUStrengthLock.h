@@ -25,6 +25,15 @@ protected:
 	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
 private:
 	void Apply(bool bLocked);
+	/** The four people under the head count become buttons like the CPU strength ones (2026-12-23 user request ⑨). */
+	void MakeHeadButtons();
+	void PickHeads(int32 N);
+	UFUNCTION() void Pick1() { PickHeads(1); }
+	UFUNCTION() void Pick2() { PickHeads(2); }
+	UFUNCTION() void Pick3() { PickHeads(3); }
+	UFUNCTION() void Pick4() { PickHeads(4); }
+	UPROPERTY(Transient) TArray<TObjectPtr<class UButton>> HeadButtons;
+	int32 ShownHeads = 0;
 	UPROPERTY(Transient) TObjectPtr<UBorder> NoteBox;
 	UPROPERTY(Transient) TObjectPtr<UTextBlock> NoteText;
 	int32 Applied = -1;   // -1 unknown, 0 unlocked, 1 locked

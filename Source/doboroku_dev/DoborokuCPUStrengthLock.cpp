@@ -2,6 +2,10 @@
 #include "Blueprint/WidgetTree.h"
 #include "Components/Border.h"
 #include "Components/BorderSlot.h"
+#include "Components/Button.h"
+#include "Components/ButtonSlot.h"
+#include "Components/Image.h"
+#include "Brushes/SlateRoundedBoxBrush.h"
 #include "Components/CanvasPanel.h"
 #include "Components/CanvasPanelSlot.h"
 #include "Components/TextBlock.h"
@@ -34,8 +38,8 @@ TSharedRef<SWidget> UDoborokuCPUStrengthLock::RebuildWidget()
 		NoteBox->SetHorizontalAlignment(HAlign_Center);
 		NoteBox->SetVerticalAlignment(VAlign_Center);
 		UCanvasPanelSlot* S = C->AddChildToCanvas(NoteBox);
-		// centre of the CPU card (Card2BG spans x 0.515..0.98, y 0.44..0.87 of the screen)
-		S->SetAnchors(FAnchors(0.7475f, 0.70f));
+		// centre of the CPU card (Card2BG spans x 0.515..0.98, y 0.35..0.86 of the screen)
+		S->SetAnchors(FAnchors(0.7475f, 0.615f));
 		S->SetAlignment(FVector2D(0.5f, 0.5f));
 		S->SetAutoSize(true);
 		NoteText = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("NoteText"));
@@ -78,7 +82,14 @@ void UDoborokuCPUStrengthLock::NativeTick(const FGeometry& MyGeometry, float InD
 	if (!Owner) return;
 	const FIntProperty* P = FindFProperty<FIntProperty>(Owner->GetClass(), TEXT("SelectedHumanCount"));
 	if (!P) return;
-	const bool bLocked = P->GetPropertyValue_InContainer(Owner) >= LockAtHumans;
+	if (HeadButtons.Num() == 0) MakeHeadButtons();
+	const int32 Heads = P->GetPropertyValue_InContainer(Owner);
+	if (Heads != ShownHeads)
+	{
+		ShownHeads = Heads;
+		for (int32 I = 0; I < HeadButtons.Num(); ++I) if (HeadButtons[I]) HeadButtons[I]->SetRenderOpacity(I + 1 == Heads ? 1.f : 0.62f);
+	}
+	const bool bLocked = Heads >= LockAtHumans;
 	if (Applied != int32(bLocked)) Apply(bLocked);
 }
 
@@ -96,4 +107,50 @@ void UDoborokuCPUStrengthLock::Apply(bool bLocked)
 		if (UWidget* W = Owner->GetWidgetFromName(N)) W->SetIsEnabled(!bLocked);
 	}
 	if (NoteBox) NoteBox->SetVisibility(bLocked ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
+}
+
+void UDoborokuCPUStrengthLock::MakeHeadButtons()
+{
+	UUserWidget* Owner = GetTypedOuter<UUserWidget>();
+	UCanvasPanel* Canvas = Cast<UCanvasPanel>(GetParent());
+	if (!Owner || !Owner->WidgetTree || !Canvas) return;
+	static const FLinearColor Col[4] = { FLinearColor(0.60f, 0.02f, 0.03f), FLinearColor(0.01f, 0.16f, 0.68f), FLinearColor(0.72f, 0.36f, 0.0f), FLinearColor(0.02f, 0.27f, 0.07f) };
+	for (int32 I = 0; I < 4; ++I)
+	{
+		UImage* Icon = Cast<UImage>(Owner->GetWidgetFromName(*FString::Printf(TEXT("IMG_PIcon%d"), I)));
+		const UCanvasPanelSlot* From = Icon ? Cast<UCanvasPanelSlot>(Icon->Slot) : nullptr;
+		if (!From) { HeadButtons.Add(nullptr); continue; }
+		UButton* B = Owner->WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(), *FString::Printf(TEXT("Btn_Heads%d"), I + 1));
+		FButtonStyle S = B->GetStyle();
+		auto Box = [I](float K) { return FSlateRoundedBoxBrush(FLinearColor(Col[I].R * K, Col[I].G * K, Col[I].B * K, 1.f), 12.f, FLinearColor::White, 3.f); };
+		S.SetNormal(Box(1.f)); S.SetHovered(Box(1.35f)); S.SetPressed(Box(0.7f)); S.SetDisabled(Box(0.6f));
+		S.NormalPadding = FMargin(0.f); S.PressedPadding = FMargin(0.f);
+		B->SetStyle(S);
+		const FAnchors A = From->GetAnchors();
+		const float Mid = (A.Minimum.X + A.Maximum.X) * 0.5f;
+		UCanvasPanelSlot* To = Canvas->AddChildToCanvas(B);
+		To->SetAnchors(FAnchors(Mid - 0.043f, 0.69f, Mid + 0.043f, 0.811f));   // as high as the CPU strength buttons
+		To->SetOffsets(FMargin(0.f));
+		To->SetZOrder(From->GetZOrder());
+		UCanvasPanelSlot* IconSlot = Cast<UCanvasPanelSlot>(Icon->Slot);
+		IconSlot->SetZOrder(From->GetZOrder() + 1);
+		Icon->SetVisibility(ESlateVisibility::HitTestInvisible);   // the button below gets the click
+		HeadButtons.Add(B);
+	}
+	if (HeadButtons[0]) HeadButtons[0]->OnClicked.AddDynamic(this, &UDoborokuCPUStrengthLock::Pick1);
+	if (HeadButtons[1]) HeadButtons[1]->OnClicked.AddDynamic(this, &UDoborokuCPUStrengthLock::Pick2);
+	if (HeadButtons[2]) HeadButtons[2]->OnClicked.AddDynamic(this, &UDoborokuCPUStrengthLock::Pick3);
+	if (HeadButtons[3]) HeadButtons[3]->OnClicked.AddDynamic(this, &UDoborokuCPUStrengthLock::Pick4);
+	ShownHeads = 0;
+}
+
+void UDoborokuCPUStrengthLock::PickHeads(int32 N)
+{
+	// step the screen's own arrow once from the neighbour, so its text, colour and sound stay in one place
+	UUserWidget* Owner = GetTypedOuter<UUserWidget>();
+	const FIntProperty* P = Owner ? FindFProperty<FIntProperty>(Owner->GetClass(), TEXT("SelectedHumanCount")) : nullptr;
+	UButton* Arrow = Owner ? Cast<UButton>(Owner->GetWidgetFromName(N == 1 ? TEXT("Btn_PCountLeft") : TEXT("Btn_PCountRight"))) : nullptr;
+	if (!P || !Arrow) return;
+	P->SetPropertyValue_InContainer(Owner, N == 1 ? 2 : N - 1);
+	Arrow->OnClicked.Broadcast();
 }

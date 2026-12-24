@@ -360,6 +360,19 @@ namespace
 	}
 }
 
+namespace
+{
+	/** The demonstrations never contain "do nothing" while anything else could be chosen (0 of 35 decisions, 2026-12-23),
+	 *  but with so few samples the model still answers it once a few facilities stand, so a CPU stopped building with
+	 *  coins left. Take it out of the candidates unless it is the only legal action (user decision 2026-12-23). */
+	void DropDoNothing(TArray<bool>& Legal, int32 DoNothing)
+	{
+		if (!Legal.IsValidIndex(DoNothing)) return;
+		for (int32 A = 0; A < Legal.Num(); ++A)
+			if (A != DoNothing && Legal[A]) { Legal[DoNothing] = false; return; }
+	}
+}
+
 int32 UDoborokuImitationLibrary::ChooseConstructionAction(UObject* GameState, UObject* Player)
 {
 	if (CVarImitationCPU.GetValueOnGameThread() == 0 || !GameState || !Player) return INDEX_NONE;
@@ -368,7 +381,9 @@ int32 UDoborokuImitationLibrary::ChooseConstructionAction(UObject* GameState, UO
 	if (!GatherConstructionSample(GameState, Player, S)) return INDEX_NONE;
 	TArray<float> V;
 	ConstructionFeaturesToVector(S.Features, V);
-	return ChooseWith(EDoborokuDecisionKind::Construction, GameState->GetWorld(), V, TArray<bool>(S.Legal, ConstructionActionNum));
+	TArray<bool> Legal(S.Legal, ConstructionActionNum);
+	DropDoNothing(Legal, ActionDoNothing);
+	return ChooseWith(EDoborokuDecisionKind::Construction, GameState->GetWorld(), V, Legal);
 }
 
 int32 UDoborokuImitationLibrary::ChoosePreventionAction(UObject* GameState, UObject* Player)
@@ -389,7 +404,9 @@ int32 UDoborokuImitationLibrary::ChoosePreventionAction(UObject* GameState, UObj
 	if (S.Legal[PreventionActionInspect]) return PreventionActionInspect;
 	TArray<float> V;
 	PreventionFeaturesToVector(S.Features, V);
-	return ChooseWith(EDoborokuDecisionKind::Prevention, GameState->GetWorld(), V, TArray<bool>(S.Legal, PreventionActionNum));
+	TArray<bool> Legal(S.Legal, PreventionActionNum);
+	DropDoNothing(Legal, PreventionActionDoNothing);
+	return ChooseWith(EDoborokuDecisionKind::Prevention, GameState->GetWorld(), V, Legal);
 }
 
 void UDoborokuImitationLibrary::LoadDecisionLogs(EDoborokuDecisionKind Kind, const TArray<FString>& Files, TArray<FDoborokuLoggedDecision>& Out, TArray<FString>& OutProblems, bool bAcceptTestDriver)

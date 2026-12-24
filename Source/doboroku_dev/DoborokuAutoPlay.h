@@ -25,6 +25,9 @@ public:
 	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual void Deinitialize() override;
+	/** Clicks a button of an on-screen widget (also used by UDoborokuPerfBench). */
+	static bool IsPlaying() { return FCString::Strifind(FCommandLine::Get(), TEXT("DoborokuAutoPlay")) != nullptr; }
+	static bool ClickButton(UWorld* W, const TCHAR* WidgetClassPrefix, FName ButtonName);
 
 private:
 	bool Tick(float DeltaTime);
@@ -33,13 +36,33 @@ private:
 	void Pipe(UWorld* W);
 	void Result(UWorld* W);
 	void OnLevelChanged(const FString& NewLevel);
+	/** -DoborokuMotionShots=<prefix>: while the camera moves fast, saves a picture as it is (_off) and, a few frames later,
+	 *  one with the motion blur the game used to have (_on). Up to 4 pairs per level. */
+	void MotionShots(UWorld* W, float Dt);
+	FString MotionPrefix;
+	FVector MotionLoc = FVector::ZeroVector;
+	FRotator MotionRot = FRotator::ZeroRotator;
+	int32 MotionSecond = 0, MotionFrames = 0, MotionStep = 0, MotionIndex = 0, MotionInLevel = 0;
+	double NextMotion = 0.0;
 	void FlushLevelStats();
 	FString Signature(UWorld* W) const;
 	/** True once, Delay real seconds after the first call with this key (keys are reset on every level change). */
 	bool Once(const FString& Key, double Delay);
 	void Log(const FString& Line);
 	static void PressPadA();
-	static bool ClickButton(UWorld* W, const TCHAR* WidgetClassPrefix, FName ButtonName);
+
+	/** -DoborokuAutoPlayHumans=N: 1P..NP are people, played by random presses through the real input path (their own
+	 *  devices: with "1P on the keyboard" 1P presses keys and the pads start at 2P). Finds what an all-CPU game cannot:
+	 *  the menus, answering quizzes, split screen, somebody pressing in another player's turn. */
+	void PlayHumans(UWorld* W);
+	void HoldKey(int32 Seat, const FKey& Key, bool bDown);
+	int32 HumansWanted = 0;
+	/** -DoborokuMenuHold=<s>: the player setup and the menus stay open that long (recordings) */
+	float MenuHold = 0.f;
+	double MenuSince = 0.0, SetupUntil = 0.0;
+	bool bKeyboard1P = false;
+	double NextHuman = 0.0;
+	TMap<int32, TSet<FKey>> Held;
 
 	/** -DoborokuBench: stay on the title screen (town in the background) and measure the frame rate of each
 	 *  candidate setting in turn (8 s each, the baseline again between them), then quit. */

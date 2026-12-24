@@ -1,4 +1,5 @@
 #include "DoborokuQuizTurnWidget.h"
+#include "DoborokuPadSeat.h"
 #include "DoborokuReflection.h"
 
 #include "Blueprint/WidgetTree.h"
@@ -66,7 +67,7 @@ namespace
 
 	/** The "who is still choosing" cursor sits INSIDE its answer button: centred on the top edge it used to
 	 *  overlap the question panel above the A/B row. Half of it (plus the pulse) has to clear that edge. */
-	constexpr float CursorSize = 52.f;
+	constexpr float CursorSize = 68.f;
 	constexpr float CursorInset = 38.f;
 }
 
@@ -150,7 +151,20 @@ bool UDoborokuQuizTurnWidget::HandleQuizKey(int32 UserIndex, const FKey& Key)
 	// nothing (2026-09-29 report). The regular quiz skips goaled players the same way.
 	EQuizKey Action = QuizPadKey(Key);
 	int32 SeatIdx = UserIndex;
-	if (Action == EQuizKey::None) SeatIdx = QuizKeyboardKey(Key, Action);
+	if (Action == EQuizKey::None)
+	{
+		SeatIdx = QuizKeyboardKey(Key, Action);
+		// Space decides like Enter does. With one person playing, every keyboard block is theirs (WASD + Space / E too).
+		if (Key == EKeys::SpaceBar) { Action = EQuizKey::Confirm; SeatIdx = 0; }
+		// controllers from 2P on: the whole keyboard is 1P's
+		if (SeatIdx > 0 && UDoborokuPadSeat::IsShifted(this)) SeatIdx = 0;
+		if (SeatIdx > 0)
+		{
+			int32 HumansInGame = 0;
+			for (UObject* P : GetObjArray(GS, TEXT("TurnOrderPlayers"))) if (P && !GetBool(P, TEXT("IsCPUPlayer"))) ++HumansInGame;
+			if (HumansInGame == 1) SeatIdx = 0;
+		}
+	}
 	if (Action == EQuizKey::None || SeatIdx < 0) return false;
 
 	const TArray<UObject*> Humans = GetHumans(GS, bPostGoal);
@@ -248,7 +262,7 @@ void UDoborokuQuizTurnWidget::NativeTick(const FGeometry& MyGeometry, float InDe
 			N.Label = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass());
 			FSlateFontInfo F = N.Label->GetFont();
 			if (JPFont) F.FontObject = JPFont;
-			F.Size = 17;
+			F.Size = 23;
 			F.OutlineSettings.OutlineSize = 3;
 			F.OutlineSettings.OutlineColor = FLinearColor(0.1f, 0.06f, 0.02f);
 			N.Label->SetFont(F);
@@ -278,7 +292,7 @@ void UDoborokuQuizTurnWidget::NativeTick(const FGeometry& MyGeometry, float InDe
 			const FGeometry& GG = Grid->GetCachedGeometry();
 			const FVector2D GTL = MyGeometry.AbsoluteToLocal(GG.LocalToAbsolute(FVector2D::ZeroVector));
 			const FVector2D GBR = MyGeometry.AbsoluteToLocal(GG.LocalToAbsolute(GG.GetLocalSize()));
-			Pos = FVector2D(GTL.X - CursorSize * 0.72f,
+			Pos = FVector2D(GTL.X - CursorSize * 0.45f,
 			                FMath::Lerp(GTL.Y, GBR.Y, 0.14f + 0.24f * (Seat - 1)));
 		}
 		else

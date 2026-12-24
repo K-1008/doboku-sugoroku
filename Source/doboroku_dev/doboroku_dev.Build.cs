@@ -7,10 +7,14 @@ public class doboroku_dev : ModuleRules
 	public doboroku_dev(ReadOnlyTargetRules Target) : base(Target)
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+
+		// The .cpp files define helpers with the same names in anonymous namespaces, so they cannot be merged into one
+		// unity file. It only worked while git listed them as changed (adaptive build); once committed the build failed.
+		bUseUnity = false;
 	
 		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput" });
 
-		PrivateDependencyModuleNames.AddRange(new string[] { "UMG", "Slate", "SlateCore", "Landscape", "Niagara", "ApplicationCore", "InputDevice", "Json", "RHI",
+		PrivateDependencyModuleNames.AddRange(new string[] { "UMG", "Slate", "SlateCore", "Landscape", "Niagara", "ApplicationCore", "InputDevice", "Json", "RHI", "RenderCore", "MoviePlayer", "DeveloperSettings",
 			// imitation-learning CPU (DoborokuImitation*): Learning Agents (experimental, UE 5.8)
 			"LearningAgents", "LearningAgentsTraining", "Learning", "LearningTraining", "GameplayTags" });
 

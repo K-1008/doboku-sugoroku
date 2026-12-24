@@ -113,6 +113,14 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Bridge|Detour") float DetourInStart = 8200.f;
 	/** ... and is complete this far before the leg's target cell. */
 	UPROPERTY(EditAnywhere, Category = "Bridge|Detour") float DetourInEnd = 0.f;
+	/** While the bridge stands the route line lies on the left kerb of the deck, inside the arch ribs of the reinforced
+	 *  bridge (user 2026-12-23). A piece crossing it walks this far to the bridge-local +Y of its line, between the ribs
+	 *  (inner edge 795) and the cars (Bridge_Traffic paths run at local y 180, lane offset 315). */
+	UPROPERTY(EditAnywhere, Category = "Bridge|Detour") float DeckWalkOffset = 350.f;
+	/** The step onto that line ends / the step back begins this far from the middle of the bridge. */
+	UPROPERTY(EditAnywhere, Category = "Bridge|Detour") float DeckWalkHalf = 6300.f;
+	/** Height of the deck above the actor's origin. */
+	UPROPERTY(EditAnywhere, Category = "Bridge|Detour") float DeckWalkZ = 19.f;
 	/** Pieces on the detour right now (read-only, for checking). */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Bridge|Detour") int32 NumDetouring = 0;
 	/** Pieces that are swimming right now (read-only, for checking). */
@@ -210,6 +218,7 @@ private:
 		FVector LegStart = FVector::ZeroVector;
 		FVector LegTarget = FVector::ZeroVector;
 		bool bActive = false;
+		bool bOnDeck = false;   // over the standing bridge (else beside the broken one)
 		bool bHaveSet = false;
 		FVector LastBase = FVector::ZeroVector;
 		FVector LastSet = FVector::ZeroVector;

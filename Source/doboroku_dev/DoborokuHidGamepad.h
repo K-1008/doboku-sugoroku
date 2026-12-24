@@ -20,4 +20,6 @@ namespace DoborokuHidGamepad
 {
 	/** Adds the HID pad reader to the platform application (once). Safe to call before Slate is up. */
 	void Register();
+	/** Only Xbox style pads are connected (LB / RB / RT / the menu button instead of L / R / ZR / +). */
+	bool IsXboxStyle();
 }

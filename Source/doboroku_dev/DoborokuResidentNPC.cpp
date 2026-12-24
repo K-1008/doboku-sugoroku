@@ -159,8 +159,25 @@ void ADoborokuResidentNPC::TurnToward(const FVector& Target, float Dt)
 	if (D.IsNearlyZero()) return;
 	const float Want = D.Rotation().Yaw;
 	const FRotator Cur = GetActorRotation();
-	const float Yaw = FMath::FixedTurn(Cur.Yaw, Want, TurnRate * Dt);
+	const float Err = FMath::Abs(FRotator::NormalizeAxis(Want - Cur.Yaw));
+	// ease in (reach the full turn rate in ~0.3 s) and out (slow down over the last ~40 degrees)
+	CurTurn = Err < 0.5f ? 0.f : FMath::Min3(CurTurn + TurnRate * 3.f * Dt, TurnRate, 15.f + Err * 5.f);
+	const float Yaw = FMath::FixedTurn(Cur.Yaw, Want, CurTurn * Dt);
 	SetActorRotation(FRotator(0.f, Yaw, 0.f));
+}
+
+void ADoborokuResidentNPC::Advance(float WantSpeed, float Dt, float MaxStep)
+{
+	const float Full = FMath::Max(FullSpeed(), 1.f);
+	CurSpeed = FMath::FInterpConstantTo(CurSpeed, WantSpeed, Dt, Full / FMath::Max(BlendTime, 0.05f));
+	const bool bMoving = CurSpeed > Full * 0.05f;
+	Play(bMoving || WantSpeed > 0.f ? EPlay::Walk : EPlay::Idle);
+	if (Body) Body->GlobalAnimRateScale = Playing == EPlay::Walk ? FMath::Clamp(CurSpeed / Full, 0.3f, 1.f) : 1.f;
+	if (!bMoving) { if (WantSpeed <= 0.f) CurSpeed = 0.f; return; }
+	const FVector Pos = GetActorLocation();
+	FVector NewPos = Pos + GetActorForwardVector() * FMath::Min(CurSpeed * Dt, MaxStep);
+	NewPos.Z = FMath::FInterpTo(Pos.Z, GroundZ, Dt, 12.f);
+	SetActorLocation(NewPos);
 }
 
 bool ADoborokuResidentNPC::IsBlocked(const FVector& Dir) const
@@ -195,7 +212,7 @@ void ADoborokuResidentNPC::TickWalk(float Dt)
 	if (PauseLeft > 0.f)
 	{
 		PauseLeft -= Dt;
-		Play(EPlay::Idle);
+		Advance(0.f, Dt);
 		return;
 	}
 	const FVector Pos = GetActorLocation();
@@ -219,15 +236,10 @@ void ADoborokuResidentNPC::TickWalk(float Dt)
 	const FVector Dir = To / Dist;
 	TurnToward(Target, Dt);
 	const float Err = FMath::Abs(FRotator::NormalizeAxis(Dir.Rotation().Yaw - GetActorRotation().Yaw));
-	if (Err > 50.f)
-	{
-		Play(EPlay::Idle);   // turn on the spot first
-		return;
-	}
-	if (IsBlocked(Dir))
+	if (Err <= 50.f && IsBlocked(Dir))
 	{
 		// wait for whoever is in the way; two walkers meeting head-on would wait forever, so give up and turn back
-		Play(EPlay::Idle);
+		Advance(0.f, Dt);
 		BlockedTime += Dt;
 		if (BlockedTime > GiveWayTime)
 		{
@@ -242,10 +254,8 @@ void ADoborokuResidentNPC::TickWalk(float Dt)
 		return;
 	}
 	BlockedTime = 0.f;
-	Play(EPlay::Walk);
-	const float Speed = StrideSpeed * Height / FMath::Max(MeshHeight, 0.01f);
-	const FVector Fwd = GetActorForwardVector();
-	FVector NewPos = Pos + Fwd * FMath::Min(Speed * Dt, Dist + 10.f);
+	// turning back is a small walked arc (about 1 m at this scale), not a statue spinning on the spot
+	const float Speed = FullSpeed() * FMath::GetMappedRangeValueClamped(FVector2f(30.f, 120.f), FVector2f(1.f, 0.35f), Err);
 
 	// follow the pavement height; a cheap trace a few times a second is plenty at walking speed
 	TraceClock -= Dt;
@@ -259,10 +269,9 @@ void ADoborokuResidentNPC::TickWalk(float Dt)
 		const float Alpha = SegLen > 1.f ? FMath::Clamp(1.f - Dist / SegLen, 0.f, 1.f) : 1.f;
 		const float RefZ = FMath::Lerp(Prev.Z, Target.Z, Alpha);
 		float Z;
-		GroundZ = TraceGround(NewPos, RefZ, Z) ? Z : RefZ;
+		GroundZ = TraceGround(Pos, RefZ, Z) ? Z : RefZ;
 	}
-	NewPos.Z = FMath::FInterpTo(Pos.Z, GroundZ, Dt, 12.f);
-	SetActorLocation(NewPos);
+	Advance(Speed, Dt, Dist + 10.f);
 }
 
 void ADoborokuResidentNPC::TickChat(float Dt)
@@ -298,6 +307,11 @@ void ADoborokuResidentNPC::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	UpdateTickRate();
+	if (Mode != EDoborokuResidentMode::Walk || bSpeakingNow)
+	{
+		CurSpeed = 0.f;
+		if (Body) Body->GlobalAnimRateScale = 1.f;
+	}
 	if (bSpeakingNow)
 	{
 		// the construction's speaker: face the board camera and talk while its bubble is up

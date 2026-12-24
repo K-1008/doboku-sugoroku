@@ -848,7 +848,7 @@ void UDoborokuBuildMenu::BindFromGame()
 		FDoborokuMasuRow& R = RowData[I];
 		if (R.Mark == EOptionRowMark::Star || !UDoborokuGameLibrary::IsBlockedByDamage(GS, false, I)) continue;
 		R.bSelectable = false; R.Mark = EOptionRowMark::Lock;
-		R.Tag = FText::FromString(TEXT("しゅうふくしてから")); R.TagStyle = EOptionRowTagStyle::Muted;
+		R.Tag = FText::FromString(TEXT("しゅうふくが先")); R.TagStyle = EOptionRowTagStyle::Muted;
 		bChanged = true;
 	}
 	if (bChanged) Present();
@@ -958,7 +958,7 @@ void UDoborokuDisasterMenu::BindFromGame()
 		if (RowData[I].Tag.IsEmpty() && UDoborokuGameLibrary::IsBlockedByDamage(GS, true, I))
 		{
 			RowData[I].bSelectable = false; RowData[I].Mark = EOptionRowMark::Lock;
-			RowData[I].Tag = FText::FromString(TEXT("しゅうふくしてから"));
+			RowData[I].Tag = FText::FromString(TEXT("しゅうふくが先"));
 		}
 	}
 	// repairs / inspection that the rules offer now (game rules 7.2)

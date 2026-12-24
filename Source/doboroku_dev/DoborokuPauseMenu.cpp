@@ -1,6 +1,7 @@
 #include "DoborokuPauseMenu.h"
 #include "DoborokuDiceTurnWidget.h"   // UDoborokuNoFocusButton
 #include "DoborokuCPUFastMode.h"
+#include "DoborokuFrameGovernor.h"
 #include "GameFramework/GameUserSettings.h"
 #include "UObject/UObjectIterator.h"
 #include "HAL/IConsoleManager.h"
@@ -30,6 +31,9 @@
 #include "Framework/Application/IInputProcessor.h"
 #include "Framework/Application/SlateApplication.h"
 #include "GameFramework/GameModeBase.h"
+#include "DoborokuHidGamepad.h"
+#include "DoborokuReflection.h"
+#include "DoborokuTownFinale.h"
 #include "GameFramework/GameStateBase.h"
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
@@ -142,6 +146,7 @@ void UDoborokuPauseMenu::Initialize(FSubsystemCollectionBase& Collection)
 {
 	Super::Initialize(Collection);
 	Collection.InitializeDependency<UDoborokuCPUFastMode>();
+	Collection.InitializeDependency<UDoborokuFrameGovernor>();
 	Settings = Cast<UDoborokuSettingsSave>(UGameplayStatics::LoadGameFromSlot(SlotName, 0));
 	if (!Settings) Settings = NewObject<UDoborokuSettingsSave>(this);
 	if (UDoborokuCPUFastMode* F = GetGameInstance()->GetSubsystem<UDoborokuCPUFastMode>())
@@ -154,12 +159,17 @@ void UDoborokuPauseMenu::Initialize(FSubsystemCollectionBase& Collection)
 	if (const UGameUserSettings* U = GEngine ? GEngine->GetGameUserSettings() : nullptr)
 	{
 		WindowModeValue = U->GetFullscreenMode() == EWindowMode::Windowed ? 0 : 1;
+		VSyncValue = U->IsVSyncEnabled() ? 1 : 0;
+		FrameCapValue = Settings->FrameCap;
+		if (UDoborokuFrameGovernor* Gov = GetGameInstance()->GetSubsystem<UDoborokuFrameGovernor>()) Gov->SetUserCap(FrameCapValue);
 		if (Settings->QualityTierVersion < 1)
 		{
 			if (Settings->QualityTier >= 0) Settings->QualityTier += 1;   // 4-tier save: shift past the new "very light"
 			Settings->QualityTierVersion = 1;
 			if (!GIsEditor) UGameplayStatics::SaveGameToSlot(Settings, SlotName, 0);   // migrate once, not every launch
 		}
+		// A tier saved by an earlier version is kept: it does not say whether the player or the old measurement chose it,
+		// and the player's choice must never change by itself. (The dynamic resolution helps there too.)
 		if (Settings->QualityTier >= 0 && Settings->QualityTier < NumQualityTiers)
 		{
 			QualityValue = Settings->QualityTier;
@@ -325,6 +335,9 @@ void UDoborokuPauseMenu::StepSetting(EPauseSetting S, int32 Dir)
 	case EPauseSetting::HumanFast:
 		if (UDoborokuCPUFastMode* F = GetGameInstance()->GetSubsystem<UDoborokuCPUFastMode>()) F->bHumanEnabled = !F->bHumanEnabled;
 		break;
+	case EPauseSetting::P1Device:
+		if (Settings) Settings->bP1Keyboard = !Settings->bP1Keyboard;   // saved with the rest when the page closes
+		break;
 	case EPauseSetting::WindowMode:
 		WindowModeValue = 1 - WindowModeValue;
 		ApplyScreen();
@@ -333,7 +346,26 @@ void UDoborokuPauseMenu::StepSetting(EPauseSetting S, int32 Dir)
 		QualityValue = (QualityValue + Dir + NumQualityTiers) % NumQualityTiers;
 		if (Settings) Settings->QualityTier = QualityValue;   // saved with the rest when the page closes
 		bCalibrating = false;   // the player's choice wins over the first-launch measurement
+		SyncMeasuring();
 		ApplyQuality();
+		break;
+	case EPauseSetting::FrameCap:
+	{
+		static const int32 Caps[] = { 30, 60, 0 };
+		int32 I = 1;
+		for (int32 K = 0; K < UE_ARRAY_COUNT(Caps); ++K) if (Caps[K] == FrameCapValue) I = K;
+		FrameCapValue = Caps[(I + Dir + UE_ARRAY_COUNT(Caps)) % UE_ARRAY_COUNT(Caps)];
+		if (Settings) Settings->FrameCap = FrameCapValue;   // saved with the rest when the page closes
+		if (UDoborokuFrameGovernor* Gov = GetGameInstance()->GetSubsystem<UDoborokuFrameGovernor>()) Gov->SetUserCap(FrameCapValue);
+		break;
+	}
+	case EPauseSetting::VSync:
+		VSyncValue = 1 - VSyncValue;
+		if (UGameUserSettings* U = GEngine ? GEngine->GetGameUserSettings() : nullptr; U && !GIsEditor)
+		{
+			U->SetVSyncEnabled(VSyncValue != 0);
+			ApplyQuality();   // sets r.VSync, saves, and puts the light tiers' own values back on top
+		}
 		break;
 	default: break;
 	}
@@ -350,12 +382,15 @@ FString UDoborokuPauseMenu::GetSettingText(EPauseSetting S) const
 	case EPauseSetting::HumanSpeed: return FString::Printf(TEXT("%.1fばい"), GetSliderValue(S));
 	case EPauseSetting::HumanFast:  return IsHumanFastOn() ? TEXT("オン") : TEXT("オフ");
 	case EPauseSetting::CPUFast:    return IsCPUFastOn() ? TEXT("オン") : TEXT("オフ");
+	case EPauseSetting::P1Device:   return IsP1OnKeyboard() ? TEXT("キーボード") : TEXT("コントローラー");
 	case EPauseSetting::WindowMode: return WindowModeValue ? TEXT("フルスクリーン") : TEXT("ウィンドウ");
 	case EPauseSetting::Quality:
 	{
 		static const TCHAR* Names[NumQualityTiers] = { TEXT("とてもかるい"), TEXT("かるい（ノートPC）"), TEXT("ひくい"), TEXT("ふつう"), TEXT("たかい") };
 		return Names[FMath::Clamp(QualityValue, 0, NumQualityTiers - 1)];
 	}
+	case EPauseSetting::FrameCap:   return FrameCapValue > 0 ? FString::Printf(TEXT("1びょうに %d まい"), FrameCapValue) : TEXT("せいげんなし");
+	case EPauseSetting::VSync:      return VSyncValue ? TEXT("オン") : TEXT("オフ");
 	default:                        return FString();
 	}
 }
@@ -384,21 +419,35 @@ void UDoborokuPauseMenu::ApplyScreen()
 int32 UDoborokuPauseMenu::DetectQualityTier(const UGameUserSettings*)
 {
 	// Only the starting guess: TickCalibration then measures the title screen. Intel Iris Xe / UHD and AMD APUs report
-	// themselves as integrated -> "light". A discrete GPU starts at "medium": on the 2026-12-12 test PC an RTX 4060 Ti
+	// themselves as integrated -> "very light", and go up once if that leaves plenty to spare: starting at "light" made
+	// the first minute after the first launch the slowest one on a laptop (user 2026-12-23). A discrete GPU starts at "medium": on the 2026-12-12 test PC an RTX 4060 Ti
 	// ran the title at 28 fps on "high", 39 on "medium", 51 on "low", so "high" is only reached by measuring.
 	// (The engine's RunHardwareBenchmark is NOT used: it caused a GPU crash on the Intel iGPU.)
-	return GRHIDeviceIsIntegrated ? 1 : 3;
+	return GRHIDeviceIsIntegrated ? 0 : 3;
+}
+
+void UDoborokuPauseMenu::SyncMeasuring()
+{
+	UDoborokuFrameGovernor* Gov = GetGameInstance() ? GetGameInstance()->GetSubsystem<UDoborokuFrameGovernor>() : nullptr;
+	if (!Gov) return;
+	const UWorld* W = GameWorld();
+	Gov->SetMeasuring(bCalibrating && W && IsOnTitleScreens() && !IsOpen() && !W->IsPaused());
 }
 
 void UDoborokuPauseMenu::TickCalibration()
 {
+	SyncMeasuring();
 	if (!bCalibrating) return;
 	const double Now = FPlatformTime::Seconds();
 	// measure only the title screens, unpaused, menu closed; anything else restarts the current measurement
 	UWorld* W = GameWorld();
 	if (!W || !IsOnTitleScreens() || IsOpen() || W->IsPaused())
 	{
-		if (IsGameRunning()) FinishCalibration(TEXT("game started"));   // keep what we have
+		if (IsGameRunning())
+		{
+			if (bCalibTriedUp) { QualityValue -= 1; ApplyQuality(); }   // the higher tier was not measured yet: play on the one that was
+			FinishCalibration(TEXT("game started"));
+		}
 		CalibPhaseStart = 0.0;
 		return;
 	}
@@ -420,10 +469,12 @@ void UDoborokuPauseMenu::TickCalibration()
 	}
 	if (Elapsed < CalibMeasure) return;
 	const float Fps = static_cast<float>((GFrameCounter - CalibFrames) / Elapsed);
+	bCalibMeasuredOnce = true;
 	UE_LOG(LogTemp, Log, TEXT("Doboroku graphics calibration: tier %d -> %.1f fps"), QualityValue, Fps);
 	CalibPhaseStart = 0.0;
 	if (Fps < CalibTargetFps && QualityValue > 0)
 	{
+		// the higher tier was only a try: below the target it always goes back to the one that was fine
 		if (bCalibTriedUp) { QualityValue -= 1; ApplyQuality(); FinishCalibration(TEXT("back down")); return; }
 		QualityValue -= 1;
 		bCalibWentDown = true;
@@ -444,8 +495,10 @@ void UDoborokuPauseMenu::TickCalibration()
 void UDoborokuPauseMenu::FinishCalibration(const TCHAR* Why)
 {
 	bCalibrating = false;
+	SyncMeasuring();
 	UE_LOG(LogTemp, Log, TEXT("Doboroku graphics calibration %s: tier %d (started at %d)"), Why, QualityValue, CalibStartTier);
-	if (Settings && !GIsEditor)
+	// started before anything was measured: keep the guess for this game only and measure at the next launch
+	if (Settings && !GIsEditor && bCalibMeasuredOnce)
 	{
 		Settings->QualityTier = QualityValue;
 		UGameplayStatics::SaveGameToSlot(Settings, SlotName, 0);
@@ -523,7 +576,47 @@ void UDoborokuPauseMenu::ApplyQualityTier(int32 Tier, UGameUserSettings* U)
 			if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(F.Key)) V->Set(F.Value, ECVF_SetByScalability);
 		}
 	}
+	// Cvars that no scalability group resets: put on for the light tiers, taken off again (Unset) for the others.
+	// Effect of each one: Saved/ChatRoles/log_perf.md (2026-12-23, Intel Graphics).
+	static const TPair<const TCHAR*, float> LightOnly[] = {
+		//  - no shadow maps for lamps (the sun keeps its shadow): the sewer has 14+ lamps on screen, -6 ms in 4 player split
+		{ TEXT("r.Shadow.MinResolution"), 4096.f },
+		{ TEXT("r.Shadow.FadeResolution"), 4096.f },
+		//  - clouds marched in fewer steps (half the cost, same picture)
+		{ TEXT("r.VolumetricCloud.ViewRaySampleMaxCount"), 32.f },
+		//  - not in use on an Intel iGPU at all; this is for a light tier chosen by hand on an RTX card
+		{ TEXT("r.RayTracing.Enable"), 0.f },
+	};
+	for (const auto& F : LightOnly)
+	{
+		if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(F.Key))
+		{
+			if (bLight) V->Set(F.Value, ECVF_SetByGameOverride);
+			else V->Unset(ECVF_SetByGameOverride);
+		}
+	}
+	// No motion blur on any tier: the board camera swings around a lot and it made the whole picture smear.
+	// (r.DefaultFeature.MotionBlur=False in DefaultEngine.ini does the same for the editor and PIE.)
+	if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("r.MotionBlurQuality"))) V->Set(0, ECVF_SetByGameOverride);
+
+	if (UDoborokuFrameGovernor* Gov = UDoborokuFrameGovernor::GetActive())
+	{
+		// how far the render resolution may drop while playing: never below half (the limit of TAA upsampling), and the
+		// top is the tier's own value. "very light" is at the bottom already.
+		static const float MinPercent[NumQualityTiers] = { 50.f, 50.f, 50.f, 60.f, 67.f };
+		static const float Trees[NumQualityTiers] = { 0.35f, 0.5f, 1.f, 1.f, 1.f };
+		const IConsoleVariable* SP = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ScreenPercentage"));
+		const float Own = bLight ? Q.ResolutionQuality : (SP && SP->GetFloat() > 0.f ? SP->GetFloat() : 100.f);
+		Gov->SetTier(Tier);
+		Gov->SetTierRange(FMath::Min(MinPercent[Tier], Own), Own);
+		Gov->SetFoliage(Trees[Tier], !bLight, bLight);
+		Gov->SetMergeLamps(bLight);
+	}
 }
+
+static FAutoConsoleCommand GDoborokuP1KeyboardCmd(
+	TEXT("doboroku.P1Keyboard"), TEXT("doboroku.P1Keyboard <0/1>: 1P on the keyboard, controllers from 2P on (test only, not saved)"),
+	FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& A) { UDoborokuPauseMenu::bP1KeyboardForced = A.Num() > 0 && FCString::Atoi(*A[0]) != 0; }));
 
 static FAutoConsoleCommand GDoborokuQualityCmd(
 	TEXT("doboroku.Quality"),
@@ -615,7 +708,7 @@ bool UDoborokuPauseMenu::TickTitleHint(float)
 			UDoborokuPauseHintWidget* H = CreateWidget<UDoborokuPauseHintWidget>(PC, UDoborokuPauseHintWidget::StaticClass());
 			if (H)
 			{
-				H->HintText = TEXT("＋ボタン（Pキー）：せってい・がしつ");
+				H->HintText = TEXT("＋ボタン（Pキー）：せってい（そうさ・がしつ）");
 				H->bTitleOnly = true;
 				H->AddToViewport(900);
 				TitleHint = H;
@@ -774,8 +867,11 @@ void UDoborokuPauseMenuWidget::BuildTree()
 		{ nullptr,        TEXT("CPU のはやさ") },
 		{ nullptr,        TEXT("ひと ばいそく") },
 		{ nullptr,        TEXT("ひと のはやさ") },
+		{ nullptr,        TEXT("1P の そうさ") },
 		{ TEXT("がめん"), TEXT("がめん") },
 		{ nullptr,        TEXT("がしつ") },
+		{ nullptr,        TEXT("なめらかさ") },
+		{ nullptr,        TEXT("ずれを ふせぐ") },
 	};
 	static_assert(UE_ARRAY_COUNT(Defs) == static_cast<int32>(EPauseSetting::Count), "one row per setting");
 	FSliderStyle SliderStyle;
@@ -818,7 +914,7 @@ void UDoborokuPauseMenuWidget::BuildTree()
 			if (UHorizontalBoxSlot* HS = H->AddChildToHorizontalBox(Sl)) { HS->SetSize(FSlateChildSize(ESlateSizeRule::Fill)); HS->SetVerticalAlignment(VAlign_Center); }
 			V = Text(TEXT("100"), 24);
 			V->SetJustification(ETextJustify::Right);
-			if (UHorizontalBoxSlot* HS = H->AddChildToHorizontalBox(Sized(V, 110.f, 0.f))) HS->SetVerticalAlignment(VAlign_Center);
+			if (UHorizontalBoxSlot* HS = H->AddChildToHorizontalBox(Sized(V, 124.f, 0.f))) { HS->SetVerticalAlignment(VAlign_Center); HS->SetPadding(FMargin(14.f, 0.f, 0.f, 0.f)); }
 		}
 		else
 		{
@@ -842,7 +938,7 @@ void UDoborokuPauseMenuWidget::BuildTree()
 		RowBorders.Add(Row);
 		RowSliders.Add(Sl);
 		RowValues.Add(V);
-		AddV(Set, Sized(Row, 0.f, 58.f), FMargin(0.f, 3.f));
+		AddV(Set, Sized(Row, 0.f, 50.f), FMargin(0.f, 2.f));   // 12 rows must fit 1080p
 	}
 	SettingsBack = MakeButton(TEXT("もどる"), 28);
 	SettingsBack->OnClicked.AddDynamic(this, &UDoborokuPauseMenuWidget::OnSettingsBackClicked);
@@ -862,7 +958,7 @@ void UDoborokuPauseMenuWidget::BuildTree()
 	for (UButton* B : ConfirmButtons)
 		if (UHorizontalBoxSlot* S = YesNo->AddChildToHorizontalBox(Sized(B, 220.f, 80.f))) S->SetPadding(FMargin(14.f, 0.f));
 
-	FooterText = Text(TEXT("＋ボタン：ゲームに もどる　　Ａ：けってい　　Ｂ：もどる"), 17, FLinearColor(0.38f, 0.33f, 0.27f));
+	FooterText = Text(TEXT("＋（Ｐキー）：ゲームに もどる\nＡ（スペース・エンター）：けってい　　Ｂ（バックスペース）：もどる"), 15, FLinearColor(0.38f, 0.33f, 0.27f));
 	AddV(Col, FooterText, FMargin(0.f, 20.f, 0.f, 0.f), HAlign_Center);
 }
 
@@ -881,8 +977,8 @@ void UDoborokuPauseMenuWidget::ShowPage(EPausePage NewPage)
 	Sel = NewPage == EPausePage::Confirm ? 1 : 0;
 	bHaveCursor = false;   // a mouse moved while the menu was closed must not pick an item on the first frame
 	if (FooterText)
-		FooterText->SetText(FText::FromString(bSettingsOnly ? TEXT("＋ボタン／Ｂ：とじる　　Ａ：けってい")
-			: TEXT("＋ボタン：ゲームに もどる　　Ａ：けってい　　Ｂ：もどる")));
+		FooterText->SetText(FText::FromString(bSettingsOnly ? TEXT("＋（Ｐキー）：とじる　　Ａ（スペース・エンター）：けってい")
+			: TEXT("＋（Ｐキー）：ゲームに もどる\nＡ（スペース・エンター）：けってい　　Ｂ（バックスペース）：もどる")));
 	if (Pages) Pages->SetActiveWidgetIndex(static_cast<int32>(NewPage));
 	if (TitleText)
 		TitleText->SetText(FText::FromString(NewPage == EPausePage::Main ? TEXT("ポーズ")
@@ -1128,7 +1224,7 @@ TSharedRef<SWidget> UDoborokuPauseHintWidget::RebuildWidget()
 		UCanvasPanel* Root = WidgetTree->ConstructWidget<UCanvasPanel>(UCanvasPanel::StaticClass(), TEXT("HintRoot"));
 		WidgetTree->RootWidget = Root;
 		Box = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), TEXT("HintBox"));
-		Box->SetBrush(Rounded(FLinearColor(0.f, 0.f, 0.f, 0.55f), FLinearColor(1.f, 1.f, 1.f, 0.35f), 1.5f, 14.f));
+		Box->SetBrush(Rounded(FLinearColor(0.010f, 0.020f, 0.055f, 0.82f), FLinearColor(1.f, 1.f, 1.f, 0.92f), 2.f, 13.f));   // the plate of the key guide
 		Box->SetPadding(FMargin(16.f, 6.f));
 		UTextBlock* T = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("HintText"));
 		FSlateFontInfo F = T->GetFont();
@@ -1156,7 +1252,19 @@ void UDoborokuPauseHintWidget::NativeTick(const FGeometry& MyGeometry, float InD
 {
 	Super::NativeTick(MyGeometry, InDeltaTime);
 	const UDoborokuPauseMenu* M = UDoborokuPauseMenu::Get(this);
-	const bool bWant = M && M->CanOpen() && !M->IsOpen() && (!bTitleOnly || M->IsOnTitleScreens());
+	// it lay under the "next" button of the tile explanation (user 2026-12-23)
+	const UWorld* W = GetWorld();
+	const bool bNext = W && (ADoborokuTownFinale::IsPlaying(W) || DoborokuRefl::GetBool(W->GetGameState(), TEXT("bTileExplanationWidgetOpen")));
+	const bool bWant = M && M->CanOpen() && !M->IsOpen() && !bNext && (!bTitleOnly || M->IsOnTitleScreens());
+	if (UTextBlock* T = Box ? Cast<UTextBlock>(Box->GetContent()) : nullptr)
+	{
+		const FString Now = DoborokuHidGamepad::IsXboxStyle() ? HintText.Replace(TEXT("＋ボタン"), TEXT("≡ボタン")) : HintText;
+		if (T->GetText().ToString() != Now) T->SetText(FText::FromString(Now));
+	}
 	Shown = FMath::FInterpConstantTo(Shown, bWant ? 1.f : 0.f, InDeltaTime, 4.f);
-	if (Box) Box->SetRenderOpacity(Shown);
+	if (!Box) return;
+	Box->SetRenderOpacity(Shown);
+	// the outline of a rounded box ignores the opacity: an empty frame stayed on the screen
+	const ESlateVisibility V = Shown > 0.02f ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Hidden;
+	if (Box->GetVisibility() != V) Box->SetVisibility(V);
 }

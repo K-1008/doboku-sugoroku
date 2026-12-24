@@ -17,6 +17,11 @@ namespace DoborokuRefl
 		return Def;
 	}
 	/** byte or enum property (Blueprint enums are FByteProperty or FEnumProperty) */
+	inline double GetNumber(const UObject* O, FName N, double Def = 0.0)
+	{
+		const FNumericProperty* P = O ? CastField<FNumericProperty>(O->GetClass()->FindPropertyByName(N)) : nullptr;
+		return !P ? Def : P->IsFloatingPoint() ? P->GetFloatingPointPropertyValue(P->ContainerPtrToValuePtr<void>(O)) : double(P->GetSignedIntPropertyValue(P->ContainerPtrToValuePtr<void>(O)));
+	}
 	inline int32 GetByte(const UObject* O, FName N, int32 Def = 0)
 	{
 		if (!O) return Def;

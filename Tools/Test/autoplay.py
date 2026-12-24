@@ -196,9 +196,9 @@ def _signature(w):
             pts += _gp(p, "Coins", 0) * 1000 + _gp(p, "BoardPosition", 0) * 7 + _gp(p, "KnowledgePoints", 0)
         return (n, _gp(gs, "CurrentRound", 0), _gp(gs, "CurrentTurnIndex", 0), pts, _gp(gs, "bDiceStopPending"), _gp(gs, "QuizSerial", 0))
     gs = unreal.GameplayStatics.get_game_state(w)
-    if n.endswith("Lvl_RaceTest") and gs:
+    if n.endswith(("Lvl_RaceTest", "Lvl_RaceSwap")) and gs:
         return (n, _gp(gs, "IntroActive"), _gp(gs, "DraftActive"), round(_gp(gs, "RaceTimeRemaining", 0.0) or 0.0), _gp(gs, "ResultActive"))
-    if (n.endswith("Lvl_PipeCleaner") or n.endswith("Lvl_BridgeInspection")) and gs:
+    if (n.endswith("Lvl_PipeCleaner") or n.endswith("Lvl_PipeCleaner_Next") or n.endswith("Lvl_BridgeInspection") or n.endswith("Lvl_BridgeInspection_Next")) and gs:
         return (n, _gp(gs, "bIntroActive"), round(_gp(gs, "RemainingTime", 0.0) or 0.0), _gp(gs, "bResultsFinalized"))
     return (n,)
 
@@ -222,9 +222,9 @@ def _tick(dt):
             AP["gm"] = None
         if n.endswith("Doboroku_Main"):
             _board(w)
-        elif n.endswith("Lvl_RaceTest"):
+        elif n.endswith(("Lvl_RaceTest", "Lvl_RaceSwap")):
             _race(w)
-        elif n.endswith("Lvl_PipeCleaner") or n.endswith("Lvl_BridgeInspection"):
+        elif n.endswith("Lvl_PipeCleaner") or n.endswith("Lvl_PipeCleaner_Next") or n.endswith("Lvl_BridgeInspection") or n.endswith("Lvl_BridgeInspection_Next"):
             _pipe(w)   # the bridge inspection GameState has the pipe cleaner's flags
         elif n.endswith("L_Result") and not AP.get("finished"):
             AP["finished"] = now

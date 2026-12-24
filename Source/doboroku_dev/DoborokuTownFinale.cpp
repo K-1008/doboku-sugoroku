@@ -18,12 +18,10 @@
 #include "DoborokuDiceTurnWidget.h"
 #include "Blueprint/WidgetBlueprintLibrary.h"
 #include "Engine/GameViewportClient.h"
-#include "Engine/Font.h"
-#include "Fonts/SlateFontInfo.h"
-#include "Styling/CoreStyle.h"
-#include "Widgets/Layout/SBox.h"
-#include "Widgets/Layout/SBorder.h"
-#include "Widgets/Text/STextBlock.h"
+#include "Blueprint/WidgetTree.h"
+#include "Components/CanvasPanel.h"
+#include "Components/CanvasPanelSlot.h"
+#include "Components/Image.h"
 
 // Ruby markup of the rich text block in WBP_TileExplanation: <ruby text="よみ">漢字</>
 #define RB(Kanji, Yomi) TEXT("<ruby text=\"") TEXT(Yomi) TEXT("\">") TEXT(Kanji) TEXT("</>")
@@ -68,7 +66,7 @@ namespace
 		TEXT("道が なめらかになって、車が 走りやすく なったよ！"),
 		TEXT("大雨で ") RB("街", "まち") TEXT("が 水びたしに なるのを ふせぐよ！"),
 		TEXT("川の むこうまで、車が 通れるように なったよ！"),
-		TEXT("よごれた水を きれいにして、川に もどすよ！"),
+		TEXT("よごれた水を きれいにして、川や 海に もどすよ！"),
 		TEXT("水を ためて、川の") RB("氾濫", "はんらん") TEXT("を ふせぐよ！"),
 		TEXT("大雨で 下水が") RB("逆流", "ぎゃくりゅう") TEXT("するのを ふせぐよ！"),
 		TEXT("がけが") RB("崩", "くず") TEXT("れるのを ふせぐよ！"),
@@ -243,7 +241,14 @@ void ADoborokuTownFinale::BuildBeats()
 		B.Kind = EBeatKind::Intro;
 		B.Face = EFace::Smile;
 		B.CamLoc = OvLoc; B.CamRot = OvRot;
-		B.Text = TEXT("ぜんいん ゴールだ！ おつかれさま！\n") RB("街", "まち") TEXT("の ") RB("成果", "せいか") TEXT("を ふりかえろう！");
+		// the 7 turn game ends with the last turn, mostly before everybody is at the goal
+		int32 Players = 0, Goaled = 0;
+		for (UObject* P : DoborokuRefl::GetObjArray(GS, TEXT("TurnOrderPlayers")))
+			if (P) { ++Players; if (DoborokuRefl::GetBool(P, TEXT("HasGoaled"))) ++Goaled; }
+		const FString Opening = Players > 0 && Goaled < Players
+			? FString::Printf(TEXT("%dターン おしまい！ みんな おつかれさま！\n"), FMath::Max(1, DoborokuRefl::GetInt(GS, TEXT("MaxRounds"), 7)))
+			: FString(TEXT("ぜんいん ゴールだ！ おつかれさま！\n"));
+		B.Text = Opening + RB("街", "まち") TEXT("の ") RB("成果", "せいか") TEXT("を ふりかえろう！");
 		B.Duration = IntroTime;
 		Beats.Add(B);
 	}
@@ -262,7 +267,7 @@ void ADoborokuTownFinale::BuildBeats()
 		if (!FacilityCamera(F, B.CamLoc, B.CamRot)) { B.CamLoc = OvLoc; B.CamRot = OvRot; }
 		const int32 Builder = StructArrayInt(GS, GFacilities[F].Array, GFacilities[F].Index, TEXT("BuiltByPlayer"));
 		const FString Who = Builder > 0 ? PlayerLabel(Builder) + TEXT("が ") : FString(TEXT("みんなで "));
-		B.Text = Who + GFacilityName[F] + TEXT("を つくったよ！\n") + GFacilityEffect[F];
+		B.Text = Who + GFacilityName[F] + (F == IdxPaving || F == IdxBuildingSeismic || F == IdxBridgeSeismic ? TEXT("を したよ！\n") : TEXT("を つくったよ！\n")) + GFacilityEffect[F];
 		B.MoveTime = CameraMoveTime;
 		const bool bRises = Switches.IsValidIndex(F) && Switches[F].IsValid();
 		B.RevealTime = bRises ? RevealTime : 0.f;
@@ -345,7 +350,6 @@ void ADoborokuTownFinale::Begin()
 
 	BuildBeats();
 	HideBoardHud();
-	ShowHint();
 	bSkipWasDown = NextPressed();       // a button still held from the last screen does not count as a press
 	bSkipAllWasDown = SkipAllPressed();
 
@@ -394,7 +398,6 @@ void ADoborokuTownFinale::Finish()
 	for (int32 F = 0; F < NumFacilities; ++F)
 		if (Switches.IsValidIndex(F) && Switches[F].IsValid() && IsFacilityBuilt(GS, F)) Switches[F]->FinaleReveal(1.f);
 	HideText();
-	HideHint();
 	if (UDoborokuTownLog* Log = UDoborokuTownLog::Get(this)) Log->Clear();
 }
 
@@ -425,32 +428,6 @@ void ADoborokuTownFinale::HideBoardHud()
 	}
 }
 
-void ADoborokuTownFinale::ShowHint()
-{
-	UGameViewportClient* VC = GetWorld() ? GetWorld()->GetGameViewport() : nullptr;
-	if (!VC || HintWidget.IsValid()) return;
-	FSlateFontInfo Font;
-	Font.FontObject = LoadObject<UFont>(nullptr, TEXT("/Game/Doboroku/UI/Fonts/F_BIZUDGothicB.F_BIZUDGothicB"));
-	Font.TypefaceFontName = TEXT("Bold");
-	Font.Size = 24;
-	HintWidget = SNew(SBox).HAlign(HAlign_Right).VAlign(VAlign_Top).Padding(FMargin(0.f, 14.f, 24.f, 0.f))
-		[
-			SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(FLinearColor(0.f, 0.f, 0.f, 0.55f)).Padding(FMargin(16.f, 8.f))
-			[
-				SNew(STextBlock).Font(Font).ColorAndOpacity(FLinearColor::White)
-					.Text(FText::FromString(TEXT("Aボタン：つぎへ　　Xボタン：スキップ")))
-			]
-		];
-	VC->AddViewportWidgetContent(HintWidget.ToSharedRef(), 50);
-}
-
-void ADoborokuTownFinale::HideHint()
-{
-	if (!HintWidget.IsValid()) return;
-	if (UGameViewportClient* VC = GetWorld() ? GetWorld()->GetGameViewport() : nullptr) VC->RemoveViewportWidgetContent(HintWidget.ToSharedRef());
-	HintWidget.Reset();
-}
-
 void ADoborokuTownFinale::HideText()
 {
 	if (Foreman) { Foreman->RemoveFromParent(); Foreman = nullptr; }
@@ -469,6 +446,19 @@ void ADoborokuTownFinale::ShowText(const FString& Text, EFace Face)
 		Foreman->AddToViewport(45);
 		// the "next" button belongs to the tile explanation of the rules (it would call the game mode); the finale moves on by itself
 		if (UWidget* Btn = Foreman->GetWidgetFromName(TEXT("Btn_Next"))) Btn->SetVisibility(ESlateVisibility::Collapsed);
+		// its own buttons at the same places in the bubble (they were a black strip over the players' panels, user 2026-12-23)
+		if (UCanvasPanel* Band = Cast<UCanvasPanel>(Foreman->GetWidgetFromName(TEXT("BandPanel"))))
+		{
+			auto Button = [this, Band](const TCHAR* Name, const TCHAR* Texture, const FAnchors& At)
+			{
+				UImage* I = Foreman->WidgetTree->ConstructWidget<UImage>(UImage::StaticClass(), Name);
+				I->SetBrushFromTexture(LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/Doboroku/UI/Textures/%s.%s"), Texture, Texture)));
+				I->SetVisibility(ESlateVisibility::HitTestInvisible);
+				if (UCanvasPanelSlot* S = Band->AddChildToCanvas(I)) { S->SetAnchors(At); S->SetOffsets(FMargin(0.f)); S->SetZOrder(2); }
+			};
+			Button(TEXT("IMG_FinaleNext"), TEXT("T_Btn_Next"), FAnchors(0.855f, 0.8f, 0.99f, 0.97f));
+			Button(TEXT("IMG_FinaleSkip"), TEXT("T_Btn_Skip"), FAnchors(0.855f, 0.15f, 0.978f, 0.305f));
+		}
 	}
 
 	const TCHAR* FaceName = TEXT("T_Supervisor_Normal");
@@ -480,9 +470,9 @@ void ADoborokuTownFinale::ShowText(const FString& Text, EFace Face)
 	default: break;
 	}
 	UTexture2D* Face2D = LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/Doboroku/UI/Textures/%s.%s"), FaceName, FaceName));
-	// the header of the bubble is the goal tile's (icon + name), as in the goal tile explanation
-	UTexture2D* Icon = LoadObject<UTexture2D>(nullptr, TEXT("/Game/Doboroku/UI/Textures/T_TileIcon_Goal.T_TileIcon_Goal"));
-	UTexture2D* Name = LoadObject<UTexture2D>(nullptr, TEXT("/Game/Doboroku/UI/Textures/T_TileName_Goal.T_TileName_Goal"));
+	// it said "goal tile" here
+	UTexture2D* Icon = LoadObject<UTexture2D>(nullptr, TEXT("/Game/Doboroku/UI/Textures/T_TileIcon_Town.T_TileIcon_Town"));
+	UTexture2D* Name = LoadObject<UTexture2D>(nullptr, TEXT("/Game/Doboroku/UI/Textures/T_TileName_Town.T_TileName_Town"));
 
 	UFunction* F = Foreman->FindFunction(TEXT("SetupTileExplanation"));
 	if (!F) return;
@@ -576,12 +566,17 @@ void ADoborokuTownFinale::Tick(float DeltaSeconds)
 void ADoborokuTownFinale::EndPlay(const EEndPlayReason::Type Reason)
 {
 	HideText();
-	HideHint();
 	for (TWeakObjectPtr<ADoborokuBuiltSwitch>& S : AllSwitches) if (S.IsValid()) S->FinaleHold(false);
 	Super::EndPlay(Reason);
 }
 
 // ---------------------------------------------------------------- Blueprint entry
+
+bool ADoborokuTownFinale::IsPlaying(const UWorld* World)
+{
+	if (World) for (TActorIterator<ADoborokuTownFinale> It(World); It; ++It) return It->bBegun && !It->bFinished;
+	return false;
+}
 
 bool UDoborokuTownFinaleLibrary::TownFinaleShouldHold(const UObject* WorldContextObject, bool bTurnBlocked)
 {

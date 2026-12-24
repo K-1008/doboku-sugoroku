@@ -24,6 +24,20 @@
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraSystem.h"
 
+/** The board's light is strong: the roller's bright yellow and light grey turned into flat patches. About half as bright keeps
+ *  the shading; the race uses the same mesh under a weaker light and stays as it is. */
+static void CalmRollerPaint(UStaticMeshComponent* Mesh)
+{
+	for (int32 I = 0; Mesh && I < Mesh->GetNumMaterials(); ++I)
+	{
+		if (UMaterialInstanceDynamic* M = Mesh->CreateDynamicMaterialInstance(I))
+		{
+			M->SetVectorParameterValue(TEXT("DiffuseColor"), FLinearColor::Black);
+			M->SetScalarParameterValue(TEXT("DiffuseColorMapWeight"), 0.5f);
+		}
+	}
+}
+
 namespace
 {
 	// Array<UserDefinedStruct>[Index].Field (user-defined struct fields are named "Field_<n>_<GUID>")
@@ -327,6 +341,7 @@ void ADoborokuBuiltSwitch::StartShow()
 			Roller->SetMobility(EComponentMobility::Movable);
 			Roller->GetStaticMeshComponent()->SetStaticMesh(RollerMesh);
 			Roller->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			CalmRollerPaint(Roller->GetStaticMeshComponent());
 			Roller->SetActorScale3D(RollerScale);
 			SpawnRollerDust();
 		}
@@ -575,6 +590,16 @@ bool ADoborokuBuiltSwitch::TickRoller(float Dt, bool bEnter)
 	return bDone && D >= RollerTotal + 1500.f;
 }
 
+void ADoborokuBuiltSwitch::HammerWhile(float Dt, float Length)
+{
+	// four hammer blows (1.26 s). They used to come once, at the completion message, so the whole rise was silent and the
+	// sound felt late (user 2026-12-23): now from the first moment, again and again until the facility stands.
+	const float Before = PhaseTime - Dt;
+	for (float T = 0.f; T == 0.f || T <= Length - 0.9f; T += 1.3f)
+		if (PhaseTime >= T && (Before < T || (T == 0.f && Before <= 0.f)))
+			UDoborokuAudioDirector::WorkSite(this, StateArray == TEXT("MajorConstructionStates") ? MajorIndex : MajorIndex + 3, FMath::RoundToInt(T / 1.3f));
+}
+
 void ADoborokuBuiltSwitch::GrowAfter(int32 I, float Alpha)
 {
 	AActor* A = ShowAfterBuilt.IsValidIndex(I) ? ShowAfterBuilt[I].Get() : nullptr;
@@ -643,11 +668,7 @@ void ADoborokuBuiltSwitch::TickShow(float Dt)
 			A->SetActorLocation(RestLocations[i] - FVector(0.f, 0.f, RiseDepth * (1.f - Ease)));
 		}
 		if (PhaseTime >= 1.8f) HideMessage();
-		if (ShowAfterBuilt.Num() == 0 && !bBuildSEPlayed && PhaseTime >= RevealSpan + RiseTime + 0.3f - BuildSELead)
-		{
-			bBuildSEPlayed = true;
-			UDoborokuAudioDirector::PlaySE(this, EDoborokuSE::BoardBuild);
-		}
+		HammerWhile(Dt, RevealSpan + RiseTime + 0.3f);
 		if (PhaseTime >= RevealSpan + RiseTime + 0.3f) Next();
 		break;
 	}
@@ -667,11 +688,6 @@ void ADoborokuBuiltSwitch::TickShow(float Dt)
 			if (T > 0.f) GrowAfter(i, 1.f - FMath::Pow(1.f - FMath::Clamp(T, 0.f, 1.f), 2.f));
 		}
 		const float AfterEnd = FMath::Max(AfterMessageTime, 0.3f + AfterStagger * ShowAfterBuilt.Num() + AfterGrowTime + 0.5f);
-		if (!bBuildSEPlayed && PhaseTime >= AfterEnd - BuildSELead)
-		{
-			bBuildSEPlayed = true;
-			UDoborokuAudioDirector::PlaySE(this, EDoborokuSE::BoardBuild);
-		}
 		if (PhaseTime >= AfterEnd) { HideMessage(); Next(); }
 		break;
 	}
@@ -681,9 +697,6 @@ void ADoborokuBuiltSwitch::TickShow(float Dt)
 		{
 			Apply(true);
 			ShowMessage(DoneMessage, PointsMessage);
-			// the road paving is not a building going up: no build sound for it (user 2026-09-29)
-			if (!bBuildSEPlayed && !(RollerMesh && RollerPathCount > 0)) UDoborokuAudioDirector::PlaySE(this, EDoborokuSE::BoardBuild);
-			bBuildSEPlayed = true;
 		}
 		if (PhaseTime >= MessageTime)
 		{
@@ -788,6 +801,7 @@ void ADoborokuBuiltSwitch::StartUpgrade()
 			Roller->SetMobility(EComponentMobility::Movable);
 			Roller->GetStaticMeshComponent()->SetStaticMesh(RollerMesh);
 			Roller->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			CalmRollerPaint(Roller->GetStaticMeshComponent());
 			Roller->SetActorScale3D(RollerScale);
 			SpawnRollerDust();
 		}
@@ -850,6 +864,9 @@ void ADoborokuBuiltSwitch::TickUpgrade(float Dt)
 				if (T > 0.f) GrowAfter(i, FMath::Clamp(T, 0.f, 1.f));
 			}
 		SetGlow(FMath::Clamp(PhaseTime / Len, 0.f, 1.f) * 0.6f);
+		if (!Roller) HammerWhile(Dt, Len - 0.4f);
+		// the fanfare swells for 0.3 s: start it that much earlier, so its first note falls on the flash
+		if (PhaseTime >= Len - 0.3f && PhaseTime - Dt < Len - 0.3f) UDoborokuAudioDirector::PlaySE(this, EDoborokuSE::BoardUpgrade);
 		if (PhaseTime >= 2.0f) HideMessage();
 		if (PhaseTime >= Len)
 		{
@@ -864,7 +881,6 @@ void ADoborokuBuiltSwitch::TickUpgrade(float Dt)
 		{
 			HideMessage();
 			ShowMessage(UpgradeDoneMessage.Replace(TEXT("\\n"), TEXT("\n")), UpgradePointsMessage);
-			UDoborokuAudioDirector::PlaySE(this, EDoborokuSE::BoardUpgrade);
 			if (APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0))
 				if (UDoborokuUpgradeFxWidget* Fx = CreateWidget<UDoborokuUpgradeFxWidget>(PC, UDoborokuUpgradeFxWidget::StaticClass())) Fx->AddToViewport(41);
 			bShownUpgraded = true;

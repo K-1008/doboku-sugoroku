@@ -17,7 +17,6 @@
 #include "Kismet/BlueprintFunctionLibrary.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "Tickable.h"
-#include "Widgets/SWidget.h"
 #include "DoborokuTownFinale.generated.h"
 
 class ACameraActor;
@@ -72,6 +71,8 @@ public:
 	/** Reads the rules and starts the first beat. */
 	void Begin();
 	bool IsFinished() const { return bFinished; }
+	/** The look back at the town is on the screen. */
+	static bool IsPlaying(const UWorld* World);
 
 	/** Seconds the camera takes to move to the next place. */
 	UPROPERTY(EditAnywhere, Category = "Finale") float CameraMoveTime = 0.9f;
@@ -113,9 +114,6 @@ private:
 	void HideText();
 	/** The board's turn HUD (dice / "1Pのばん" / camera button) is hidden while the finale plays. */
 	void HideBoardHud();
-	/** "A: つぎへ  X: スキップ" in the top right corner. */
-	void ShowHint();
-	void HideHint();
 	bool NextPressed() const;
 	bool SkipAllPressed() const;
 	FString PlayerLabel(int32 PlayerNumber) const;
@@ -130,7 +128,6 @@ private:
 	bool bSkipAllWasDown = false;
 	float HudTimer = 0.f;
 	bool bDefendSEPlayed = false;
-	TSharedPtr<class SWidget> HintWidget;
 
 	// camera travel
 	FVector CamFromLoc = FVector::ZeroVector, CamToLoc = FVector::ZeroVector;

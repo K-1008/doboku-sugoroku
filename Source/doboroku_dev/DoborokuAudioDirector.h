@@ -58,6 +58,12 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Doboroku|Audio", meta = (WorldContext = "WorldContextObject"))
 	static void StopPavingSE(const UObject* WorldContextObject, float FadeTime = 0.5f);
 
+	/** One of the numbered sounds /Game/Audio/SE/<Name>_01.._NN at random, never the same twice in a row (user's sounds 2026-12-24). */
+	static void PlayVariant(const UObject* WorldContextObject, const TCHAR* Name, int32 Count, float Volume, float Pitch = 1.f);
+	/** The building site of a facility (index of the town finale's list): beat 0 is the hammer, the next ones belong to the facility.
+	 *  The machine that runs under it is held for a moment by every call, and fades by itself when the calls stop. */
+	static void WorkSite(const UObject* WorldContextObject, int32 Facility, int32 Beat);
+
 	/** Heavy-rain loop for the rain disaster shows. */
 	UFUNCTION(BlueprintCallable, Category = "Doboroku|Audio", meta = (WorldContext = "WorldContextObject"))
 	static void SetRainAmbient(const UObject* WorldContextObject, bool bOn);
@@ -76,9 +82,10 @@ public:
 	virtual UWorld* GetTickableGameObjectWorld() const override;
 
 private:
-	enum class ETrack : uint8 { None, Title, Board, BoardQuizIntro, BoardQuiz, BoardFinalTurn, Minigame, PipeGame, BridgeGame, MinigameResult };
+	enum class ETrack : uint8 { None, Title, Board, BoardQuizIntro, BoardQuiz, BoardFinalTurn, Minigame, PipeGame, BridgeGame, MinigameResult, TunnelGame, BoardDisaster, TownFinale };
 
 	void SwitchTrack(UWorld* World, ETrack Track);
+	void WatchRaceHits(UWorld* World);
 	void WatchMinigame(UWorld* World, const UObject* GS, bool bRace, ETrack GameTrack);
 
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Music;
@@ -97,6 +104,14 @@ private:
 	TWeakObjectPtr<UWorld> MusicWorld;
 	ETrack Current = ETrack::None;
 	TMap<uint8, double> LastSE;
+	/** A rain / earthquake show is on: its own music until the show slot has been free for a moment. */
+	bool bDisaster = false;
+	float DisasterFree = 0.f;
+	/** The machine running on the building site. */
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> WorkLoop;
+	double WorkLoopUntil = 0.0;
+	/** Race: what every machine / pile was doing in the last frame. */
+	TMap<TWeakObjectPtr<AActor>, FVector2f> RaceSeen;
 
 	// minigame change detection (reset whenever the world changes)
 	TWeakObjectPtr<const UObject> WatchedGS;

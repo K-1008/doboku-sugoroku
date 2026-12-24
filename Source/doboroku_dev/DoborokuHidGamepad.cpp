@@ -1,4 +1,5 @@
 #include "DoborokuHidGamepad.h"
+#include "DoborokuPadSeat.h"
 
 #include "IInputDevice.h"
 #include "GenericPlatform/GenericApplication.h"
@@ -94,6 +95,7 @@ namespace
 		 *  enumeration order shifted every player when an unused pad / a second HID interface of one pad was present,
 		 *  e.g. the 2nd player's pad became 3P and did nothing in a 2-player minigame. */
 		int32 ControllerId = -1;
+		int32 LampSeat = -1;
 		/** Another HID interface of a pad that already joined (it fired the same first press within DbkDupWindow of it). */
 		bool bDuplicate = false;
 		/** Path of the pad this one was taken for a duplicate of; if the two ever disagree, this one joins after all. */
@@ -381,6 +383,7 @@ namespace
 		}
 	};
 
+	bool GDbkXboxStyle = false;
 	typedef DWORD(WINAPI* FDbkXInputGetState)(DWORD, void*);
 
 	class FDbkHidInputDevice : public IInputDevice
@@ -410,6 +413,7 @@ namespace
 						: TEXT("no XInput pad any more: Pro Controller / DualShock 4 pads are read again"));
 				}
 				bXInputPresent = bX;
+				GDbkXboxStyle = bX && Pads.Num() == 0;   // a Switch pad next to it: Steam shows it as XInput, keep its names
 			}
 			RecentJoins.RemoveAll([Now](const FDbkJoin& J) { return Now - J.Time > DbkDupWindow; });
 			for (int32 I = Pads.Num() - 1; I >= 0; --I)
@@ -597,13 +601,19 @@ namespace
 		bool EnsureMapped(FDbkHidPad& P)
 		{
 			IPlatformInputDeviceMapper& Mapper = IPlatformInputDeviceMapper::Get();
-			if (P.Device.IsValid() && Mapper.GetUserForInputDevice(P.Device).IsValid()) return true;
+			if (P.Device.IsValid() && Mapper.GetUserForInputDevice(P.Device).IsValid())
+			{
+				const FPlatformUserId Now = Mapper.GetUserForInputDevice(P.Device);
+				if (Now != P.User) { P.User = Now; Lamp(P); }   // UDoborokuPadSeat moved the seats
+				return true;
+			}
 			if (!P.Device.IsValid()) P.Device = Mapper.AllocateNewInputDeviceId();
-			FPlatformUserId U = Mapper.GetPlatformUserForUserIndex(P.ControllerId);
+			FPlatformUserId U = Mapper.GetPlatformUserForUserIndex(UDoborokuPadSeat::JoinSeat(P.Device, P.ControllerId));
 			if (!U.IsValid()) U = Mapper.GetPrimaryPlatformUser();
 			if (!P.Device.IsValid() || !U.IsValid()) return false;
 			Mapper.Internal_MapInputDeviceToUser(P.Device, U, EInputDeviceConnectionState::Connected);
 			P.User = Mapper.GetUserForInputDevice(P.Device);
+			Lamp(P);
 			const bool bOk = P.User.IsValid();
 			UE_LOG(LogDoborokuHidPad, Log, TEXT("pad %d mapped to device %d user %d (%s)"), P.ControllerId,
 				P.Device.GetId(), P.User.GetInternalId(), bOk ? TEXT("ok") : TEXT("FAILED"));
@@ -666,8 +676,16 @@ namespace
 			P.ControllerId = Id;
 			UE_LOG(LogDoborokuHidPad, Log, TEXT("pad %s (MAC %s) joined as player %d (buttons 0x%X)"), *P.Label,
 				P.Mac.IsEmpty() ? TEXT("unknown") : *P.Mac, Id + 1, Mask);
-			// player lamp 1..4 on the Pro Controller, so everybody can see which pad is which player
-			if (P.Kind == EDbkPadKind::NintendoPro && Id < 4) P.SubCommand(0x30, uint8(1u << Id));
+			Lamp(P);
+		}
+
+		/** Player lamp 1..4 on the Pro Controller, so everybody can see which pad is which player. */
+		void Lamp(FDbkHidPad& P)
+		{
+			const int32 Seat = P.User.IsValid() ? IPlatformInputDeviceMapper::Get().GetUserIndexForPlatformUser(P.User) : P.ControllerId;
+			if (P.Kind != EDbkPadKind::NintendoPro || Seat < 0 || Seat > 3 || Seat == P.LampSeat) return;
+			P.LampSeat = Seat;
+			P.SubCommand(0x30, uint8(1u << Seat));
 		}
 
 		void Rescan()
@@ -788,6 +806,15 @@ namespace
 	}
 }
 #endif
+
+bool DoborokuHidGamepad::IsXboxStyle()
+{
+#if PLATFORM_WINDOWS
+	return GDbkXboxStyle;
+#else
+	return false;
+#endif
+}
 
 void DoborokuHidGamepad::Register()
 {

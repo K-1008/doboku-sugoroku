@@ -23,7 +23,7 @@ A.STALL_SEC = 60.0
 KEY_A = "Gamepad_FaceButton_Bottom"
 PT = globals().setdefault("PT", {})
 OUT = r"C:/UnrealEngineProject/Doboroku_dev/doboroku_dev/Saved/playtest_batch.json"
-MINI_LEVELS = ("Lvl_RaceTest", "Lvl_PipeCleaner")
+MINI_LEVELS = ("Lvl_RaceTest", "Lvl_RaceSwap", "Lvl_PipeCleaner", "Lvl_PipeCleaner_Next")
 
 
 def _gp(o, k, d=None):

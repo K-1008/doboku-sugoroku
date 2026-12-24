@@ -22,7 +22,7 @@ TSharedRef<SWidget> UDoborokuUpgradeFxWidget::RebuildWidget()
 		UCanvasPanelSlot* AS = Root->AddChildToCanvas(Arrow);
 		AS->SetAnchors(FAnchors(0.5f, 0.5f));
 		AS->SetAlignment(FVector2D(0.5f, 0.5f));
-		AS->SetOffsets(FMargin(0.f, 170.f, 220.f, 226.f));   // below the message, above the facility
+		AS->SetOffsets(FMargin(0.f, 320.f, 220.f, 226.f));   // below the message, above the facility
 		Arrow->SetBrushFromTexture(LoadObject<UTexture2D>(nullptr, TEXT("/Game/Doboroku/UI/ConstructionV2/T_UG_Icon.T_UG_Icon")));
 		Arrow->SetRenderTransformPivot(FVector2D(0.5f, 0.5f));
 		Arrow->SetRenderOpacity(0.f);

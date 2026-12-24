@@ -64,11 +64,17 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Doboroku", meta = (WorldContext = "WorldContextObject"))
 	static void SetFirstPersonEnabled(const UObject* WorldContextObject, int32 PlayerNumber, bool bEnabled);
 
-	/** The minigame level a minigame cell opens, in a fixed order: race -> pipe cleaner -> bridge inspection -> race ...
-	 *  (【60】, 2026-09-28; before that: random, never the same one twice in a row). Each call advances
-	 *  BP_DoborokuGameInstance.MinigamePickCount, which survives the level trips and is reset to 0 on a new game. */
+	/** The minigame level a minigame cell opens: a new order for every game, all four before one comes again
+	 *  (2026-12-24; from 2026-09-28 it was a fixed order). Each call advances BP_DoborokuGameInstance.MinigamePickCount,
+	 *  which survives the level trips and is reset to 0 on a new game. */
 	UFUNCTION(BlueprintCallable, Category = "Doboroku")
 	static FName PickMinigameLevel();
+
+	/** Bridge inspection (2026-12-23): which bridge picture (0..Count-1) comes next. Random order, every picture once before
+	 *  one comes again, never the same twice in a row; a new game (bNewGame) never starts with the picture the last game
+	 *  started with. The order is kept in this process, so it survives reopening the level. */
+	UFUNCTION(BlueprintCallable, Category = "Doboroku")
+	static int32 NextBridgeArt(int32 Count, bool bNewGame);
 
 	/** CPU on a construction cell (game spec 2.3 + 2026-09-26 change to 7.1): picks at random among the builds of
 	 *  unbuilt major constructions AND the grade-ups of built, not yet upgraded ones that it can pay for, runs it through
@@ -90,6 +96,14 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Doboroku", meta = (WorldContext = "WorldContextObject"))
 	static int32 GetBoardHumanPlayerCount(const UObject* WorldContextObject, int32 Fallback = 1);
 
+	/** The round to SHOW (HUD, music). GameState.CurrentRound goes up as soon as the last player of a round has rolled,
+	 *  while their piece is still walking; until the "turn start" cut-in of the new round plays, this is the old round. */
+	UFUNCTION(BlueprintPure, Category = "Doboroku", meta = (WorldContext = "WorldContextObject"))
+	static int32 GetShownRound(const UObject* WorldContextObject);
+
+	/** Called every frame by the dice panel: asks for the cut-in again if a minigame trip destroyed the waiting one. */
+	static void WatchTurnCutin(UWorld* World);
+
 	/** Damage (DamageStates index 0..5) that currently forbids building / grading up this facility, or -1 (2026-09-27
 	 *  user rule: while a damage is active, the facility that protects against it can't be built or graded up until
 	 *  it is repaired). Majors 0..4 = Road/Levee/Bridge/Sewage/Dam, preventions 0..3 = BridgeRetrofit/BuildingRetrofit/
@@ -107,4 +121,15 @@ public:
 	 *  clears FinishOrder after StartDraft) and rewrites PickOrder. Returns false when it left the order random. */
 	UFUNCTION(BlueprintCallable, Category = "Doboroku", meta = (DefaultToSelf = "RaceGameState"))
 	static bool OrderRaceDraftByLastRound(UObject* RaceGameState);
+
+	/** Final rank with ties (game spec 11.3, 2026-12-23): 1 + number of players whose GetPlayerFinalSortKey (points, then
+	 *  goal order / progress, then coins) is higher, so equal players share a rank and the next one is skipped (1,1,3,4).
+	 *  GameState.GetPlayerFinalRank stays unique 1..4: it is the place on the result screen, this is the rank shown. */
+	UFUNCTION(BlueprintPure, Category = "Doboroku", meta = (DefaultToSelf = "GameState"))
+	static int32 GetSharedFinalRank(UObject* GameState, UObject* Player);
+
+	/** Result map: a player who shares a higher rank stands on a podium of that rank's height and colour. Does nothing
+	 *  when Rank is the place's own rank. Characters are BP_ResultCharacter (int SlotIndex 1..4). */
+	UFUNCTION(BlueprintCallable, Category = "Doboroku")
+	static void MatchResultPodium(AActor* Character, int32 Rank);
 };

@@ -284,12 +284,12 @@ crash handler — MCP will hang; relaunch); fresh and small → the editor is fi
 
 ---
 
-## 10. Token economy (shared lab Team plan)
+## 10. Token economy (shared Team plan)
 
-This project is worked on through a **university lab Team-plan seat**, not metered API credits — so
-hitting the cap blocks the session until it resets and never creates a charge. **But the cap is SHARED
-across the lab**, so wasting it costs other people their access. Treat tokens as a shared resource and
-keep every session lean:
+As of 2026-12 this project is worked on through a **Team plan shared by a private group** (no longer the
+university lab's plan), using the group's spare tokens. Hitting the cap blocks the session until it
+resets. **The cap is still SHARED with the other members**, so avoid waste, but do not skip checks that
+the task needs:
 
 - **Never widen a log query.** `LogsToolset.GetLogEntries` always gets `{"category": "LogBlueprint",
   "pattern": "Error", "maxEntries": 15}`. A broad pattern re-ingests your own `LogPython` echoes and has

@@ -1,5 +1,7 @@
 #include "DoborokuAutoPlay.h"
+#include "DoborokuMasuMenu.h"
 #include "DoborokuReflection.h"
+#include "DoborokuDebugLibrary.h"
 #include "DoborokuPauseMenu.h"
 
 #include "Blueprint/UserWidget.h"
@@ -8,17 +10,22 @@
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
 #include "Framework/Application/SlateApplication.h"
+#include "Camera/PlayerCameraManager.h"
 #include "GameFramework/GameModeBase.h"
 #include "GameFramework/GameStateBase.h"
+#include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "HAL/PlatformMisc.h"
 #include "InputCoreTypes.h"
+#include "EngineUtils.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "Misc/CommandLine.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "RHIGlobals.h"
+#include "UnrealClient.h"
 #include "UObject/UObjectIterator.h"
 
 namespace
@@ -60,7 +67,12 @@ void UDoborokuAutoPlay::Initialize(FSubsystemCollectionBase& Collection)
 	FParse::Value(FCommandLine::Get(), TEXT("DoborokuAutoPlayModes="), ModeList, false);
 	ModeList.ParseIntoArray(Modes, TEXT(","), true);
 	if (Modes.Num() == 0) Modes.Add(TEXT("seven"));
+	FParse::Value(FCommandLine::Get(), TEXT("DoborokuAutoPlayHumans="), HumansWanted);
+	FParse::Value(FCommandLine::Get(), TEXT("DoborokuMenuHold="), MenuHold);
+	bKeyboard1P = FParse::Param(FCommandLine::Get(), TEXT("DoborokuP1Keyboard"));
+	if (bKeyboard1P) UDoborokuPauseMenu::bP1KeyboardForced = true;
 	bBench = FParse::Param(FCommandLine::Get(), TEXT("DoborokuBench"));
+	FParse::Value(FCommandLine::Get(), TEXT("DoborokuMotionShots="), MotionPrefix);
 
 	LogPath = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("AutoPlay/autoplay.log"));
 	IFileManager::Get().MakeDirectory(*FPaths::GetPath(LogPath), true);
@@ -103,6 +115,68 @@ void UDoborokuAutoPlay::PressPadA()
 	Slate.ProcessKeyDownEvent(Down);
 	FKeyEvent Up(EKeys::Gamepad_FaceButton_Bottom, FModifierKeysState(), 0, false, 0, 0);
 	Slate.ProcessKeyUpEvent(Up);
+}
+
+void UDoborokuAutoPlay::HoldKey(int32 Seat, const FKey& Key, bool bDown)
+{
+	TSet<FKey>& H = Held.FindOrAdd(Seat);
+	if (H.Contains(Key) == bDown) return;
+	if (bDown) H.Add(Key); else H.Remove(Key);
+	const int32 Pad = bKeyboard1P ? FMath::Max(Seat - 2, 0) : Seat - 1;   // the n-th controller, 0 = first
+	UDoborokuDebugLibrary::SimulateUserKeyState(Pad, Key.GetFName(), bDown);
+}
+
+void UDoborokuAutoPlay::PlayHumans(UWorld* W)
+{
+	const double Now = FPlatformTime::Seconds();
+	if (HumansWanted <= 0 || !bConfigured || Now < NextHuman || !FSlateApplication::IsInitialized()) return;
+	NextHuman = Now + 0.15;
+	const bool bBoard = Level == TEXT("Doboroku_Main");
+	if ((!bBoard && !Level.StartsWith(TEXT("Lvl_"))) || Level == TEXT("Lvl_TunnelDig")) return;   // the tunnel presses its keys by itself
+	FSlateApplication::Get().SetAllUserFocusToGameViewport();
+	const bool bRace = Level.StartsWith(TEXT("Lvl_Race"));
+	const bool bPipe = Level.StartsWith(TEXT("Lvl_PipeCleaner"));
+	if (bBoard && MenuHold > 0.f)
+	{
+		// for the recordings: a menu stays open for a moment before anybody presses anything
+		bool bMenu = false;
+		for (TObjectIterator<UUserWidget> It; It && !bMenu; ++It) bMenu = It->GetWorld() == W && It->IsInViewport() && It->IsVisible() && (It->IsA<UDoborokuMasuMenu>() || It->GetClass()->GetName().Contains(TEXT("Choice")));
+		if (!bMenu) MenuSince = 0.0;
+		else if (MenuSince == 0.0) MenuSince = Now;
+		if (bMenu && Now - MenuSince < MenuHold) return;
+	}
+	for (int32 Seat = 1; Seat <= HumansWanted; ++Seat)
+	{
+		const bool bKeys = bKeyboard1P && Seat == 1;
+		const FKey Dir[4] = { bKeys ? EKeys::Up : EKeys::Gamepad_DPad_Up, bKeys ? EKeys::Down : EKeys::Gamepad_DPad_Down,
+			bKeys ? EKeys::Left : EKeys::Gamepad_DPad_Left, bKeys ? EKeys::Right : EKeys::Gamepad_DPad_Right };
+		const FKey Confirm = bKeys ? EKeys::SpaceBar : EKeys::Gamepad_FaceButton_Bottom;
+		const float R = FMath::FRand();
+		if (bBoard)
+		{
+			// one short press at a time
+			for (const FKey& K : Held.FindOrAdd(Seat).Array()) HoldKey(Seat, K, false);
+			if (R < 0.25f) HoldKey(Seat, Confirm, true);
+			else if (R < 0.5f) HoldKey(Seat, Dir[FMath::RandRange(0, 3)], true);
+			continue;
+		}
+		if (bRace)
+		{
+			HoldKey(Seat, bKeys ? Dir[0] : Confirm, FMath::FRand() > 0.05f);   // keep driving; pressed anew now and then (the intro takes the first press)
+			HoldKey(Seat, Dir[2], R < 0.12f);
+			HoldKey(Seat, Dir[3], R > 0.88f);
+			HoldKey(Seat, bKeys ? EKeys::E : EKeys::Gamepad_RightShoulder, R > 0.48f && R < 0.5f);
+			continue;
+		}
+		if (R < 0.2f)
+		{
+			const int32 Way = FMath::RandRange(0, 3);
+			for (int32 I = 0; I < 4; ++I) HoldKey(Seat, Dir[I], I == Way);
+		}
+		if (bPipe) HoldKey(Seat, Confirm, FMath::FRand() < 0.95f);   // cleaning is a long press
+		// bridge: a wrong press stops the magnifier for 3 s, so look around first
+		else HoldKey(Seat, Confirm, FMath::FRand() < 0.06f);
+	}
 }
 
 bool UDoborokuAutoPlay::ClickButton(UWorld* W, const TCHAR* WidgetClassPrefix, FName ButtonName)
@@ -148,11 +222,13 @@ bool UDoborokuAutoPlay::Tick(float DeltaTime)
 	const FString N = UGameplayStatics::GetCurrentLevelName(W, true);
 	if (N != Level) OnLevelChanged(N);
 
+	if (!MotionPrefix.IsEmpty()) MotionShots(W, Dt);
 	if (bBench) { if (N == TEXT("Doboroku_Main")) Bench(W); return true; }
 	if (N == TEXT("Doboroku_Main")) Board(W);
-	else if (N == TEXT("Lvl_RaceTest")) Race(W);
-	else if (N == TEXT("Lvl_PipeCleaner") || N == TEXT("Lvl_BridgeInspection")) Pipe(W);   // same flags on both
+	else if (N == TEXT("Lvl_RaceSwap") || N == TEXT("Lvl_RaceTest")) Race(W);
+	else if (N == TEXT("Lvl_PipeCleaner_Next") || N == TEXT("Lvl_PipeCleaner") || N == TEXT("Lvl_BridgeInspection_Next") || N == TEXT("Lvl_BridgeInspection") || N == TEXT("Lvl_TunnelDig")) Pipe(W);   // same flags on both
 	else if (N == TEXT("L_Result")) Result(W);
+	PlayHumans(W);
 
 	const FString Sig = Signature(W);
 	if (Sig != LastSig) { LastSig = Sig; SigTime = Now; bStallReported = false; }
@@ -170,14 +246,69 @@ bool UDoborokuAutoPlay::Tick(float DeltaTime)
 	return true;
 }
 
+void UDoborokuAutoPlay::MotionShots(UWorld* W, float Dt)
+{
+	const APlayerController* PC = W->GetFirstPlayerController();
+	if (!PC || !PC->PlayerCameraManager || Dt <= 0.f) return;
+	if (Level.StartsWith(TEXT("Lvl_Race")) && FMath::FloorToInt(FPlatformTime::Seconds()) != MotionSecond)   // nobody drives 1P: watch the fastest machine instead
+	{
+		MotionSecond = FMath::FloorToInt(FPlatformTime::Seconds());
+		APawn* Fastest = nullptr;
+		for (TActorIterator<APawn> It(W); It; ++It)
+			if (!Fastest || It->GetVelocity().SizeSquared() > Fastest->GetVelocity().SizeSquared()) Fastest = *It;
+		APlayerController* Viewer = W->GetFirstPlayerController();
+		if (Fastest && Fastest->GetVelocity().Size() > 300.f && Viewer->GetViewTarget()->GetVelocity().Size() < 300.f) Viewer->SetViewTarget(Fastest);
+	}
+	const FVector Loc = PC->PlayerCameraManager->GetCameraLocation();
+	const FRotator Rot = PC->PlayerCameraManager->GetCameraRotation();
+	const float Speed = FVector::Dist(Loc, MotionLoc) / Dt;
+	const float Turn = FMath::RadiansToDegrees(Rot.Quaternion().AngularDistance(MotionRot.Quaternion())) / Dt;
+	MotionLoc = Loc;
+	MotionRot = Rot;
+	static const TCHAR* Blur[] = { TEXT("r.MotionBlurQuality"), TEXT("r.DefaultFeature.MotionBlur") };
+	auto Shot = [this](const TCHAR* Kind)
+	{
+		FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("%s_%s_%d_%s.png"), *MotionPrefix, *Level, MotionIndex, Kind), true, false);
+	};
+	if (MotionStep == 0)
+	{
+		const double Now = FPlatformTime::Seconds();
+		const bool bBoard = Level == TEXT("Doboroku_Main");
+		const bool bMoving = Speed * Dt < 3000.f && (Speed > (bBoard ? 900.f : 100.f) || Turn > 25.f);
+		MotionFrames = bMoving ? MotionFrames + 1 : 0;   // several frames in a row, so a camera cut does not count
+		const bool bAnyway = !bBoard && Now > LevelStart + 25.0;   // fixed camera: the machines still move
+		if (Now < NextMotion || MotionInLevel >= 4 || (MotionFrames < 6 && !bAnyway)) return;
+		Log(FString::Printf(TEXT("motion shot %d [%s] camera %.0f cm/s, %.0f deg/s"), MotionIndex, *Level, Speed, Turn));
+		Shot(TEXT("off"));
+		NextMotion = Now + 6.0;
+	}
+	else if (MotionStep == 2)
+	{
+		for (const TCHAR* Name : Blur) if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(Name)) V->Set(4, ECVF_SetByConsole);
+	}
+	else if (MotionStep == 6) Shot(TEXT("on"));
+	else if (MotionStep == 9)
+	{
+		for (const TCHAR* Name : Blur) if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(Name)) V->Unset(ECVF_SetByConsole);
+		MotionStep = 0;
+		++MotionIndex;
+		++MotionInLevel;
+		return;
+	}
+	++MotionStep;
+}
+
 void UDoborokuAutoPlay::OnLevelChanged(const FString& NewLevel)
 {
 	FlushLevelStats();
 	if (Level == TEXT("L_Result")) { bStarted = false; bConfigured = false; }   // back to the title: next game
+	for (int32 Seat = 1; Seat <= HumansWanted; ++Seat) for (const FKey& K : Held.FindOrAdd(Seat).Array()) HoldKey(Seat, K, false);
 	Level = NewLevel;
 	FirstSeen.Reset();
 	Done.Reset();
 	LevelStart = FPlatformTime::Seconds();
+	MotionInLevel = 0;
+	NextMotion = LevelStart + 5.0;
 	auto CV = [](const TCHAR* Name) { const IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(Name); return V ? V->GetFloat() : -1.f; };
 	Log(FString::Printf(TEXT("level %s (game %d/%d)  gfx: screen%%=%.0f VSM=%.0f LumenGI=%.0f"), *NewLevel, GamesDone + 1, GamesWanted,
 		CV(TEXT("r.ScreenPercentage")), CV(TEXT("r.Shadow.Virtual.Enable")), CV(TEXT("r.Lumen.DiffuseIndirect.Allow"))));
@@ -227,13 +358,24 @@ void UDoborokuAutoPlay::Board(UWorld* W)
 	UGameplayStatics::SetGlobalTimeDilation(W, 2.f);   // the board at 2x (CPU turns are long); minigames run at 1x
 	if (!bStarted)
 	{
-		if (InViewport(DoborokuRefl::GetObj(GM, TEXT("TitleScreenWidgetRef"))) && Once(TEXT("title"), 3.0))
+		const bool bHeld = SetupUntil > 0.0 && FPlatformTime::Seconds() > SetupUntil;
+		if (bHeld || (InViewport(DoborokuRefl::GetObj(GM, TEXT("TitleScreenWidgetRef"))) && Once(TEXT("title"), 3.0)))
 		{
 			const FString Mode = Modes[GamesDone % Modes.Num()];
 			const bool bSeven = Mode.Contains(TEXT("seven"));
-			ClickButton(W, TEXT("WBP_TitleScreen"), TEXT("Btn_Start"));
-			ClickButton(W, TEXT("WBP_TitleScreen"), bSeven ? TEXT("Btn_ModeSevenTurn") : TEXT("Btn_ModeNormal"));
+			if (!bHeld)
+			{
+				ClickButton(W, TEXT("WBP_TitleScreen"), TEXT("Btn_Start"));
+				ClickButton(W, TEXT("WBP_TitleScreen"), bSeven ? TEXT("Btn_ModeSevenTurn") : TEXT("Btn_ModeNormal"));
+				if (MenuHold > 0.f) { SetupUntil = FPlatformTime::Seconds() + MenuHold; return; }
+			}
+			SetupUntil = 0.0;
+			// "normal_hard" / "seven_mid": the CPU strength (the setup starts at easy)
+			if (Mode.Contains(TEXT("_hard"))) ClickButton(W, TEXT("WBP_PlayerSetup"), TEXT("Btn_CPUHard2"));
+			else if (Mode.Contains(TEXT("_mid"))) ClickButton(W, TEXT("WBP_PlayerSetup"), TEXT("Btn_CPUNormal2"));
+			const int32 Strength = DoborokuRefl::GetInt(GS, TEXT("CPUStrengthLevel"), -1);
 			const bool bOk = ClickButton(W, TEXT("WBP_PlayerSetup"), TEXT("Btn_ConfirmStart"));
+			Log(FString::Printf(TEXT("CPU strength %d -> %d"), Strength, DoborokuRefl::GetInt(GS, TEXT("CPUStrengthLevel"), -1)));
 			bStarted = true;
 			Log(FString::Printf(TEXT("GAME %d START mode=%s (setup confirm %s)"), GamesDone + 1, bSeven ? TEXT("7-turn") : TEXT("normal"), bOk ? TEXT("ok") : TEXT("NOT FOUND")));
 		}
@@ -244,10 +386,10 @@ void UDoborokuAutoPlay::Board(UWorld* W)
 		const TArray<UObject*> Players = DoborokuRefl::GetObjArray(GS, TEXT("TurnOrderPlayers"));
 		if (Players.Num() > 0)
 		{
-			for (UObject* P : Players) SetBool(P, TEXT("IsCPUPlayer"), true);
+			for (UObject* P : Players) SetBool(P, TEXT("IsCPUPlayer"), DoborokuRefl::GetInt(P, TEXT("PlayerNumber")) > HumansWanted);
 			SetBool(GS, TEXT("bDebugSkipMinigame"), false);
 			bConfigured = true;
-			Log(FString::Printf(TEXT("configured %d players as CPU"), Players.Num()));
+			Log(FString::Printf(TEXT("configured %d players, %d people%s"), Players.Num(), HumansWanted, bKeyboard1P ? TEXT(" (1P on the keyboard)") : TEXT("")));
 		}
 	}
 	if (DoborokuRefl::GetBool(GS, TEXT("bGameStartExplanationActive")) && DoborokuRefl::GetObj(GM, TEXT("GameStartExplanationWidgetRef"))
@@ -360,7 +502,7 @@ void UDoborokuAutoPlay::Race(UWorld* W)
 	if (DoborokuRefl::GetBool(GS, TEXT("ResultActive")) && Once(TEXT("raceresult"), 4.0))
 	{
 		PressPadA();
-		Log(TEXT("race result confirmed"));
+		Log(TEXT("race result confirmed, order ") + UDoborokuDebugLibrary::GetPropertyByName(GS, TEXT("FinishOrder")));
 	}
 }
 
@@ -377,7 +519,7 @@ void UDoborokuAutoPlay::Pipe(UWorld* W)
 	if (DoborokuRefl::GetBool(GS, TEXT("bResultsFinalized")) && Once(TEXT("piperesult"), 8.0))
 	{
 		PressPadA();
-		Log(TEXT("minigame result confirmed"));
+		Log(TEXT("minigame result confirmed, scores ") + UDoborokuDebugLibrary::GetPropertyByName(GS, TEXT("PlayerScores")));
 	}
 }
 

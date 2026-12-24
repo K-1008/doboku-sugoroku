@@ -106,6 +106,9 @@ private:
 	void TickChat(float Dt);
 	void TickStand(float Dt);
 	void TurnToward(const FVector& Target, float Dt);
+	/** Moves along the facing direction with CurSpeed easing to WantSpeed; the walk animation's rate follows it (no sliding feet). */
+	void Advance(float WantSpeed, float Dt, float MaxStep = 1.e6f);
+	float FullSpeed() const { return StrideSpeed * Height / FMath::Max(MeshHeight, 0.01f); }
 	bool IsBlocked(const FVector& Dir) const;
 
 	EPlay Playing = EPlay::None;
@@ -119,6 +122,9 @@ private:
 	float GroundZ = 0.f;
 	float TraceClock = 0.f;
 	float BlockedTime = 0.f;
+	/** Eased walking speed (cm/s) and turning speed (deg/s): nobody starts, stops or turns in a single frame. */
+	float CurSpeed = 0.f;
+	float CurTurn = 0.f;
 
 	// chat / stand
 	float PhaseLeft = 0.f;

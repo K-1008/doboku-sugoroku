@@ -1,4 +1,4 @@
-﻿// Swaps level actors when a major construction is built (e.g. the dirt road becomes a paved road, the levee /
+// Swaps level actors when a major construction is built (e.g. the dirt road becomes a paved road, the levee /
 // dam / sewage plant appears), and plays a short construction show for it.
 // Like ADoborokuBridge this only presents rule data: GameState.MajorConstructionStates[MajorIndex].IsBuilt.
 // Show: the camera moves to the site, the ShowWhenBuilt actors appear one after another rising out of the ground
@@ -196,6 +196,7 @@ private:
 	FVector RollerPoint(float D, FVector& OutDir) const;
 	FVector RollerPointRaw(float D) const;
 	bool TickRoller(float Dt, bool bEnter);
+	void HammerWhile(float Dt, float Length);
 	void GrowAfter(int32 I, float Alpha);
 	UPROPERTY(Transient) TObjectPtr<AStaticMeshActor> Roller;
 	UPROPERTY(Transient) TObjectPtr<UNiagaraComponent> RollerDustComp;

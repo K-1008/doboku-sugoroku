@@ -1,0 +1,1 @@
+powershell -NoProfile -Command '& "C:\Program Files\Epic Games\UE_5.8\Engine\Build\BatchFiles\Build.bat" doboroku_devEditor Win64 Development "-Project=C:\Users\kinosita\Documents\Unreal Projects\doboroku_dev\doboroku_dev.uproject" -WaitMutex' 2>&1 | grep -E "error|warning C|Result|Total exec" | sort -u | head -20

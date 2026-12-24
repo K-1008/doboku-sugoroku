@@ -311,7 +311,7 @@ void ADoborokuQuakeBuildings::TickSequence(float Dt)
 		// reinforce: the build sound starts a little before the braced houses appear (2026-09-29)
 		const float SEAt = FMath::Max(0.f, CameraBlendTime - 0.5f);
 		if (Running == EQuakeSequence::Reinforce && PhaseTime >= SEAt && PhaseTime - Dt < SEAt)
-			UDoborokuAudioDirector::PlaySE(this, EDoborokuSE::BoardBuild);
+			for (int32 B = 0; B < 2; ++B) UDoborokuAudioDirector::WorkSite(this, 7, B);   // hammer and saw together: the show is short
 		if (PhaseTime < CameraBlendTime) return;
 		Next();
 	}

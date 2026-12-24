@@ -1,3 +1,61 @@
+## 1.32 直近の作業（2026-12-24 昼）: ミニゲームの設定・丸ゴシック・いただいた絵
+
+- 4つのミニゲームの難しさと時間を「プロジェクト設定 → ゲーム」で変えられるようにした（`DoborokuMinigameSettings`、`DoborokuTunnelSettings`）。始めの値は今までの遊びと同じ。
+- 文字を M PLUS Rounded 1c の太字に変えた（`Tools/UI/round_font.py`・`round_font_widgets.py`）。行の高さはゲームの始めに `DoborokuUIFit.cpp` で直す。
+- レース：依頼者の Gemini の絵（舗装・雪道・看板の台紙・4つの地面の絵・旗）と、組み立てた物（雪の木・水たまり・柵・ゲート・土管・雪玉）を入れた。台本は `Tools/Minigame/gemini_art_1224.py`・`race_pictures.py`・`race_props.py`。
+- 町：工事用フェンス・矢印板・点滅灯の柵・段ボール・ごみ袋を置いた（`Tools/Minigame/town_props.py`、ラベル `TP_`、走らせるたびに作り直す）。工事の所の物は、その建物ができると消える。
+- 下水道の始まりのマンホールを作り直した（`manhole_art.py`・`manhole_build.py`）。
+- トンネルほり：遊んでいる間の順位の表示をなくした（位置は上の帯だけ。順位は結果で初めて分かる）。
+- 防災メニューの「しゅうふくが先」、グレードアップの丸いアイコンの位置を直した。
+- 音：依頼者の音（効果音33個とトンネルほりの曲「2_Low」）を組み込んだ。元は `SourceArt/Audio/Minigame1224`（出どころは中の README）、取り込みは `Tools/Audio/import_1224.py`。
+  - トンネルほり＝ほる・わく・くずれる・加速、下水道＝ヘドロ、レース＝当たった物ごとの音（`WatchRaceHits`。BP_RaceMachine の CutSpeed の足音は音量0にした）、建設＝施設ごとの工事の音（`UDoborokuAudioDirector::WorkSite` の表）。
+  - 曲がなかった2つの場面に自作の曲を足した（`Tools/Audio/make_bgm.py`、素材なしの計算だけ）：災害の演出＝BGM_Board_Disaster、町の振り返り＝BGM_Town_Finale。
+- **1P のコントローラーのA：配布用の exe だけサイコロが振れなかったのを直した**（Debug Key ノードは Shipping で消える。`DoborokuDiceTurnWidget`）。配る exe は `Packaged_1224f`。1223b〜1224e は配らない。
+- 設定画面の下の操作案内を、左右のボタンに重ならない大きさにした。録画用に `-DoborokuMenuHold=<秒>`（メニューを開いたままにする）を足した。
+- 変える前の控え：`C:\doboroku_backup\before_settings_20261224`・`before_font_20261224`・`before_props_20261224`・`before_manhole_20261224`・`before_pictures_20261224`。
+
+## 1.31 直近の作業（2026-12-24）: ノートPCで動かした後の指摘
+
+- 7ターンの最後が変だった原因は2つ。(1) ラウンドの最後の人が動いている間に、上の表示と曲が次のラウンドのものになっていた → `GetShownRound` で直した。(2) 振り返りの最初のせりふが、ゴールしていない人がいても「ぜんいん ゴールだ！」だった。
+- 最後の人がミニゲームに止まると「第Nターン スタート！」が出なかったのも直した（`WatchTurnCutin`）。
+- レース：回るダンプと転がる土管を追加（障害物10種類）。遊び方の絵の②に「すすむ・まがる」の操作を入れ、走り始め15秒の案内の字を大きくした。結果は8秒で自動で進む。
+- 操作の案内：始めと、しばらく押していないときだけ出る。十字ボタン・スティック・矢印キーは絵。Xbox のときは LB・RB・RT（実物は未確認）。
+- 準備中：次の画面の曲は、準備中の画面が外れてから鳴る。結果発表の前だけ専用の絵。曲の大きさをそろえた。
+- 町の振り返り：「つぎへ」「スキップ」を吹き出しの中に入れ、見出しを「ふりかえり」にした。
+- 操作の案内の見た目を、ゲームの札と同じクリーム色・オレンジの枠・太い紺の字に作り直した。レースは1つの動きにボタン1つだけ。キーボードの人にはキー、コントローラーの人にはボタンだけが出る。
+- レース：反対に走ると、その人の画面に「ぎゃくむきだよ！　もどろう」が出る（`UDoborokuMinigameExtras::TickWrongWay`）。
+- 橋の点検の遊び方の絵に操作を入れ、後付けの黒い箱をやめた。クイズの案内は1行にし、問題文を箱の端から離した。
+- 16:10 の画面（1280×800）で、ミニゲームの結果の下が鏡のように折り返していたのと、準備中の上下の帯の色を直した。
+- 軽い画質で、最終結果の台と人の右側が真っ黒だったのを、補助の光 `ResultFillLight` で直した。
+- 橋の点検の点の字を、白い字＋その人の色のふちにした。下水道の始まりの札と操作の案内の重なりを直した。
+- レース：残り時間が急に15秒になったとき、まだ走っている人に「もうすぐ おわり！　いそいで！」が出る。
+- 配る exe は `Packaged_1224a`（zip は `C:\doboroku_backup\exe\doboroku_1224.zip` と Box の `20261223_exe`）。人数・モード・CPUの強さ・画面の大きさ・画質を変えた通しプレイの記録は `Saved/ChatRoles/log_lead.md`。
+- 橋：渡る駒を 350 右へずらし、アーチの柱と重ならないようにした。
+- 変える前の控え：`Saved/Backup_docs/race_moving_20261223/`、`Saved/Backup_docs/round_shown_20261224/`。
+
+## 1.30 直近の作業（2026-12-23）: ミニゲーム3種の新しい版と、依頼者の9点の直し
+
+- 詳しい記録は `Saved/ChatRoles/log_lead.md`（役ごとの記録は同じフォルダの `log_*.md`）、確認用の画像は `Saved/ChatRoles/確認用/`、控えの場所は `Saved/ChatRoles/backup.md`。2026-12-23 の夜に、このPCの中だけへコミット（プッシュはしていない）。
+- ①橋の点検・下水道・重機レースの新しい版（`*_Next`、`Lvl_RaceSwap`）を本番に入れた。古い版は残してある。
+- ②下水道：45秒。ヘドロ3体（C++ `DoborokuSewerSlime`、当たると −2点と1.5秒停止、水が流れている間と後4秒は止まる）。
+- ③操作の案内：C++ `DoborokuKeyGuide`。最後に使った機器に合わせて、コントローラーかキーボードの操作を出す。決定はスペースとエンターのどちらでも可。
+- ④建設の音：せり上がる間も鳴るようにした（`DoborokuBuiltSwitch`・`DoborokuBridge`）。
+- ⑤つよいCPU：防災は擁壁→水門→耐震住宅→橋の耐震、建設はダム→橋→下水処理場→堤防→道路の順。ルールに断られたら次の候補を試す（`DoborokuGameLibrary`）。
+- ⑥橋と両岸の道の中心をそろえた。マスのルートと車道が交わる所に横断歩道（`RouteCross_*`）。壊れた橋の床を上げ、マス2の近くの車道のコーンを歩道へ移した。
+- ⑦準備中の豆知識カード16枚：`/Game/Doboroku/UI/LoadingTips/T_Tip_01`〜`16`、作る台本は `Saved/ChatRoles/loading_tips/make_tips.py`。足すときは T_Tip_17〜30 の名前で入れるだけ。
+- ⑧人数選択：絵を押しても選べる（矢印も残した）。CPU の強さの初期値は「やさしい」。
+- 重さ（内蔵GPU、1280×720、かるい）：盤面81・レース154・下水道173・橋の点検329コマ。
+- 影は「とてもかるい」でも残す（依頼者の決定）。
+- 併用：設定「1P の そうさ」を「キーボード」にすると、人が2人以上のゲーム中だけ、コントローラーの1台目が2P、2台目が3Pになる（C++ `DoborokuPadSeat`。初期値は「コントローラー」＝今までと同じ）。実物のコントローラーではまだ確かめていない。
+- 操作の案内（ミニゲーム中）：前は画面の下の真ん中に1つだけで、2P（3〜4人なら3Pと4P）の画面にかぶっていた。1人ずつの画面の左下に、その人の機器の分だけを出すようにした（C++ `DoborokuKeyGuide` の `ShowPanes`）。橋の点検は左下にコントローラー、右下にキーボード。
+- 下水道：カメラのすぐ前の小物はその人の画面でだけ消し、壁ぎわでも車が画面に残るようにした（C++ `DoborokuSewerSlime`）。
+- 起動直後を軽くした：説明画面で引く距離 98,772→55,000（`BP_BoardCamera.ExplanationZoomDistance`）、準備中のカードは引っかかりが収まるまで出す、内蔵GPUの初回は「とてもかるい」から始めて余裕があれば上げる。
+- レース開始の直前に、使っていない「重機を選ぶ」画面（`WBP_Draft`）が一瞬見えていた → `BP_GM_RaceSwap` の BeginPlay で透明にした（前の版のレースはそのまま）。
+- マニュアル（企業の方・会場の係の方向け、A4 8ページ）：`Docs/マニュアル/土木すごろく_マニュアル.pdf`。文は同じフォルダの `manual.html`、作り直しは `python Docs/マニュアル/build_manual.py`。Xbox を実物で確かめたら、`<!--XBOX-->` の「実物での確認を進めています。」を消す。
+- 新しい exe：`Packaged_1223b`（配る用）と `PackagedDev_1223b`（確認用）。zip は `C:\doboroku_backup\exe\doboroku_1223b.zip` と Box の `20261223_exe`。内蔵GPUで人間2人・7ターンを完走（盤面 約75～87、レース 約135、下水道 約190、橋の点検 約340コマ）。初回起動の始まってすぐの一番長い止まりは 227→43ミリ秒。
+- コミットに入れていない物：`Content/Prototype/RaceSwap/RS_*`（外部素材の材質の写し。.gitignore に追加）、exe のフォルダ、直下の空ファイル `mxs.py`（出どころ不明）。
+- 未確認：Xbox コントローラーの実物（2026-12-27 に依頼者と確かめる予定）、学校のノートPCでの今日の直し。
+
 ## 1.29 直近の作業（2026-09-29 16:15）: 実行ファイル版（exe）の作成とパッケージ版だけで起きる不具合の修正
 
 - exe：`Tools/Package/package_game.ps1` → `Packaged/Windows/doboroku_dev.exe`（Shipping、1.9 GB）。手順と注意は `提出用/引継ぎ_提出用作業.md` 9章、罠は `Docs/GOTCHAS.md` の末尾2項目。
@@ -15216,3 +15274,27 @@ gs.call_method("ExecuteTurn")
 - テスト用の一時アクター `TEMP_NiagaraTest` は削除した。
 - PIE で確認済み: 泥色の床、レンガ・錆びた配管・排水口の見た目、残り10秒で波が来てマンホールの水柱と泥色の水の板が流れること、端のトンネルが暗闇へ続いて見えること（エディタ画面）。
 - **注意**: Custom ノードの HLSL で変数名に `line` を使うとコンパイルエラーになり、既定マテリアル（白）で描かれる（`line` は HLSL のキーワード）。
+
+## 1.32 直近の作業（2026-12-24）: 4つ目のミニゲーム「トンネルほり」を本番へ
+
+- 順番は すごろくを始めるたびに変わる（`UDoborokuGameLibrary::PickMinigameLevel`）。4つを一巡するまで同じ物は出ない。最初の1つは前のゲームの最初と必ず違う。試験で最初を決めるのは `-DoborokuFirstMinigame=0..3`（レース/下水道/橋/トンネル）。
+- A（スペース）連打でほる、天井が赤くなったら B（Enter）でささえる。落ちるまでの時間は毎回ちがうが、赤くなってすぐ押せば必ず間に合う。出口に近いほど、その時間が短くなる。
+- 難しさを変える所: エディタの「編集 → プロジェクト設定 → ゲーム → トンネルほり」。コードは変えなくてよい。exe に入れるには作り直しがいる。
+- 自動プレイで通しを確認。人が遊んだときの難しさ・音・実物のコントローラーは未確認。
+- 同じ日に直した物: 擁壁の2枚の間のV字のすき間（`Tools/TerrainGen/retaining_wall_close_gap.py`）、クイズの問題文の箱と答えの重なり（`WBP_Quiz`・`WBP_PostGoalQuiz2`）、レースの影側が真っ黒だった所（空の光 1.0→2.4、`Tools/Minigame/race_sky.py`）、舗装のロードローラーの色飛び（`DoborokuBuiltSwitch.cpp` の `CalmRollerPaint`）。
+- 通しプレイの道具: `Tools/Test/fullplay.ps1`（全部自動で遊んで1fpsで録画）と `fullplay_report.sh`（ログの要点）。外付けGPUで同時に動かすのは2つまで。
+
+### 1.32b 画面のテイストの統一と結果発表（2026-12-24）
+
+- 結果発表前の「準備中」は木の看板・表彰台・4人の絵（依頼者の承認済み）。絵の台本 `Saved/ChatRoles/loading_tips/make_result2.py`、取り込み `Tools/UI/import_loading_result.py`。
+- 「3 2 1」「おわり！」「ピカピカ！」「つぎの はしへ」などは立体的な字の絵。C++ の `UDoborokuPopText`（文字が決まった言葉のときだけ絵に替わる `UTextBlock`）。絵は `SourceArt/UI/Pop/make_pop.py`、置き場所は `/Game/UI/Minigame/T_Pop_*`（`DefaultGame.ini` の DirectoriesToAlwaysCook に入れた）。
+- お知らせの箱（盤面・CPUの行動・クイズの正解・下水道の案内）は、黄色いわく＋しま模様の `T_Pop_Panel` にそろえた。まとめて当てる台本は `Tools/UI/ui_style_20261224.py`（何度動かしてもよい。`-skipart` で絵の取り込みを省く）。
+- 結果発表で3位の人の顔が下を向いて見えなかった・1位の顔がつばの影で暗かった: `Tools/UI/result_faces.py`（3位の動きの首を起こす。**重ねがけ禁止**）と `result_light.py`（正面からの光）。16:10 は `DoborokuFitResultCamera` と `result_backdrop.py`。
+- レースの町側の日かげが黒くつぶれていた: SkyLight がマップを開いた瞬間（空の絵の読み込み前）に一度だけ空を取り込んでいた。`DoborokuRetakeSky`（DoborokuAudioDirector.cpp）が遊び方の画面の間に取り込み直す。
+- スタートの横と左のトンネルの横で焼け跡のように見えた枝だけの茂み（`SM_Bush_05`、`Edge_Bush_01/04/07`）を `SM_Bush_01` に替えた: `Tools/TerrainGen/bare_bushes_to_leafy.py`。山の中の葉のない木（`SM_Tree_07`、91本）も葉のある `SM_Tree_01` に替えた: `Tools/TerrainGen/bare_trees_to_leafy.py`（保存は `-treesave`）。元のファイルは `C:\doboroku_backup\before_bare_trees_20261224`。
+- 1行の案内は「Ⓐ または スペース エンター　スタート」の順（前は「または」が最後に来ていた）。
+- マニュアル6ページの写真を今の画面に差し替え（元は `C:\doboroku_backup\before_manual_photos_20261224`）。
+- 通しプレイ: p1・p2・q1・q2・r1・r2（1〜4人、7ターン・通常、1600×900 と 1280×800）すべて完走。
+- 配る exe: `Packaged_1224d`（Shipping、2026-12-24 07:11）。試験用 `PackagedDev_1224d`。zip は `C:\doboroku_backup\exe\doboroku_1224d.zip` と Box の `土木すごろく_バックアップ\20261224_exe\`（SHA256 05bda7a2…）。
+- 内蔵GPU（研究室のPCの Intel Graphics、exe の Development 版、1280×800）の通し x1・x2・x3 も完走。x1（録画なし）の平均fps: 盤面66〜95、レース98〜102、トンネル123〜127、下水道148、橋331〜338、結果発表162〜165。x3 は最後の直し（茂み）を入れた exe。
+- 未確認: 学校のノートPC、実物のコントローラー、音、人が遊んだトンネルほりの難しさ、本物の場面での「ピカピカ！」「つぎの はしへ」。

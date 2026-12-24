@@ -50,11 +50,15 @@ public:
 	UPROPERTY() int32 QualityTier = -1;
 	/** 0 = saved by the 4-tier build (0 light .. 3 high), 1 = 5 tiers. */
 	UPROPERTY() int32 QualityTierVersion = 0;
+	/** Frame rate cap: 30 / 60 / 0 = none. (Vertical sync is kept in GameUserSettings.ini, like the window mode.) */
+	UPROPERTY() int32 FrameCap = 60;
+	/** 1P plays on the keyboard, the controllers start at 2P (UDoborokuPadSeat). */
+	UPROPERTY() bool bP1Keyboard = false;
 };
 
 /** One row of the settings page, top to bottom. */
 UENUM()
-enum class EPauseSetting : uint8 { Master, BGM, SE, CPUFast, CPUSpeed, HumanFast, HumanSpeed, WindowMode, Quality, Count };
+enum class EPauseSetting : uint8 { Master, BGM, SE, CPUFast, CPUSpeed, HumanFast, HumanSpeed, P1Device, WindowMode, Quality, FrameCap, VSync, Count };
 
 UCLASS()
 class DOBOROKU_DEV_API UDoborokuPauseMenu : public UGameInstanceSubsystem
@@ -92,6 +96,9 @@ public:
 	FString GetSettingText(EPauseSetting S) const;
 	bool IsCPUFastOn() const;
 	bool IsHumanFastOn() const;
+	bool IsP1OnKeyboard() const { return bP1KeyboardForced || (Settings && Settings->bP1Keyboard); }
+	/** Test switch (doboroku.P1Keyboard): not saved. */
+	static inline bool bP1KeyboardForced = false;
 	UFUNCTION(BlueprintCallable, Category = "Doboroku|Pause") void SaveSettings();
 	/** Button click sound (SC_UI), audible while paused. */
 	void PlayClick();
@@ -136,23 +143,29 @@ private:
 	void TickCalibration();
 	void FinishCalibration(const TCHAR* Why);
 	bool bCalibrating = false;
+	bool bCalibMeasuredOnce = false;
 	bool bCalibMeasuring = false;
 	bool bCalibWentDown = false;
 	bool bCalibTriedUp = false;
+	/** Switches the frame cap / vertical sync / dynamic resolution off exactly while a measurement can run. Called on
+	 *  every tick and from every way out of the calibration, so they always come back. */
+	void SyncMeasuring();
 	int32 CalibStartTier = -1;
 	double CalibPhaseStart = 0.0;
 	uint64 CalibFrames = 0;
 	static constexpr double CalibWarmup = 6.0;
 	static constexpr double CalibMeasure = 4.0;
-	// the title shows the whole town and is ~1.5x heavier than the board (Intel "light": title 32 fps, board 46-55),
-	// so 30 fps on the title ~= 45 on the board
-	static constexpr float CalibTargetFps = 30.f;
-	static constexpr float CalibUpFps = 50.f;
+	// A tier is kept only if the title screen (the heaviest view) reaches this without cap and vertical sync.
+	static constexpr float CalibTargetFps = 50.f;
+	// enough to spare to try the next tier (each one costs 1.3 - 2x); it is taken back if it misses the target
+	static constexpr float CalibUpFps = 75.f;
 	FTSTicker::FDelegateHandle TitleHintTicker;
 	TWeakObjectPtr<class UDoborokuPauseHintWidget> TitleHint;
 	bool bWePaused = false;
 	int32 WindowModeValue = 1;   // 0 window, 1 fullscreen (borderless)
-	int32 QualityValue = 3;      // 0 light (integrated GPU), 1 low, 2 medium, 3 high
+	int32 QualityValue = 3;      // 0 very light, 1 light (integrated GPU), 2 low, 3 medium, 4 high
+	int32 FrameCapValue = 60;    // 30 / 60 / 0 = none
+	int32 VSyncValue = 0;
 };
 
 UENUM()

@@ -16,6 +16,8 @@ Build/
 # Packaged builds / submission copies / other VCS
 /Packaged/
 /PackagedDev/
+/Packaged_*/
+/PackagedDev_*/
 /提出用/
 /最終提出/
 /.diversion/
@@ -118,3 +120,6 @@ Build/
 /OldWest_VOL4.png
 /.claude/settings.local.json
 /.codex/config.toml
+
+# Copies of materials from external packs, made for the race
+/Content/Prototype/RaceSwap/RS_*.uasset

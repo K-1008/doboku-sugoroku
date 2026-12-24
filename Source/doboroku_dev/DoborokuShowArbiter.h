@@ -22,6 +22,8 @@ namespace DoborokuShows
 	bool IsTurnBlockedIgnoringShows(UWorld* World);
 	/** True when no other presentation holds the show slot. */
 	bool IsSlotFree(const AActor* Who);
+	/** True while any presentation plays in this world. */
+	bool IsAnyPlaying(const UWorld* World);
 	/** Takes the show slot (call when the show actually starts). */
 	void Acquire(AActor* Who);
 	/** Frees the slot if Who holds it (call when the show ends, and in EndPlay). */
