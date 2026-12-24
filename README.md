@@ -32,7 +32,7 @@ https://github.com/user-attachments/assets/0e46d444-2e24-413b-ae3e-2fe1ecdf3497
 - 道路舗装・堤防・橋・下水処理場・ダムなど、施設を建てると街の見た目が実際に変わる
 - 災害マスで豪雨・地震・土砂崩れが起き、備えがなければ街が被害を受ける
 - 4人同時に答える**土木クイズ**
-- 4人対戦の**ミニゲーム3種類**（重機レース・下水道管そうじ・橋の点検）
+- 4人対戦の**ミニゲーム4種類**（重機レース・下水道管そうじ・橋の点検・トンネルほり）
 - 人間1～4人で遊べ、足りない人数は **CPU（人間のプレイを模倣学習した AI）** が入る
 - Nintendo Switch Pro コントローラー／Xbox 系コントローラー最大4台に対応
 
@@ -58,7 +58,7 @@ https://github.com/user-attachments/assets/0e46d444-2e24-413b-ae3e-2fe1ecdf3497
 
 | メンバー | 担当 |
 |---|---|
-| 木下（私） | ミニゲーム以外の設計、AI への指示・確認・修正・調整、素材集め（主な実装は Claude Code） |
+| 木下（私） | ミニゲーム3種以外の設計（ミニゲーム「トンネルほり」を含む）、AI への指示・確認・修正・調整、素材集め（主な実装は Claude Code） |
 | 渡部 | ミニゲーム3種（重機レース・下水道管そうじ・橋の点検） |
 
 ## 技術的なポイント
@@ -73,6 +73,7 @@ https://github.com/user-attachments/assets/0e46d444-2e24-413b-ae3e-2fe1ecdf3497
 | 入力 | Switch Pro コントローラーを HID で直接読み取り、4人分を座席に割り当て（`DoborokuHidGamepad`） | 木下 |
 | 街の制作 | 地形・道路・舗装タイルを Python スクリプトで生成・配置（`Tools/TerrainGen`） | 木下 |
 | ミニゲーム | 重機レース・下水道管そうじ・橋の点検の3種類（`Content/MiniGames/`） | 渡部 |
+| ミニゲーム（追加） | トンネルほり（`Source/doboroku_dev/DoborokuTunnelDig.cpp`） | 木下 |
 | ミニゲームとの連携 | ミニゲームへの移動と、戻ったときの盤面・コインの状態の保存と復元 | 木下 |
 | 開発支援 | Claude Code と VibeUE（Unreal Engine 用 MCP サーバー）を使った AI 駆動開発 | 木下 |
 
